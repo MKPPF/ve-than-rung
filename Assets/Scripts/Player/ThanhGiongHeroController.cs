@@ -16,7 +16,8 @@ namespace TopDownGame.Player
         ForestWarrior = 0,
         ThanhGiong = 1,
         SonTinh = 2,
-        AnDuongVuong = 3
+        AnDuongVuong = 3,
+        Koalaoke = 4
     }
 
     /// <summary>
@@ -27,6 +28,8 @@ namespace TopDownGame.Player
     ///   Ground-Slam Cascading Ridges, and 360-degree Surrounding Mountain Fortress)
     /// - AnDuongVuong (Au Lac King wielding No Than Lien Chau with single bronze arrow piercing,
     ///   tri-directional spread arrows, frontal skyward arrow rain, and celestial long-range orbital skyfall)
+    /// - Koalaoke (Australian Koala singer wielding a sparkling Microphone with 360-degree Omni Mic Slap,
+    ///   Echoing Singing Sound Waves, 20-second 1.5x Damage Microphone Clone Jutsu, and Protective Baby Koala Flock with 2x Knockback Damage)
     /// </summary>
     [DefaultExecutionOrder(120)]
     public sealed class ThanhGiongHeroController : MonoBehaviour
@@ -60,6 +63,12 @@ namespace TopDownGame.Player
         [SerializeField, Min(0.5f)] private float anDuongVuongDamageMultiplier = 1.25f;
         [SerializeField, Min(0f)] private float anDuongVuongKnockback = 4.2f;
 
+        [Header("Koalaoke — Sparkling Microphone Normal Attack")]
+        [SerializeField, Min(0.5f)] private float koalaokeMicRange = 2.25f;
+        [SerializeField, Range(30f, 180f)] private float koalaokeMicArc = 135f;
+        [SerializeField, Min(0.5f)] private float koalaokeMicDamageMultiplier = 1.25f;
+        [SerializeField, Min(0f)] private float koalaokeMicKnockback = 4.6f;
+
         private PlayerMovement movement;
         private PlayerCharacterAnimator characterAnimator;
         private PlayerStats stats;
@@ -73,6 +82,7 @@ namespace TopDownGame.Player
         private SkillData[] thanhGiongSkills;
         private SkillData[] sonTinhSkills;
         private SkillData[] anDuongVuongSkills;
+        private SkillData[] koalaokeSkills;
         private readonly float[] slotCooldownEndTimes = new float[4];
         private readonly float[] slotCooldownDurations = new float[4];
         private float swordPoseUntil;
@@ -81,6 +91,8 @@ namespace TopDownGame.Player
         private float sonTinhPoseUntil;
         private AnDuongVuongPose activeAnDuongVuongPose = AnDuongVuongPose.Locomotion;
         private float anDuongVuongPoseUntil;
+        private KoalaokePose activeKoalaokePose = KoalaokePose.Locomotion;
+        private float koalaokePoseUntil;
         private float strideTimer;
         private bool isExecutingSkill;
 
@@ -88,6 +100,7 @@ namespace TopDownGame.Player
         public bool IsThanhGiongActive => currentHero == HeroCharacterId.ThanhGiong;
         public bool IsSonTinhActive => currentHero == HeroCharacterId.SonTinh;
         public bool IsAnDuongVuongActive => currentHero == HeroCharacterId.AnDuongVuong;
+        public bool IsKoalaokeActive => currentHero == HeroCharacterId.Koalaoke;
         public bool IsCustomHeroActive => currentHero != HeroCharacterId.ForestWarrior;
         public bool IsExecutingSkill => isExecutingSkill;
 
@@ -96,18 +109,26 @@ namespace TopDownGame.Player
         public float IronSwordDamageMultiplier => ironSwordDamageMultiplier;
         public float IronSwordKnockback => ironSwordKnockback;
 
-        public float CustomNormalAttackRange => IsAnDuongVuongActive
-            ? anDuongVuongAttackRange
-            : (IsSonTinhActive ? sonTinhPunchRange : ironSwordRange);
-        public float CustomNormalAttackArc => IsAnDuongVuongActive
-            ? anDuongVuongAttackArc
-            : (IsSonTinhActive ? sonTinhPunchArc : ironSwordArc);
-        public float CustomNormalAttackDamageMultiplier => IsAnDuongVuongActive
-            ? anDuongVuongDamageMultiplier
-            : (IsSonTinhActive ? sonTinhPunchDamageMultiplier : ironSwordDamageMultiplier);
-        public float CustomNormalAttackKnockback => IsAnDuongVuongActive
-            ? anDuongVuongKnockback
-            : (IsSonTinhActive ? sonTinhPunchKnockback : ironSwordKnockback);
+        public float CustomNormalAttackRange => IsKoalaokeActive
+            ? koalaokeMicRange
+            : (IsAnDuongVuongActive
+                ? anDuongVuongAttackRange
+                : (IsSonTinhActive ? sonTinhPunchRange : ironSwordRange));
+        public float CustomNormalAttackArc => IsKoalaokeActive
+            ? koalaokeMicArc
+            : (IsAnDuongVuongActive
+                ? anDuongVuongAttackArc
+                : (IsSonTinhActive ? sonTinhPunchArc : ironSwordArc));
+        public float CustomNormalAttackDamageMultiplier => IsKoalaokeActive
+            ? koalaokeMicDamageMultiplier
+            : (IsAnDuongVuongActive
+                ? anDuongVuongDamageMultiplier
+                : (IsSonTinhActive ? sonTinhPunchDamageMultiplier : ironSwordDamageMultiplier));
+        public float CustomNormalAttackKnockback => IsKoalaokeActive
+            ? koalaokeMicKnockback
+            : (IsAnDuongVuongActive
+                ? anDuongVuongKnockback
+                : (IsSonTinhActive ? sonTinhPunchKnockback : ironSwordKnockback));
 
         public event Action<HeroCharacterId> HeroChanged;
 
@@ -171,6 +192,13 @@ namespace TopDownGame.Player
                        progress.IsBossDefeated("ForestGuardian");
             }
 
+            if (hero == HeroCharacterId.Koalaoke)
+            {
+                return progress.IsRegionUnlocked("CaveMap01") ||
+                       progress.IsRegionUnlocked("RiftMap01") ||
+                       progress.IsBossDefeated("ForestGuardian");
+            }
+
             return false;
         }
 
@@ -198,6 +226,7 @@ namespace TopDownGame.Player
                 HeroCharacterId.ThanhGiong => ThanhGiongVisualFactory.GetMountedHeroSprite(0, false, false),
                 HeroCharacterId.SonTinh => SonTinhVisualFactory.GetHeroSprite(0, SonTinhPose.Locomotion),
                 HeroCharacterId.AnDuongVuong => AnDuongVuongVisualFactory.GetHeroSprite(0, AnDuongVuongPose.Locomotion),
+                HeroCharacterId.Koalaoke => KoalaokeVisualFactory.GetHeroSprite(0, KoalaokePose.Locomotion),
                 _ => null
             };
         }
@@ -228,7 +257,8 @@ namespace TopDownGame.Player
             string texName = sprite.texture.name;
             return texName.IndexOf("ThanhGiong", StringComparison.OrdinalIgnoreCase) >= 0 ||
                    texName.IndexOf("SonTinh", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                   texName.IndexOf("AnDuongVuong", StringComparison.OrdinalIgnoreCase) >= 0;
+                   texName.IndexOf("AnDuongVuong", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                   texName.IndexOf("Koalaoke", StringComparison.OrdinalIgnoreCase) >= 0;
         }
 
         private void EnsureDefaultSpriteCaptured()
@@ -291,6 +321,8 @@ namespace TopDownGame.Player
                 activeSonTinhPose = SonTinhPose.Locomotion;
                 anDuongVuongPoseUntil = 0f;
                 activeAnDuongVuongPose = AnDuongVuongPose.Locomotion;
+                koalaokePoseUntil = 0f;
+                activeKoalaokePose = KoalaokePose.Locomotion;
             }
 
             if (savePreference)
@@ -315,7 +347,8 @@ namespace TopDownGame.Player
                 return;
             }
 
-            if (hero == HeroCharacterId.ThanhGiong || hero == HeroCharacterId.SonTinh || hero == HeroCharacterId.AnDuongVuong)
+            if (hero == HeroCharacterId.ThanhGiong || hero == HeroCharacterId.SonTinh ||
+                hero == HeroCharacterId.AnDuongVuong || hero == HeroCharacterId.Koalaoke)
             {
                 if (characterAnimator != null)
                 {
@@ -327,6 +360,7 @@ namespace TopDownGame.Player
                     HeroCharacterId.ThanhGiong => ThanhGiongVisualFactory.GetMountedHeroSprite(0, false, false),
                     HeroCharacterId.SonTinh => SonTinhVisualFactory.GetHeroSprite(0, SonTinhPose.Locomotion),
                     HeroCharacterId.AnDuongVuong => AnDuongVuongVisualFactory.GetHeroSprite(0, AnDuongVuongPose.Locomotion),
+                    HeroCharacterId.Koalaoke => KoalaokeVisualFactory.GetHeroSprite(0, KoalaokePose.Locomotion),
                     _ => null
                 };
                 AssignHeroSprite(sp);
@@ -443,11 +477,30 @@ namespace TopDownGame.Player
                     visualRenderer.flipX = faceDir.x < 0f;
                 }
             }
+            else if (IsKoalaokeActive)
+            {
+                bool inActionPose = Time.time < koalaokePoseUntil;
+                KoalaokePose pose = inActionPose ? activeKoalaokePose : KoalaokePose.Locomotion;
+                Sprite currentKoalaSprite = KoalaokeVisualFactory.GetHeroSprite(strideFrame, pose);
+                AssignHeroSprite(currentKoalaSprite);
+
+                Vector2 faceDir = combat != null && (inActionPose || isExecutingSkill)
+                    ? combat.AimDirection
+                    : (movement != null && movement.CurrentVelocity.sqrMagnitude > 0.01f ? movement.CurrentVelocity : Vector2.right);
+                if (Mathf.Abs(faceDir.x) > 0.05f)
+                {
+                    visualRenderer.flipX = faceDir.x < 0f;
+                }
+            }
         }
 
         public void NotifyCustomNormalAttack(Vector2 direction, float duration)
         {
-            if (IsAnDuongVuongActive)
+            if (IsKoalaokeActive)
+            {
+                NotifyKoalaokeMicAttack(direction, duration);
+            }
+            else if (IsAnDuongVuongActive)
             {
                 NotifyAnDuongVuongAttack(direction, duration);
             }
@@ -481,8 +534,20 @@ namespace TopDownGame.Player
             AnDuongVuongVfx.SpawnNormalArrow(transform, direction, anDuongVuongAttackRange);
         }
 
+        public void NotifyKoalaokeMicAttack(Vector2 direction, float duration)
+        {
+            activeKoalaokePose = KoalaokePose.MicSlapOmni;
+            koalaokePoseUntil = Time.time + Mathf.Max(0.22f, duration);
+            KoalaokeVfx.SpawnNormalMicStrike(transform, direction, koalaokeMicRange);
+        }
+
         public SkillData GetActiveHeroSkillData(int slotIndex)
         {
+            if (IsKoalaokeActive)
+            {
+                return GetKoalaokeSkillData(slotIndex);
+            }
+
             if (IsAnDuongVuongActive)
             {
                 return GetAnDuongVuongSkillData(slotIndex);
@@ -534,6 +599,17 @@ namespace TopDownGame.Player
             return anDuongVuongSkills[slotIndex];
         }
 
+        public SkillData GetKoalaokeSkillData(int slotIndex)
+        {
+            EnsureSkillDefinitions();
+            if (slotIndex < 0 || koalaokeSkills == null || slotIndex >= koalaokeSkills.Length)
+            {
+                return null;
+            }
+
+            return koalaokeSkills[slotIndex];
+        }
+
         public float GetSlotCooldownRemaining(int slotIndex)
         {
             if (slotIndex < 0 || slotIndex >= slotCooldownEndTimes.Length)
@@ -562,6 +638,7 @@ namespace TopDownGame.Player
                 HeroCharacterId.ThanhGiong => "TG_Skill_" + slotIndex,
                 HeroCharacterId.SonTinh => "ST_Skill_" + slotIndex,
                 HeroCharacterId.AnDuongVuong => "ADV_Skill_" + slotIndex,
+                HeroCharacterId.Koalaoke => "KOA_Skill_" + slotIndex,
                 _ => null
             };
             if (key != null && skillInventory != null && skillInventory.Owns(key))
@@ -586,6 +663,7 @@ namespace TopDownGame.Player
                 HeroCharacterId.ThanhGiong => "TG_Skill_" + slotIndex,
                 HeroCharacterId.SonTinh => "ST_Skill_" + slotIndex,
                 HeroCharacterId.AnDuongVuong => "ADV_Skill_" + slotIndex,
+                HeroCharacterId.Koalaoke => "KOA_Skill_" + slotIndex,
                 _ => null
             };
             int currentLevel = GetHeroSkillLevel(hero, slotIndex);
@@ -607,6 +685,11 @@ namespace TopDownGame.Player
 
         public bool TryCastActiveHeroSkill(int slotIndex, Vector2? targetPosition, LayerMask enemyLayers)
         {
+            if (IsKoalaokeActive)
+            {
+                return TryCastKoalaokeSkill(slotIndex, targetPosition, enemyLayers);
+            }
+
             if (IsAnDuongVuongActive)
             {
                 return TryCastAnDuongVuongSkill(slotIndex, targetPosition, enemyLayers);
@@ -623,6 +706,37 @@ namespace TopDownGame.Player
             }
 
             return false;
+        }
+
+        public bool TryCastKoalaokeSkill(int slotIndex, Vector2? targetPosition, LayerMask enemyLayers)
+        {
+            if (!IsKoalaokeActive || isExecutingSkill || slotIndex < 0 || slotIndex >= 4)
+            {
+                return false;
+            }
+
+            if (!BeginCustomSkillCast(koalaokeSkills, slotIndex, targetPosition, out Vector2 aim, out int skillLevel))
+            {
+                return false;
+            }
+
+            switch (slotIndex)
+            {
+                case 0:
+                    StartCoroutine(KoalaokeSkill1OmniMicSlapRoutine(skillLevel, enemyLayers));
+                    break;
+                case 1:
+                    StartCoroutine(KoalaokeSkill2EchoingSingWavesRoutine(skillLevel, enemyLayers));
+                    break;
+                case 2:
+                    StartCoroutine(KoalaokeSkill3TeleportBlitzRoutine(skillLevel, enemyLayers));
+                    break;
+                case 3:
+                    StartCoroutine(KoalaokeSkill4BabyKoalaFlockRoutine(skillLevel, enemyLayers));
+                    break;
+            }
+
+            return true;
         }
 
         public bool TryCastAnDuongVuongSkill(int slotIndex, Vector2? targetPosition, LayerMask enemyLayers)
@@ -1006,6 +1120,288 @@ namespace TopDownGame.Player
                 7.8f, critical, enemyLayers, burstHits, 0.50f, 3.2f);
 
             yield return new WaitForSeconds(0.20f);
+            isExecutingSkill = false;
+        }
+
+        // =====================================================================
+        // KOALAOKE — 4 SIGNATURE SPARKLING MICROPHONE & BABY KOALA SKILLS
+        // =====================================================================
+
+        /// <summary>
+        /// Skill 1 (Q): Micro Tat Bat Phuong — Uses the microphone to slap enemies in every direction
+        /// ("Dùng Micro tát kẻ địch ở mọi phương hướng (nút Q)").
+        /// </summary>
+        private IEnumerator KoalaokeSkill1OmniMicSlapRoutine(int level, LayerMask enemyLayers)
+        {
+            isExecutingSkill = true;
+            activeKoalaokePose = KoalaokePose.MicSlapOmni;
+            koalaokePoseUntil = Time.time + 0.38f;
+            movement?.LockMovement(0.14f);
+
+            float radius = 3.6f * (1f + (level - 1) * 0.06f);
+            const float duration = 0.34f;
+            KoalaokeVfx.SpawnSkill1OmniMicSlap(transform, radius, duration);
+
+            yield return new WaitForSeconds(0.12f);
+
+            float baseDamage = 75f * (1f + (level - 1) * 0.2f);
+            float bonusDamage = stats != null ? stats.BaseDamage * 1.1f : 0f;
+            bool critical = stats != null && UnityEngine.Random.value < stats.CriticalChance;
+            float totalDamage = (baseDamage + bonusDamage) * (critical ? 1.5f : 1f);
+
+            HashSet<int> hitIds = new HashSet<int>();
+            DamageEnemiesAroundPointRadially(transform.position, radius, totalDamage, 6.2f, critical, enemyLayers, hitIds, 0.25f, 1.2f);
+
+            yield return new WaitForSeconds(0.12f);
+            isExecutingSkill = false;
+        }
+
+        /// <summary>
+        /// Skill 2 (E): Khuc Ca Vang Vong — Sings resonantly into the microphone to create multi-directional
+        /// acoustic waves attacking enemies in all directions around Koalaoke
+        /// ("dùng micro hát vang vọng tạo các cơn sóng tấn công kẻ địch ở nhiều phương hướng xung quanh (E)").
+        /// </summary>
+        private IEnumerator KoalaokeSkill2EchoingSingWavesRoutine(int level, LayerMask enemyLayers)
+        {
+            isExecutingSkill = true;
+            activeKoalaokePose = KoalaokePose.SingSoundWave;
+            koalaokePoseUntil = Time.time + 0.75f;
+            movement?.LockMovement(0.18f);
+
+            float radius = 4.9f * (1f + (level - 1) * 0.06f);
+            const float duration = 0.80f;
+            KoalaokeVfx.SpawnSkill2EchoingSingWaves(transform, radius, duration);
+
+            const int waveCount = 4;
+            float waveInterval = duration / waveCount;
+            float perWaveBase = 34f * (1f + (level - 1) * 0.2f);
+            float perWaveBonus = stats != null ? stats.BaseDamage * 0.45f : 0f;
+
+            for (int w = 0; w < waveCount; w++)
+            {
+                yield return new WaitForSeconds(waveInterval);
+                bool critical = stats != null && UnityEngine.Random.value < stats.CriticalChance;
+                float waveDamage = (perWaveBase + perWaveBonus) * (critical ? 1.5f : 1f);
+                HashSet<int> waveHits = new HashSet<int>();
+                DamageEnemiesAroundPointRadially(transform.position, radius, waveDamage, 4.4f, critical, enemyLayers, waveHits, 0.35f, 1.8f);
+            }
+
+            isExecutingSkill = false;
+        }
+
+        /// <summary>
+        /// Skill 3 (R): Toc Bien Du Kich — Detects enemies within a colossal radius and rapidly teleports
+        /// directly to each enemy's coordinate to strike them down with the Microphone
+        /// ("Tốc biến du kích: Koalaoke sẽ phát hiện kẻ địch trong bán kính khổng lồ rồi teleport tới từng tọa độ có kẻ địch để đánh lại địch").
+        /// </summary>
+        private IEnumerator KoalaokeSkill3TeleportBlitzRoutine(int level, LayerMask enemyLayers)
+        {
+            isExecutingSkill = true;
+            activeKoalaokePose = KoalaokePose.TeleportBlitz;
+            koalaokePoseUntil = Time.time + 0.45f;
+
+            float hugeRadius = 22.0f * (1f + (level - 1) * 0.08f);
+            Vector2 origin = transform.position;
+            KoalaokeVfx.SpawnSkill3RadarScan(origin, hugeRadius);
+
+            // Detect all distinct living enemies inside the huge radius
+            Collider2D[] detected = Physics2D.OverlapCircleAll(origin, hugeRadius, enemyLayers);
+            List<EnemyHealth> candidates = new List<EnemyHealth>();
+            HashSet<int> seenRoots = new HashSet<int>();
+            foreach (Collider2D col in detected)
+            {
+                if (col == null || col.CompareTag("Player")) continue;
+                EnemyHealth eh = col.GetComponentInParent<EnemyHealth>();
+                if (eh == null || !eh.IsAlive) continue;
+                if (seenRoots.Add(eh.gameObject.GetHashCode()))
+                {
+                    candidates.Add(eh);
+                }
+            }
+
+            // Build a greedy nearest-neighbor blitz chain (up to 12 targets)
+            List<EnemyHealth> blitzOrder = new List<EnemyHealth>(Mathf.Min(12, candidates.Count));
+            Vector2 cursor = origin;
+            while (candidates.Count > 0 && blitzOrder.Count < 12)
+            {
+                int bestIdx = 0;
+                float bestSq = float.PositiveInfinity;
+                for (int i = 0; i < candidates.Count; i++)
+                {
+                    float sq = ((Vector2)candidates[i].transform.position - cursor).sqrMagnitude;
+                    if (sq < bestSq)
+                    {
+                        bestSq = sq;
+                        bestIdx = i;
+                    }
+                }
+                EnemyHealth chosen = candidates[bestIdx];
+                candidates.RemoveAt(bestIdx);
+                blitzOrder.Add(chosen);
+                cursor = chosen.transform.position;
+            }
+
+            Rigidbody2D playerRb = GetComponent<Rigidbody2D>();
+
+            if (blitzOrder.Count == 0)
+            {
+                // If no enemies are in the huge radius, perform a crisp guerrilla blink strike forward
+                Vector2 aimDir = combat != null && combat.AimDirection.sqrMagnitude > 0.001f
+                    ? combat.AimDirection.normalized
+                    : Vector2.right;
+                Vector2 blinkStart = transform.position;
+                Vector2 blinkEnd = movement != null
+                    ? movement.MoveKinematically(aimDir * 2.4f)
+                    : blinkStart + aimDir * 2.4f;
+                transform.position = new Vector3(blinkEnd.x, blinkEnd.y, transform.position.z);
+                KoalaokeVfx.SpawnSkill3TeleportBlitzStep(blinkStart, blinkEnd, aimDir);
+                yield return new WaitForSeconds(0.16f);
+                isExecutingSkill = false;
+                yield break;
+            }
+
+            movement?.CancelMovement();
+
+            const float stepDelay = 0.09f;
+            float baseStrikeDamage = 118f * (1f + (level - 1) * 0.22f);
+            float bonusStrikeDamage = stats != null ? stats.BaseDamage * 1.45f : 0f;
+
+            for (int i = 0; i < blitzOrder.Count; i++)
+            {
+                if (!IsKoalaokeActive || (health != null && !health.IsAlive))
+                {
+                    break;
+                }
+
+                EnemyHealth targetEnemy = blitzOrder[i];
+                if (targetEnemy == null || !targetEnemy.IsAlive)
+                {
+                    continue;
+                }
+
+                Vector2 prevPos = transform.position;
+                Vector2 enemyPos = targetEnemy.transform.position;
+                Vector2 arrivalPos = ResolveSafeTeleportPositionNearEnemy(enemyPos, prevPos);
+                Vector2 strikeDir = enemyPos - arrivalPos;
+                if (strikeDir.sqrMagnitude <= 0.001f)
+                {
+                    strikeDir = enemyPos - prevPos;
+                }
+                strikeDir = strikeDir.sqrMagnitude > 0.001f ? strikeDir.normalized : Vector2.right;
+
+                // Teleport Koalaoke directly to the enemy coordinate
+                if (playerRb != null)
+                {
+                    playerRb.position = arrivalPos;
+                    playerRb.linearVelocity = Vector2.zero;
+                }
+                transform.position = new Vector3(arrivalPos.x, arrivalPos.y, transform.position.z);
+                Physics2D.SyncTransforms();
+
+                activeKoalaokePose = i % 2 == 0 ? KoalaokePose.TeleportBlitz : KoalaokePose.MicSlapOmni;
+                koalaokePoseUntil = Time.time + stepDelay + 0.16f;
+                combat?.SetAimDirection(strikeDir);
+
+                KoalaokeVfx.SpawnSkill3TeleportBlitzStep(prevPos, arrivalPos, strikeDir);
+
+                bool critical = stats != null && UnityEngine.Random.value < stats.CriticalChance;
+                float hitDamage = (baseStrikeDamage + bonusStrikeDamage) * (critical ? 1.5f : 1f);
+                HashSet<int> stepHits = new HashSet<int>();
+                DamageEnemiesAroundPointRadially(enemyPos, 1.85f, hitDamage, 5.2f, critical, enemyLayers, stepHits, 0.25f, 1.2f);
+
+                yield return new WaitForSeconds(stepDelay);
+            }
+
+            movement?.LockMovement(0.08f);
+            yield return new WaitForSeconds(0.08f);
+            isExecutingSkill = false;
+        }
+
+        private Vector2 ResolveSafeTeleportPositionNearEnemy(Vector2 enemyPos, Vector2 fromPos)
+        {
+            Vector2 approach = fromPos - enemyPos;
+            Vector2 primaryDir = approach.sqrMagnitude > 0.001f ? approach.normalized : Vector2.left;
+            int wallMask = movement != null ? movement.EffectiveMovementMask : GameplayCollisionRules.PlayerMovementMask;
+            const float standOffset = 0.55f;
+            const float checkRadius = 0.32f;
+
+            float[] candidateAngles = { 0f, 45f, -45f, 90f, -90f, 135f, -135f, 180f };
+            foreach (float ang in candidateAngles)
+            {
+                Vector2 dir = Quaternion.Euler(0f, 0f, ang) * primaryDir;
+                Vector2 candidate = enemyPos + dir * standOffset;
+                if (ForestNavigation.Instance != null && !ForestNavigation.Instance.CanStandAt(candidate))
+                {
+                    continue;
+                }
+                if (Physics2D.OverlapCircle(candidate, checkRadius, wallMask) == null)
+                {
+                    return candidate;
+                }
+            }
+
+            return enemyPos;
+        }
+
+        /// <summary>
+        /// Skill 4 (F): Bay Koala Ho Ve — Summons a flock of baby Koalas like Koalaoke to protect the
+        /// main character and push enemies far away with DOUBLE (2x) damage
+        /// ("gọi bầy đàn gấu Koala con giống Koalaoke để bảo vệ nhân vật chính rồi đẩy ra xa kẻ địch với sát thương nhân đôi (F)").
+        /// </summary>
+        private IEnumerator KoalaokeSkill4BabyKoalaFlockRoutine(int level, LayerMask enemyLayers)
+        {
+            isExecutingSkill = true;
+            activeKoalaokePose = KoalaokePose.TeleportBlitz;
+            koalaokePoseUntil = Time.time + 0.65f;
+            movement?.LockMovement(0.20f);
+
+            float radius = 4.8f * (1f + (level - 1) * 0.06f);
+            const float duration = 0.90f;
+            KoalaokeVfx.SpawnSkill4BabyKoalaFlock(transform, radius, duration);
+
+            // Phase 1: Protective ring of baby Koalas shielding the main character (heal + close-range guard)
+            if (health != null && health.IsAlive && stats != null)
+            {
+                health.Heal(stats.MaxHealth * 0.18f);
+            }
+
+            yield return new WaitForSeconds(0.22f);
+            float guardBase = (45f * (1f + (level - 1) * 0.18f)) + (stats != null ? stats.BaseDamage : 30f);
+            HashSet<int> guardHits = new HashSet<int>();
+            DamageEnemiesAroundPointRadially(transform.position, 2.3f, guardBase, 6.0f, false, enemyLayers, guardHits, 0.35f, 1.5f);
+
+            // Phase 2: Baby Koalas surge outward, pushing enemies far away with DOUBLE (2.0x) damage!
+            yield return new WaitForSeconds(0.24f);
+            float standardBase = (78f * (1f + (level - 1) * 0.2f)) + (stats != null ? stats.BaseDamage : 36f);
+            bool critical = stats != null && UnityEngine.Random.value < stats.CriticalChance;
+            float doubleDamage = standardBase * 2.0f * (critical ? 1.5f : 1f);
+
+            Vector2 center = transform.position;
+            HashSet<int> pushHits = new HashSet<int>();
+            Collider2D[] hits = Physics2D.OverlapCircleAll(center, radius, enemyLayers);
+            foreach (Collider2D hit in hits)
+            {
+                if (hit == null || hit.CompareTag("Player")) continue;
+                Vector2 toEnemy = (Vector2)hit.transform.position - center;
+                Vector2 pushDir = toEnemy.sqrMagnitude > 0.001f ? toEnemy.normalized : Vector2.right;
+
+                int countBefore = pushHits.Count;
+                TryApplySkillDamage(hit, center, pushDir, doubleDamage, 14.0f, critical, pushHits, 0.45f, 2.5f);
+                if (pushHits.Count > countBefore)
+                {
+                    // Push enemy far away to the outer perimeter of the baby koala surge
+                    Transform enemyRoot = hit.GetComponentInParent<EnemyHealth>()?.transform ?? hit.transform;
+                    Rigidbody2D enemyRb = enemyRoot.GetComponent<Rigidbody2D>();
+                    Vector2 pushedPos = center + pushDir * Mathf.Max(toEnemy.magnitude + 2.2f, radius * 0.92f);
+                    if (enemyRb != null)
+                    {
+                        enemyRb.position = pushedPos;
+                    }
+                    enemyRoot.position = new Vector3(pushedPos.x, pushedPos.y, enemyRoot.position.z);
+                }
+            }
+
+            yield return new WaitForSeconds(0.16f);
             isExecutingSkill = false;
         }
 
@@ -1853,6 +2249,45 @@ namespace TopDownGame.Player
                         AnDuongVuongVisualFactory.GetSkillIcon(3),
                         210f, 36f, 14.0f, 11.5f,
                         new Color(1f, 0.38f, 0.15f, 1f))
+                };
+            }
+
+            if (koalaokeSkills == null || koalaokeSkills.Length != 4 || koalaokeSkills[0] == null)
+            {
+                koalaokeSkills = new[]
+                {
+                    CreateRuntimeSkillData(
+                        "Koalaoke",
+                        SkillId.Fireball,
+                        "Micro Tát Bát Phương",
+                        "Dùng Micro tát kẻ địch ở mọi phương hướng xung quanh (360°), gây sát thương và đánh bật quân địch.",
+                        KoalaokeVisualFactory.GetSkillIcon(0),
+                        75f, 15f, 2.4f, 3.6f,
+                        new Color(1f, 0.42f, 0.78f, 1f)),
+                    CreateRuntimeSkillData(
+                        "Koalaoke",
+                        SkillId.IceDash,
+                        "Khúc Ca Vang Vọng",
+                        "Dùng micro hát vang vọng tạo các cơn sóng âm thanh tấn công kẻ địch ở nhiều phương hướng xung quanh.",
+                        KoalaokeVisualFactory.GetSkillIcon(1),
+                        136f, 22f, 3.8f, 4.9f,
+                        new Color(0.30f, 0.92f, 1.00f, 1f)),
+                    CreateRuntimeSkillData(
+                        "Koalaoke",
+                        SkillId.SwordSpin,
+                        "Tốc Biến Du Kích",
+                        "Phát hiện toàn bộ kẻ địch trong bán kính khổng lồ rồi liên tục tốc biến (teleport) tới từng tọa độ có kẻ địch để vung Micro đánh hạ chúng.",
+                        KoalaokeVisualFactory.GetSkillIcon(2),
+                        155f, 26f, 6.8f, 22.0f,
+                        new Color(1f, 0.85f, 0.28f, 1f)),
+                    CreateRuntimeSkillData(
+                        "Koalaoke",
+                        SkillId.LightningStrike,
+                        "Bầy Koala Hộ Vệ",
+                        "Gọi bầy đàn gấu Koala con giống Koalaoke để bảo vệ nhân vật chính rồi đẩy ra xa kẻ địch với sát thương nhân đôi (x2).",
+                        KoalaokeVisualFactory.GetSkillIcon(3),
+                        180f, 32f, 7.5f, 4.8f,
+                        new Color(1f, 0.55f, 0.88f, 1f))
                 };
             }
         }

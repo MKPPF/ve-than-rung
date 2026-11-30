@@ -15,10 +15,11 @@ namespace TopDownGame.Player
         [SerializeField] private HeroSelectionUI selectionUI;
 
         public string InteractionPrompt =>
-            (ThanhGiongHeroController.IsHeroUnlocked(HeroCharacterId.AnDuongVuong) ||
+            (ThanhGiongHeroController.IsHeroUnlocked(HeroCharacterId.Koalaoke) ||
+             ThanhGiongHeroController.IsHeroUnlocked(HeroCharacterId.AnDuongVuong) ||
              ThanhGiongHeroController.IsHeroUnlocked(HeroCharacterId.ThanhGiong) ||
              ThanhGiongHeroController.IsHeroUnlocked(HeroCharacterId.SonTinh))
-                ? "E / Nhấp đúp - Đài Anh Hùng (Chọn An Dương Vương / Sơn Tinh / Thánh Gióng)"
+                ? "E / Nhấp đúp - Đài Anh Hùng (Chọn Koalaoke / An Dương Vương / Sơn Tinh / Thánh Gióng)"
                 : "E / Nhấp đúp - Đài Anh Hùng (Xem điều kiện mở khóa Anh Hùng)";
         public string Prompt => InteractionPrompt;
         public bool CanInteract => true;

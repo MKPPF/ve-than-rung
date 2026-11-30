@@ -25,8 +25,10 @@ namespace TopDownGame.Player
         public bool ClickToShoot => clickToShoot;
         [Header("Auto Attack")]
         [SerializeField] private bool autoAttackEnabled = true;
+        [SerializeField] private bool autoMoveToTarget = true;
         [SerializeField, Min(0.03f)] private float autoTargetScanInterval = 0.08f;
         [SerializeField, Min(1f)] private float autoSkillSearchRange = 7f;
+        [SerializeField, Min(1f)] private float autoMoveSearchRange = 28f;
         [SerializeField, Min(0f)] private float autoCombatResumeDelay = 0.12f;
         [SerializeField, Min(0f)] private float stationarySpeedThreshold = 0.08f;
 
@@ -39,11 +41,13 @@ namespace TopDownGame.Player
         private bool coolingDown;
         private float nextAutoTargetScanTime;
         private float lastMovementTime;
+        private bool hasDetectedEnemyOnce;
         private PlayerDodge dodge;
         private ThanhGiongHeroController thanhGiongHero;
 
         public Vector2 AimDirection { get; private set; } = Vector2.right;
         public bool AutoAttackEnabled => autoAttackEnabled;
+        public bool HasDetectedEnemyOnce => hasDetectedEnemyOnce;
         public bool IsAttacking => coolingDown;
         public bool CanRunAutoCombat => autoAttackEnabled && !coolingDown && !(dodge != null && dodge.IsDodging) &&
             IsStationaryForAutoCombat() &&
@@ -102,17 +106,43 @@ namespace TopDownGame.Player
 
         private void LateUpdate()
         {
-            if (dodge != null && dodge.IsDodging) return;
-            if (skillManager != null && skillManager.IsCasting) return;
-            if (TopDownGame.Core.GameplayState.IsInputBlocked || Time.timeScale <= 0f) return;
+            if (dodge != null && dodge.IsDodging)
+            {
+                movement?.ClearAutoCombatMoveDirection();
+                return;
+            }
+            if (skillManager != null && skillManager.IsCasting)
+            {
+                movement?.ClearAutoCombatMoveDirection();
+                return;
+            }
+            if (TopDownGame.Core.GameplayState.IsInputBlocked || Time.timeScale <= 0f)
+            {
+                movement?.ClearAutoCombatMoveDirection();
+                return;
+            }
             if (!autoAttackEnabled || coolingDown || Time.time < nextShotTime)
             {
+                if (!autoAttackEnabled)
+                {
+                    movement?.ClearAutoCombatMoveDirection();
+                }
                 return;
             }
 
             if (!IsStationaryForAutoCombat())
             {
+                movement?.ClearAutoCombatMoveDirection();
                 lastMovementTime = Time.time;
+                // Track first-time enemy detection even while the player is manually walking into combat
+                if (!hasDetectedEnemyOnce && Time.time >= nextAutoTargetScanTime)
+                {
+                    nextAutoTargetScanTime = Time.time + autoTargetScanInterval;
+                    if (TryFindNearestAutoTarget(autoSkillSearchRange, out _, out _, out _))
+                    {
+                        hasDetectedEnemyOnce = true;
+                    }
+                }
                 return;
             }
 
@@ -124,15 +154,27 @@ namespace TopDownGame.Player
             if (Time.time >= nextAutoTargetScanTime)
             {
                 nextAutoTargetScanTime = Time.time + autoTargetScanInterval;
-                if (TryFindNearestAutoTarget(autoSkillSearchRange,
+                bool canAutoMoveNow = autoMoveToTarget && hasDetectedEnemyOnce;
+                float scanRange = canAutoMoveNow
+                    ? Mathf.Max(autoSkillSearchRange, autoMoveSearchRange)
+                    : autoSkillSearchRange;
+                if (TryFindNearestAutoTarget(scanRange,
                     out EnemyHealth target, out Vector2 targetDirection,
                     out float targetDistance))
                 {
+                    // Unlock auto-movement from the moment the character detects an enemy for the first time
+                    hasDetectedEnemyOnce = true;
+                    canAutoMoveNow = autoMoveToTarget && hasDetectedEnemyOnce;
+
                     AimDirection = targetDirection;
-                    if (!TopDownGame.Core.GestureInputState.IsActive &&
+                    bool hasLineOfSight = movement == null ||
+                        movement.HasClearLineOfSightTo(target.transform.position);
+
+                    if (hasLineOfSight && !TopDownGame.Core.GestureInputState.IsActive &&
                         skillManager != null && skillManager.TryAutoCast(
                         target.transform.position, targetDistance))
                     {
+                        movement?.ClearAutoCombatMoveDirection();
                         return;
                     }
 
@@ -144,23 +186,67 @@ namespace TopDownGame.Player
                     float effectiveAutoRange = thanhGiongHero != null && thanhGiongHero.IsCustomHeroActive
                         ? Mathf.Max(attackRange, thanhGiongHero.CustomNormalAttackRange)
                         : attackRange;
+
+                    // If an obstacle blocks line-of-sight or an offensive skill (Q/E/R/F) is ready
+                    // out of range, steer around obstacles to reach a clear attack position.
+                    if (canAutoMoveNow && (!hasLineOfSight ||
+                        (!TopDownGame.Core.GestureInputState.IsActive &&
+                         skillManager != null &&
+                         skillManager.HasReadyOffensiveSkillOutOfRange(targetDistance, out _))))
+                    {
+                        SteerAutoCombatTowards(target.transform.position, targetDirection);
+                        return;
+                    }
+
                     if (targetDistance <= effectiveAutoRange)
                     {
+                        movement?.ClearAutoCombatMoveDirection();
                         StartCoroutine(AttackRoutine(targetDirection, true));
                     }
+                    else if (canAutoMoveNow)
+                    {
+                        SteerAutoCombatTowards(target.transform.position, targetDirection);
+                    }
                 }
+                else
+                {
+                    movement?.ClearAutoCombatMoveDirection();
+                }
+            }
+        }
+
+        private void SteerAutoCombatTowards(Vector2 targetPosition, Vector2 directDirection)
+        {
+            if (movement == null || movement.WantsToMove)
+            {
+                return;
+            }
+
+            if (movement.TryFindAutoCombatSteerDirection(targetPosition, out Vector2 steerDirection))
+            {
+                movement.SetAutoCombatMoveDirection(steerDirection);
+            }
+            else
+            {
+                movement.ClearAutoCombatMoveDirection();
             }
         }
 
         private bool IsStationaryForAutoCombat()
         {
-            return movement == null || (!movement.WantsToMove &&
-                movement.CurrentVelocity.magnitude <= stationarySpeedThreshold);
+            if (movement == null) return true;
+            if (movement.WantsToMove) return false;
+            if (movement.IsAutoCombatMoving) return true;
+            return movement.CurrentVelocity.magnitude <= stationarySpeedThreshold;
         }
 
         public void SetAutoAttackEnabled(bool enabled, bool rememberForSession = false)
         {
             autoAttackEnabled = enabled;
+            if (!enabled)
+            {
+                movement?.ClearAutoCombatMoveDirection();
+            }
             if (rememberForSession) PlayerAutomationState.SetAutoAttackEnabled(enabled);
             nextAutoTargetScanTime = 0f;
         }
@@ -353,6 +439,7 @@ namespace TopDownGame.Player
                     continue;
                 }
 
+                hasDetectedEnemyOnce = true;
                 damageable.TakeDamage(new DamageInfo(damage, gameObject,
                     hit.ClosestPoint(transform.position), direction, effectiveKnockback, critical));
             }

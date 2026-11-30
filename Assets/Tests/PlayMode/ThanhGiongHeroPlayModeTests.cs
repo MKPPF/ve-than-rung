@@ -60,6 +60,11 @@ namespace TopDownGame.Tests.PlayMode
                 Object.Destroy(vfx.gameObject);
             }
 
+            foreach (KoalaokeVfx vfx in Object.FindObjectsByType<KoalaokeVfx>())
+            {
+                Object.Destroy(vfx.gameObject);
+            }
+
             yield return null;
         }
 
@@ -320,6 +325,119 @@ namespace TopDownGame.Tests.PlayMode
             Assert.That(longRangeTarget.CurrentHealth, Is.LessThan(hpBefore),
                 "Skill 4 (F - Thien Tru Than Tien) must bombard distant enemy from afar.");
             Object.Destroy(longRangeTarget.gameObject);
+        }
+
+        [UnityTest]
+        public IEnumerator KoalaokeExecutesNormalAttackAndAllFourMicrophoneSkillsAndAutoCombatMovesToEnemy()
+        {
+            SetupTestPlayer("KoalaokeTestPlayer", out SpriteRenderer sr, out Rigidbody2D rb,
+                out PlayerStats stats, out PlayerCombat combat, out SkillManager skillManager, out ThanhGiongHeroController hero);
+
+            yield return null;
+
+            hero.SelectHero(HeroCharacterId.Koalaoke, false);
+            Assert.That(hero.IsKoalaokeActive, Is.True);
+            Assert.That(skillManager.GetSkillData(0).DisplayName, Is.EqualTo("Micro Tát Bát Phương"));
+            Assert.That(skillManager.GetSkillData(1).DisplayName, Is.EqualTo("Khúc Ca Vang Vọng"));
+            Assert.That(skillManager.GetSkillData(2).DisplayName, Is.EqualTo("Tốc Biến Du Kích"));
+            Assert.That(skillManager.GetSkillData(3).DisplayName, Is.EqualTo("Bầy Koala Hộ Vệ"));
+
+            yield return null;
+            Assert.That(sr.sprite, Is.Not.Null);
+            Assert.That(sr.sprite.texture.name, Does.Contain("Koalaoke_Hero"));
+
+            // 1. Skill 1 (Q - Slot 0): Micro Tat Bat Phuong (360-degree Omni Mic Slap)
+            stats.RestoreFullMana();
+            EnemyHealth eastEnemy = SpawnDummyEnemy(new Vector2(402.2f, 400f), 2000f);
+            EnemyHealth westEnemy = SpawnDummyEnemy(new Vector2(397.8f, 400f), 2000f);
+            float eastBefore = eastEnemy.CurrentHealth;
+            float westBefore = westEnemy.CurrentHealth;
+            Assert.That(hero.TryCastKoalaokeSkill(0, null, ~0), Is.True);
+            yield return new WaitForSeconds(0.35f);
+            Assert.That(eastEnemy.CurrentHealth, Is.LessThan(eastBefore), "Q must slap enemies to the east.");
+            Assert.That(westEnemy.CurrentHealth, Is.LessThan(westBefore), "Q must slap enemies to the west (all directions).");
+            Object.Destroy(eastEnemy.gameObject);
+            Object.Destroy(westEnemy.gameObject);
+
+            // 2. Skill 2 (E - Slot 1): Khuc Ca Vang Vong (Echoing Singing Sound Waves)
+            stats.RestoreFullMana();
+            EnemyHealth northEnemy = SpawnDummyEnemy(new Vector2(400f, 403.2f), 2000f);
+            float northBefore = northEnemy.CurrentHealth;
+            Assert.That(hero.TryCastKoalaokeSkill(1, null, ~0), Is.True);
+            yield return new WaitForSeconds(0.55f);
+            Assert.That(northEnemy.CurrentHealth, Is.LessThan(northBefore), "E must damage enemies with multi-directional sound waves.");
+            Object.Destroy(northEnemy.gameObject);
+
+            // 3. Skill 3 (R - Slot 2): Toc Bien Du Kich (Guerrilla Teleport Blitz across huge radius)
+            rb.position = new Vector2(400f, 400f);
+            player.transform.position = new Vector3(400f, 400f, 0f);
+            stats.RestoreFullMana();
+            EnemyHealth blitzEnemyA = SpawnDummyEnemy(new Vector2(406.0f, 402.0f), 2000f);
+            EnemyHealth blitzEnemyB = SpawnDummyEnemy(new Vector2(414.0f, 396.0f), 2000f);
+            float hpA = blitzEnemyA.CurrentHealth;
+            float hpB = blitzEnemyB.CurrentHealth;
+            Assert.That(hero.TryCastKoalaokeSkill(2, null, ~0), Is.True);
+            yield return new WaitForSeconds(0.45f);
+            Assert.That(blitzEnemyA.CurrentHealth, Is.LessThan(hpA), "R must teleport to and strike enemy A.");
+            Assert.That(blitzEnemyB.CurrentHealth, Is.LessThan(hpB), "R must teleport across huge radius to enemy B's coordinate and strike it.");
+            Assert.That(Vector2.Distance(player.transform.position, new Vector2(414.0f, 396.0f)), Is.LessThan(2.0f),
+                "Koalaoke should arrive at the final enemy coordinate after teleport blitz.");
+            Object.Destroy(blitzEnemyA.gameObject);
+            Object.Destroy(blitzEnemyB.gameObject);
+
+            // 4. Skill 4 (F - Slot 3): Bay Koala Ho Ve (Baby Koala Flock protecting and pushing enemies far away with 2x damage)
+            rb.position = new Vector2(400f, 400f);
+            player.transform.position = new Vector3(400f, 400f, 0f);
+            stats.RestoreFullMana();
+            EnemyHealth pushTarget = SpawnDummyEnemy(new Vector2(401.8f, 400f), 2000f);
+            float pushHpBefore = pushTarget.CurrentHealth;
+            float distBefore = Vector2.Distance(player.transform.position, pushTarget.transform.position);
+            Assert.That(hero.TryCastKoalaokeSkill(3, null, ~0), Is.True);
+            yield return new WaitForSeconds(0.65f);
+            Assert.That(pushTarget.CurrentHealth, Is.LessThan(pushHpBefore), "F must deal double damage to enemies.");
+            Assert.That(Vector2.Distance(player.transform.position, pushTarget.transform.position), Is.GreaterThan(distBefore + 1.5f),
+                "F must push enemies far away from the main character.");
+            Object.Destroy(pushTarget.gameObject);
+
+            // 5. Auto-Combat Auto-Move Gated by First Enemy Detection
+            typeof(PlayerCombat).GetField("hasDetectedEnemyOnce", BindingFlags.Instance | BindingFlags.NonPublic)?.SetValue(combat, false);
+            rb.position = new Vector2(400f, 400f);
+            player.transform.position = new Vector3(400f, 400f, 0f);
+            stats.RestoreFullMana();
+
+            // Far enemy at 12m (outside initial 7m detection radius): should NOT auto-move before first detection
+            EnemyHealth farEnemy = SpawnDummyEnemy(new Vector2(412.0f, 400f), 2000f);
+            combat.SetAutoAttackEnabled(true);
+            yield return new WaitForSeconds(0.45f);
+            Assert.That(combat.HasDetectedEnemyOnce, Is.False);
+            Assert.That(rb.position.x, Is.EqualTo(400f).Within(0.05f),
+                "Before detecting an enemy for the first time, character must NOT auto-move.");
+
+            // Once an enemy enters initial detection range (<= 7m), HasDetectedEnemyOnce unlocks auto-movement!
+            EnemyHealth firstDetectedEnemy = SpawnDummyEnemy(new Vector2(406.0f, 400f), 2000f);
+            yield return new WaitForSeconds(0.95f);
+            Assert.That(combat.HasDetectedEnemyOnce, Is.True, "Detecting an enemy for the first time unlocks auto-move.");
+            Assert.That(rb.position.x, Is.GreaterThan(401.0f),
+                "After first enemy detection, auto-combat must move the character toward enemies.");
+            Object.Destroy(firstDetectedEnemy.gameObject);
+            Object.Destroy(farEnemy.gameObject);
+
+            // 6. Auto-Combat Obstacle Avoidance (navigates around a solid wall blocking direct path)
+            rb.position = new Vector2(400f, 400f);
+            player.transform.position = new Vector3(400f, 400f, 0f);
+            stats.RestoreFullMana();
+            GameObject blockerWall = new GameObject("AutoMoveBlockerWall");
+            blockerWall.transform.position = new Vector3(402.5f, 400f, 0f);
+            blockerWall.AddComponent<BoxCollider2D>().size = new Vector2(0.8f, 3.0f);
+            EnemyHealth walledEnemy = SpawnDummyEnemy(new Vector2(405.5f, 400f), 2000f);
+            Physics2D.SyncTransforms();
+
+            float startY = rb.position.y;
+            yield return new WaitForSeconds(1.0f);
+            Assert.That(Mathf.Abs(rb.position.y - startY), Is.GreaterThan(0.45f),
+                "Auto-combat steering must dodge sideways around the solid wall instead of getting stuck.");
+            Object.Destroy(blockerWall);
+            Object.Destroy(walledEnemy.gameObject);
         }
 
         private void SetupTestPlayer(string name, out SpriteRenderer sr, out Rigidbody2D rb,

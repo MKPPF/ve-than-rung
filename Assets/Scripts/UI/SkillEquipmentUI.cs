@@ -204,13 +204,21 @@ namespace TopDownGame.UI
                 return heroController?.GetAnDuongVuongSkillData(idx);
             }
 
+            if (hero == HeroCharacterId.Koalaoke)
+            {
+                heroController?.EnsureSkillDefinitions();
+                int idx = (index >= 0 && index < 4) ? index : ParseIndexFromId(id);
+                return heroController?.GetKoalaokeSkillData(idx);
+            }
+
             return skillManager != null ? skillManager.GetSkillData(id) : null;
         }
 
         private int ResolveSkillLevel(string id, int index)
         {
             HeroCharacterId hero = ActiveHero;
-            if (hero == HeroCharacterId.ThanhGiong || hero == HeroCharacterId.SonTinh || hero == HeroCharacterId.AnDuongVuong)
+            if (hero == HeroCharacterId.ThanhGiong || hero == HeroCharacterId.SonTinh ||
+                hero == HeroCharacterId.AnDuongVuong || hero == HeroCharacterId.Koalaoke)
             {
                 int idx = (index >= 0 && index < 4) ? index : ParseIndexFromId(id);
                 return heroController != null ? heroController.GetEffectiveSkillLevel(idx) : 1;
@@ -249,7 +257,8 @@ namespace TopDownGame.UI
 
             lastUpgradeFrame = Time.frameCount;
 
-            if (hero == HeroCharacterId.ThanhGiong || hero == HeroCharacterId.SonTinh || hero == HeroCharacterId.AnDuongVuong)
+            if (hero == HeroCharacterId.ThanhGiong || hero == HeroCharacterId.SonTinh ||
+                hero == HeroCharacterId.AnDuongVuong || hero == HeroCharacterId.Koalaoke)
             {
                 heroController?.UpgradeHeroSkill(hero, selectedSkill);
             }
@@ -322,6 +331,14 @@ namespace TopDownGame.UI
                         owned.Add("AnDuongVuong_" + i);
                     }
                 }
+                else if (hero == HeroCharacterId.Koalaoke)
+                {
+                    heroController?.EnsureSkillDefinitions();
+                    for (int i = 0; i < 4; i++)
+                    {
+                        owned.Add("Koalaoke_" + i);
+                    }
+                }
                 else
                 {
                     if (inventory != null)
@@ -377,6 +394,7 @@ namespace TopDownGame.UI
             {
                 windowSubtitle.text = hero switch
                 {
+                    HeroCharacterId.Koalaoke => "KOALAOKE  •  BỘ 4 CHIÊU CA HÁT & BẦY KOALA",
                     HeroCharacterId.AnDuongVuong => "AN DƯƠNG VƯƠNG  •  BỘ 4 THẦN TIỄN CỔ LOA",
                     HeroCharacterId.ThanhGiong => "THÁNH GIÓNG  •  BỘ 4 TUYỆT KỸ THIÊN VƯƠNG",
                     HeroCharacterId.SonTinh => "SƠN TINH  •  BỘ 4 THẦN LỰC DỜI NON DỰNG NÚI",
@@ -388,6 +406,7 @@ namespace TopDownGame.UI
             {
                 libraryHeading.text = hero switch
                 {
+                    HeroCharacterId.Koalaoke => "KỸ NĂNG KOALAOKE",
                     HeroCharacterId.AnDuongVuong => "KỸ NĂNG AN DƯƠNG VƯƠNG",
                     HeroCharacterId.ThanhGiong => "KỸ NĂNG THÁNH GIÓNG",
                     HeroCharacterId.SonTinh => "KỸ NĂNG SƠN TINH",
@@ -419,7 +438,12 @@ namespace TopDownGame.UI
                 int slotLevel;
                 string keyLabel = i switch { 0 => "Q", 1 => "E", 2 => "R", _ => "F" };
 
-                if (hero == HeroCharacterId.AnDuongVuong)
+                if (hero == HeroCharacterId.Koalaoke)
+                {
+                    slotData = heroController != null ? heroController.GetKoalaokeSkillData(i) : null;
+                    slotLevel = heroController != null ? heroController.GetEffectiveSkillLevel(i) : 1;
+                }
+                else if (hero == HeroCharacterId.AnDuongVuong)
                 {
                     slotData = heroController != null ? heroController.GetAnDuongVuongSkillData(i) : null;
                     slotLevel = heroController != null ? heroController.GetEffectiveSkillLevel(i) : 1;
@@ -465,7 +489,8 @@ namespace TopDownGame.UI
                 }
             }
 
-            if (hero == HeroCharacterId.ThanhGiong || hero == HeroCharacterId.SonTinh || hero == HeroCharacterId.AnDuongVuong)
+            if (hero == HeroCharacterId.ThanhGiong || hero == HeroCharacterId.SonTinh ||
+                hero == HeroCharacterId.AnDuongVuong || hero == HeroCharacterId.Koalaoke)
             {
                 if (equipButton != null)
                 {

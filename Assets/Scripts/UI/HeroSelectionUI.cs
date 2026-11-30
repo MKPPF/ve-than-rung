@@ -15,6 +15,17 @@ namespace TopDownGame.UI
     /// </summary>
     public sealed class HeroSelectionUI : MonoBehaviour
     {
+        public const string KoalaokeBioDescription =
+            "Koalaoke là cậu bé gấu Koala ở nước Úc rất thích ca hát, đặc biệt là các bài hát tiếng Việt. Các bạn có thể lên mạng xã hội tìm kiếm nhân vật này để tìm các bài hát của em ấy và ủng hộ em ấy nhé !";
+
+        private static readonly string[] KoalaokeSlotLabels =
+        {
+            "Q: Micro Tát 360°",
+            "E: Hát Sóng Âm",
+            "R: Tốc Biến Du Kích",
+            "F: Bầy Koala Con"
+        };
+
         private static readonly string[] AnDuongVuongSlotLabels =
         {
             "Q: Nhất Tiễn Thấu Giáp",
@@ -49,7 +60,8 @@ namespace TopDownGame.UI
 
         private GameObject panel;
         private ThanhGiongHeroController heroController;
-        private HeroCharacterId previewHero = HeroCharacterId.AnDuongVuong;
+        private HeroCharacterId previewHero = HeroCharacterId.Koalaoke;
+        private Button koalaokeCardButton;
         private Button anDuongVuongCardButton;
         private Button sonTinhCardButton;
         private Button thanhGiongCardButton;
@@ -194,6 +206,7 @@ namespace TopDownGame.UI
 
             string statusMsg = hero switch
             {
+                HeroCharacterId.Koalaoke => "Đã hóa thân thành KOALAOKE! Cầm Micro thi triển Q (Micro Tát 360°), E (Hát Sóng Âm), R (Tốc Biến Du Kích), F (Bầy Koala Con x2 Sát Thương).",
                 HeroCharacterId.AnDuongVuong => "Đã hóa thân thành AN DƯƠNG VƯƠNG! Giương Nỏ Thần Liên Châu bắn Q (1 Tên), E (3 Tên 3 Hướng), R (Mưa Tên Trước Mặt), F (Bão Tên Tầm Xa).",
                 HeroCharacterId.SonTinh => "Đã hóa thân thành SƠN TINH! Dùng Chuột phải/J và Q (Ném Đá), E (Dâng Núi), R (Dãy Núi Tiến), F (Núi Vây Quanh).",
                 HeroCharacterId.ThanhGiong => "Đã hóa thân thành THÁNH GIÓNG! Sử dụng Chuột phải/J và Q, E, R, F để thi triển 5 tuyệt kỹ.",
@@ -239,6 +252,14 @@ namespace TopDownGame.UI
                 : HeroCharacterId.ForestWarrior;
 
             UpdateHeroCard(
+                koalaokeCardButton,
+                HeroCharacterId.Koalaoke,
+                activeHero,
+                KoalaokeVisualFactory.GetHeroPortraitSprite(),
+                "Micro Ca Hát • Tốc Biến Du Kích • Bầy Koala",
+                "Mở khóa Koalaoke / Thử nghiệm");
+
+            UpdateHeroCard(
                 anDuongVuongCardButton,
                 HeroCharacterId.AnDuongVuong,
                 activeHero,
@@ -272,7 +293,42 @@ namespace TopDownGame.UI
 
             bool isPreviewUnlocked = ThanhGiongHeroController.IsHeroUnlocked(previewHero);
 
-            if (previewHero == HeroCharacterId.AnDuongVuong)
+            if (previewHero == HeroCharacterId.Koalaoke)
+            {
+                Sprite koaPortrait = KoalaokeVisualFactory.GetHeroPortraitSprite();
+                heroPortrait.sprite = koaPortrait;
+                heroPortrait.enabled = koaPortrait != null;
+                heroPortrait.color = isPreviewUnlocked ? Color.white : new Color(0.7f, 0.7f, 0.7f, 0.85f);
+                heroHeading.text = isPreviewUnlocked
+                    ? "KOALAOKE — CA SĨ GẤU KOALA NƯỚC ÚC"
+                    : "[KHÓA] KOALAOKE (CHƯA MỞ KHÓA)";
+                heroSubheading.text = isPreviewUnlocked
+                    ? "Thân Hình Cao Khỏe Chuẩn BMI  •  Micro Lấp Lánh  •  Tốc Biến Du Kích & Bầy Koala"
+                    : "Vượt qua các Map chiến đấu để mở khóa Koalaoke";
+
+                movesDescription.text =
+                    "<i>\"" + KoalaokeBioDescription + "\"</i>\n" +
+                    "<b>• Đánh thường [Chuột phải / J]:</b> Cầm <b>Micro</b> vung đánh kèm sóng nhạc tấn công kẻ địch.\n" +
+                    "<b>• Chiêu 1 [Phím Q] — Micro Tát Bát Phương:</b> Dùng <b>Micro tát kẻ địch ở mọi phương hướng</b> xung quanh (360°).\n" +
+                    "<b>• Chiêu 2 [Phím E] — Khúc Ca Vang Vọng:</b> Dùng <b>micro hát vang vọng tạo các cơn sóng</b> tấn công kẻ địch ở nhiều phương hướng xung quanh.\n" +
+                    "<b>• Chiêu 3 [Phím R] — Tốc Biến Du Kích:</b> Phát hiện kẻ địch trong <b>bán kính khổng lồ</b> rồi liên tục <b>teleport tới từng tọa độ có kẻ địch</b> để vung Micro đánh hạ chúng.\n" +
+                    "<b>• Chiêu 4 [Phím F] — Bầy Koala Hộ Vệ:</b> Gọi <b>bầy đàn gấu Koala con</b> giống Koalaoke để bảo vệ nhân vật chính rồi <b>đẩy ra xa kẻ địch với sát thương nhân đôi (x2)</b>.";
+
+                for (int i = 0; i < 4; i++)
+                {
+                    if (skillPreviewIcons[i] != null)
+                    {
+                        skillPreviewIcons[i].sprite = KoalaokeVisualFactory.GetSkillIcon(i);
+                        skillPreviewIcons[i].enabled = true;
+                    }
+
+                    if (skillPreviewLabels[i] != null)
+                    {
+                        skillPreviewLabels[i].text = KoalaokeSlotLabels[i];
+                    }
+                }
+            }
+            else if (previewHero == HeroCharacterId.AnDuongVuong)
             {
                 Sprite advPortrait = AnDuongVuongVisualFactory.GetHeroPortraitSprite();
                 heroPortrait.sprite = advPortrait;
@@ -422,6 +478,7 @@ namespace TopDownGame.UI
                 {
                     confirmLabel.text = previewHero switch
                     {
+                        HeroCharacterId.Koalaoke => "CHỌN NHÂN VẬT KOALAOKE",
                         HeroCharacterId.AnDuongVuong => "CHỌN AN DƯƠNG VƯƠNG",
                         HeroCharacterId.SonTinh => "CHỌN NHÂN VẬT SƠN TINH",
                         HeroCharacterId.ThanhGiong => "CHỌN NHÂN VẬT THÁNH GIÓNG",
@@ -502,7 +559,7 @@ namespace TopDownGame.UI
             rect.offsetMin = rect.offsetMax = Vector2.zero;
 
             Transform window = F.Window(EquipmentPanelLayout.CreateSurface(panel),
-                "ĐÀI ANH HÙNG", "CHỌN NHÂN VẬT  /  AN DƯƠNG VƯƠNG  •  SƠN TINH  •  THÁNH GIÓNG", Close);
+                "ĐÀI ANH HÙNG", "CHỌN NHÂN VẬT  /  KOALAOKE  •  AN DƯƠNG VƯƠNG  •  SƠN TINH  •  THÁNH GIÓNG", Close);
             TMP_Text hints = window.Find("KeyHints").GetComponent<TMP_Text>();
             hints.text = "CHUỘT / ENTER  Chọn nhân vật   •   Q / E / R / F  4 Chiêu thức   •   H / ESC  Đóng";
             hints.rectTransform.sizeDelta = new Vector2(1272f, 26f);
@@ -511,53 +568,64 @@ namespace TopDownGame.UI
             Transform listFrame = F.Frame(window, "HeroList", 24f, 122f, 380f, 724f, F.Panel);
             F.Text(listFrame, "Heading", "DANH SÁCH NHÂN VẬT", 24f, 16f, 332f, 32f, 22f, F.Gold);
 
-            anDuongVuongCardButton = F.Button(listFrame, "SelectAnDuongVuongCard", "", 22f, 54f, 336f, 104f,
+            koalaokeCardButton = F.Button(listFrame, "SelectKoalaokeCard", "", 22f, 52f, 336f, 96f,
+                () =>
+                {
+                    PreviewHero(HeroCharacterId.Koalaoke);
+                    SelectHeroImmediate(HeroCharacterId.Koalaoke);
+                });
+            F.Icon(koalaokeCardButton.transform, "Icon", KoalaokeVisualFactory.GetHeroPortraitSprite(), 10f, 8f, 76f, 76f);
+            F.Text(koalaokeCardButton.transform, "Name", "KOALAOKE", 98f, 8f, 228f, 28f, 20f, F.Gold);
+            F.Text(koalaokeCardButton.transform, "Desc", "Micro Ca Hát • Tốc Biến Du Kích • Bầy Koala", 98f, 36f, 228f, 24f, 13f, F.TextColor);
+            F.Text(koalaokeCardButton.transform, "State", "NHẤN ĐỂ CHỌN", 98f, 62f, 228f, 22f, 14f, F.Green);
+
+            anDuongVuongCardButton = F.Button(listFrame, "SelectAnDuongVuongCard", "", 22f, 156f, 336f, 96f,
                 () =>
                 {
                     PreviewHero(HeroCharacterId.AnDuongVuong);
                     SelectHeroImmediate(HeroCharacterId.AnDuongVuong);
                 });
-            F.Icon(anDuongVuongCardButton.transform, "Icon", AnDuongVuongVisualFactory.GetHeroPortraitSprite(), 10f, 12f, 80f, 80f);
-            F.Text(anDuongVuongCardButton.transform, "Name", "AN DƯƠNG VƯƠNG", 102f, 10f, 224f, 30f, 21f, F.Gold);
-            F.Text(anDuongVuongCardButton.transform, "Desc", "Nỏ Thần • Nhất Tiễn • Tam Tiễn", 102f, 40f, 224f, 26f, 14f, F.TextColor);
-            F.Text(anDuongVuongCardButton.transform, "State", "NHẤN ĐỂ CHỌN", 102f, 68f, 224f, 24f, 15f, F.Green);
+            F.Icon(anDuongVuongCardButton.transform, "Icon", AnDuongVuongVisualFactory.GetHeroPortraitSprite(), 10f, 8f, 76f, 76f);
+            F.Text(anDuongVuongCardButton.transform, "Name", "AN DƯƠNG VƯƠNG", 98f, 8f, 228f, 28f, 20f, F.Gold);
+            F.Text(anDuongVuongCardButton.transform, "Desc", "Nỏ Thần • Nhất Tiễn • Tam Tiễn", 98f, 36f, 228f, 24f, 13f, F.TextColor);
+            F.Text(anDuongVuongCardButton.transform, "State", "NHẤN ĐỂ CHỌN", 98f, 62f, 228f, 22f, 14f, F.Green);
 
-            sonTinhCardButton = F.Button(listFrame, "SelectSonTinhCard", "", 22f, 166f, 336f, 104f,
+            sonTinhCardButton = F.Button(listFrame, "SelectSonTinhCard", "", 22f, 260f, 336f, 96f,
                 () =>
                 {
                     PreviewHero(HeroCharacterId.SonTinh);
                     SelectHeroImmediate(HeroCharacterId.SonTinh);
                 });
-            F.Icon(sonTinhCardButton.transform, "Icon", SonTinhVisualFactory.GetHeroPortraitSprite(), 10f, 12f, 80f, 80f);
-            F.Text(sonTinhCardButton.transform, "Name", "SƠN TINH", 102f, 10f, 224f, 30f, 21f, F.Gold);
-            F.Text(sonTinhCardButton.transform, "Desc", "Đại Thạch • Dâng Núi • Quần Sơn", 102f, 40f, 224f, 26f, 14f, F.TextColor);
-            F.Text(sonTinhCardButton.transform, "State", "NHẤN ĐỂ CHỌN", 102f, 68f, 224f, 24f, 15f, F.Green);
+            F.Icon(sonTinhCardButton.transform, "Icon", SonTinhVisualFactory.GetHeroPortraitSprite(), 10f, 8f, 76f, 76f);
+            F.Text(sonTinhCardButton.transform, "Name", "SƠN TINH", 98f, 8f, 228f, 28f, 20f, F.Gold);
+            F.Text(sonTinhCardButton.transform, "Desc", "Đại Thạch • Dâng Núi • Quần Sơn", 98f, 36f, 228f, 24f, 13f, F.TextColor);
+            F.Text(sonTinhCardButton.transform, "State", "NHẤN ĐỂ CHỌN", 98f, 62f, 228f, 22f, 14f, F.Green);
 
-            thanhGiongCardButton = F.Button(listFrame, "SelectThanhGiongCard", "", 22f, 278f, 336f, 104f,
+            thanhGiongCardButton = F.Button(listFrame, "SelectThanhGiongCard", "", 22f, 364f, 336f, 96f,
                 () =>
                 {
                     PreviewHero(HeroCharacterId.ThanhGiong);
                     SelectHeroImmediate(HeroCharacterId.ThanhGiong);
                 });
-            F.Icon(thanhGiongCardButton.transform, "Icon", ThanhGiongVisualFactory.GetHeroPortraitSprite(), 10f, 12f, 80f, 80f);
-            F.Text(thanhGiongCardButton.transform, "Name", "THÁNH GIÓNG", 102f, 10f, 224f, 30f, 21f, F.Gold);
-            F.Text(thanhGiongCardButton.transform, "Desc", "Ngựa Sắt • Kiếm Sắt • Tre Ngà", 102f, 40f, 224f, 26f, 14f, F.TextColor);
-            F.Text(thanhGiongCardButton.transform, "State", "NHẤN ĐỂ CHỌN", 102f, 68f, 224f, 24f, 15f, F.Green);
+            F.Icon(thanhGiongCardButton.transform, "Icon", ThanhGiongVisualFactory.GetHeroPortraitSprite(), 10f, 8f, 76f, 76f);
+            F.Text(thanhGiongCardButton.transform, "Name", "THÁNH GIÓNG", 98f, 8f, 228f, 28f, 20f, F.Gold);
+            F.Text(thanhGiongCardButton.transform, "Desc", "Ngựa Sắt • Kiếm Sắt • Tre Ngà", 98f, 36f, 228f, 24f, 13f, F.TextColor);
+            F.Text(thanhGiongCardButton.transform, "State", "NHẤN ĐỂ CHỌN", 98f, 62f, 228f, 22f, 14f, F.Green);
 
-            forestCardButton = F.Button(listFrame, "SelectForestWarriorCard", "", 22f, 390f, 336f, 104f,
+            forestCardButton = F.Button(listFrame, "SelectForestWarriorCard", "", 22f, 468f, 336f, 96f,
                 () =>
                 {
                     PreviewHero(HeroCharacterId.ForestWarrior);
                     SelectHeroImmediate(HeroCharacterId.ForestWarrior);
                 });
-            F.Icon(forestCardButton.transform, "Icon", ForestWarriorVisualFactory.GetHeroPortraitSprite(), 10f, 12f, 80f, 80f);
-            F.Text(forestCardButton.transform, "Name", "CHIẾN BINH RỪNG", 102f, 10f, 224f, 30f, 21f, F.Gold);
-            F.Text(forestCardButton.transform, "Desc", "Kiếm Pháp • Kỹ Năng Tự Do", 102f, 40f, 224f, 26f, 14f, F.TextColor);
-            F.Text(forestCardButton.transform, "State", "ĐANG DÙNG", 102f, 68f, 224f, 24f, 15f, F.Green);
+            F.Icon(forestCardButton.transform, "Icon", ForestWarriorVisualFactory.GetHeroPortraitSprite(), 10f, 8f, 76f, 76f);
+            F.Text(forestCardButton.transform, "Name", "CHIẾN BINH RỪNG", 98f, 8f, 228f, 28f, 20f, F.Gold);
+            F.Text(forestCardButton.transform, "Desc", "Kiếm Pháp • Kỹ Năng Tự Do", 98f, 36f, 228f, 24f, 13f, F.TextColor);
+            F.Text(forestCardButton.transform, "State", "ĐANG DÙNG", 98f, 62f, 228f, 22f, 14f, F.Green);
 
             TMP_Text testModeNote = F.Text(listFrame, "TestModeHint",
                 "Chế độ thử nghiệm: Đã mở khóa toàn bộ anh hùng để kiểm tra chiêu thức trước khi bật khóa theo tiến trình Map.",
-                24f, 506f, 332f, 160f, 15f, F.Muted);
+                24f, 574f, 332f, 130f, 14f, F.Muted);
             testModeNote.alignment = TextAlignmentOptions.TopLeft;
 
             Transform detailFrame = F.Frame(window, "HeroDetails", 424f, 122f, 888f, 724f, F.Panel);

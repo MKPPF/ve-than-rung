@@ -218,6 +218,11 @@ namespace TopDownGame.Player
         private float movementLockedUntil;
         private float locomotionSpeed;
         private Vector2 lastLocomotionDirection;
+        private Vector2 autoCombatMoveDirection;
+        private readonly List<Vector2> autoCombatRoute = new List<Vector2>(16);
+        private Vector2 autoCombatCachedGoal;
+        private float autoCombatNextRepathTime;
+        private int autoCombatDodgeSign = 1;
 
         public Vector2 MoveDirection => moveDirection;
         public Vector2 CurrentVelocity => observedVelocity;
@@ -225,11 +230,12 @@ namespace TopDownGame.Player
             Mathf.Max(0.1f, stats != null ? stats.MoveSpeed : moveSpeed));
         public bool IsMoving => moveDirection.sqrMagnitude > 0.001f;
         public bool IsFollowingClickPath => hasClickDestination;
+        public bool IsAutoCombatMoving => autoCombatMoveDirection.sqrMagnitude > 0.001f;
         public bool WantsToMove
         {
             get
             {
-                if (hasClickDestination || moveDirection.sqrMagnitude > 0.001f)
+                if (hasClickDestination || (!IsAutoCombatMoving && moveDirection.sqrMagnitude > 0.001f))
                 {
                     return true;
                 }
@@ -303,6 +309,7 @@ namespace TopDownGame.Player
         {
             locomotionSpeed = 0f;
             moveDirection = Vector2.zero;
+            autoCombatMoveDirection = Vector2.zero;
             currentVelocity = Vector2.zero;
             impulseVelocity = Vector2.zero;
             observedVelocity = Vector2.zero;
@@ -324,6 +331,7 @@ namespace TopDownGame.Player
             if (GameplayState.IsInputBlocked || Time.timeScale <= 0f)
             {
                 moveDirection = Vector2.zero;
+                autoCombatMoveDirection = Vector2.zero;
                 currentVelocity = observedVelocity = Vector2.zero;
                 locomotionSpeed = 0f;
                 gaitStepAdvance = 0f;
@@ -334,6 +342,7 @@ namespace TopDownGame.Player
             if (IsMovementLocked)
             {
                 moveDirection = Vector2.zero;
+                autoCombatMoveDirection = Vector2.zero;
                 CancelClickMovement();
                 inputAxis = MovementAxis.None;
                 previousRawInput = Vector2.zero;
@@ -359,6 +368,7 @@ namespace TopDownGame.Player
             // so the character can naturally steer, len and hug curved roads and bends in the maps.
             if (rawInput.sqrMagnitude > 0.001f)
             {
+                autoCombatMoveDirection = Vector2.zero;
                 moveDirection = rawInput.sqrMagnitude > 1f ? rawInput.normalized : rawInput;
                 CancelClickMovement();
             }
@@ -378,6 +388,7 @@ namespace TopDownGame.Player
 
                 if (mainCamera != null)
                 {
+                    autoCombatMoveDirection = Vector2.zero;
                     BeginClickMovement(mainCamera.ScreenToWorldPoint(
                         Mouse.current.position.ReadValue()));
                 }
@@ -396,7 +407,247 @@ namespace TopDownGame.Player
                 moveDirection = ResolveClickDirection(body.position);
             }
 
+            if (moveDirection.sqrMagnitude <= 0.001f && !hasClickDestination &&
+                autoCombatMoveDirection.sqrMagnitude > 0.001f)
+            {
+                moveDirection = autoCombatMoveDirection;
+            }
+
             UpdateMovementVisual();
+        }
+
+        public void SetAutoCombatMoveDirection(Vector2 direction)
+        {
+            if (IsMovementLocked || GameplayState.IsInputBlocked || hasClickDestination)
+            {
+                autoCombatMoveDirection = Vector2.zero;
+                return;
+            }
+
+            autoCombatMoveDirection = direction.sqrMagnitude > 1f ? direction.normalized : direction;
+            if (moveDirection.sqrMagnitude <= 0.001f || IsAutoCombatMoving)
+            {
+                moveDirection = autoCombatMoveDirection;
+            }
+        }
+
+        public void ClearAutoCombatMoveDirection()
+        {
+            autoCombatRoute.Clear();
+            autoCombatNextRepathTime = 0f;
+            if (autoCombatMoveDirection.sqrMagnitude > 0.001f)
+            {
+                autoCombatMoveDirection = Vector2.zero;
+                if (!hasClickDestination && ReadInputDirection().sqrMagnitude <= 0.001f)
+                {
+                    moveDirection = Vector2.zero;
+                    currentVelocity = Vector2.zero;
+                    observedVelocity = Vector2.zero;
+                    locomotionSpeed = 0f;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Checks whether there is a solid terrain/obstacle-free straight path from the player to the destination.
+        /// Ignores enemy colliders and triggers so targets do not block navigation queries.
+        /// </summary>
+        public bool HasClearLineOfSightTo(Vector2 destination)
+        {
+            Vector2 origin = body != null ? body.position : (Vector2)transform.position;
+            return IsDirectSegmentClear(origin, destination);
+        }
+
+        /// <summary>
+        /// Computes an obstacle-avoiding movement direction toward the destination during Auto-Combat.
+        /// Uses direct cast checks first, promotes to collision-aware A* detour waypoints (and ForestNavigation
+        /// if present) when blocked by walls/props, and applies reactive feeler steering so the character
+        /// smoothly dodges obstacles and takes an alternate route to reach enemies.
+        /// </summary>
+        public bool TryFindAutoCombatSteerDirection(Vector2 destination, out Vector2 steerDirection)
+        {
+            Vector2 origin = body != null ? body.position : (Vector2)transform.position;
+            Vector2 toDest = destination - origin;
+            if (toDest.sqrMagnitude <= MovementEpsilon * MovementEpsilon)
+            {
+                steerDirection = Vector2.zero;
+                return false;
+            }
+
+            Physics2D.SyncTransforms();
+
+            if (IsDirectSegmentClear(origin, destination))
+            {
+                autoCombatRoute.Clear();
+                steerDirection = toDest.normalized;
+                return true;
+            }
+
+            Vector2 desiredDir = toDest.normalized;
+            bool foundDetourWaypoint = false;
+
+            if (TopDownGame.Enemies.ForestNavigation.Instance != null &&
+                TopDownGame.Enemies.ForestNavigation.Instance.TryWaypoint(origin, destination, out Vector2 forestWaypoint))
+            {
+                Vector2 toForestWp = forestWaypoint - origin;
+                if (toForestWp.sqrMagnitude > 0.04f && IsDirectSegmentClear(origin, forestWaypoint))
+                {
+                    desiredDir = toForestWp.normalized;
+                    foundDetourWaypoint = true;
+                }
+            }
+
+            if (!foundDetourWaypoint && body != null)
+            {
+                bool cacheInvalid = autoCombatRoute.Count == 0 ||
+                    Time.time >= autoCombatNextRepathTime ||
+                    (destination - autoCombatCachedGoal).sqrMagnitude > 1.25f;
+
+                if (cacheInvalid)
+                {
+                    autoCombatCachedGoal = destination;
+                    autoCombatNextRepathTime = Time.time + 0.25f;
+                    autoCombatRoute.Clear();
+                    if (!TryBuildDirectClickRoute(origin, destination, autoCombatRoute))
+                    {
+                        TryBuildGridClickRoute(origin, destination, autoCombatRoute);
+                    }
+                }
+
+                while (autoCombatRoute.Count > 0 &&
+                       Vector2.Distance(origin, autoCombatRoute[0]) <= 0.45f)
+                {
+                    autoCombatRoute.RemoveAt(0);
+                }
+
+                if (autoCombatRoute.Count > 0)
+                {
+                    Vector2 chosenWp = autoCombatRoute[0];
+                    // String-pull to the furthest visible detour waypoint for natural diagonal cornering
+                    for (int i = autoCombatRoute.Count - 1; i >= 0; i--)
+                    {
+                        if (IsDirectSegmentClear(origin, autoCombatRoute[i]))
+                        {
+                            chosenWp = autoCombatRoute[i];
+                            break;
+                        }
+                    }
+
+                    Vector2 toWp = chosenWp - origin;
+                    if (toWp.sqrMagnitude > 0.001f)
+                    {
+                        desiredDir = toWp.normalized;
+                        foundDetourWaypoint = true;
+                    }
+                }
+            }
+
+            // Reactive local obstacle feeler check to smoothly steer around corners/props
+            const float feelerDistance = 0.75f;
+            if (!IsDirectSegmentClear(origin, origin + desiredDir * feelerDistance))
+            {
+                float bestScore = float.NegativeInfinity;
+                Vector2 bestCandidate = Vector2.zero;
+                int bestSign = autoCombatDodgeSign;
+
+                int[] magnitudes = { 25, 50, 75, 105, 135, 160 };
+                foreach (int mag in magnitudes)
+                {
+                    int firstSign = autoCombatDodgeSign >= 0 ? 1 : -1;
+                    int[] signs = { firstSign, -firstSign };
+                    foreach (int sign in signs)
+                    {
+                        float angle = mag * sign;
+                        Vector2 candidate = ((Vector2)(Quaternion.Euler(0f, 0f, angle) * desiredDir)).normalized;
+                        if (!IsDirectSegmentClear(origin, origin + candidate * feelerDistance))
+                        {
+                            continue;
+                        }
+
+                        // Prefer directions that have longer forward clearance and stay aligned toward destination/detour
+                        float longClear = IsDirectSegmentClear(origin, origin + candidate * 1.4f) ? 1.0f : 0.0f;
+                        float goalAlign = Vector2.Dot(candidate, desiredDir);
+                        float sideBias = sign == autoCombatDodgeSign ? 0.12f : 0f;
+                        float score = longClear * 1.5f + goalAlign + sideBias;
+                        if (score > bestScore)
+                        {
+                            bestScore = score;
+                            bestCandidate = candidate;
+                            bestSign = sign;
+                        }
+                    }
+                }
+
+                if (bestCandidate.sqrMagnitude > 0.001f)
+                {
+                    autoCombatDodgeSign = bestSign;
+                    steerDirection = bestCandidate;
+                    return true;
+                }
+
+                // Only give up if neither detour pathfinding nor reactive feelers found an open direction
+                if (!foundDetourWaypoint)
+                {
+                    steerDirection = Vector2.zero;
+                    return false;
+                }
+            }
+
+            steerDirection = desiredDir;
+            return true;
+        }
+
+        private bool IsDirectSegmentClear(Vector2 origin, Vector2 targetPoint)
+        {
+            Vector2 delta = targetPoint - origin;
+            float distance = delta.magnitude;
+            if (distance <= MovementEpsilon)
+            {
+                return true;
+            }
+
+            Vector2 dir = delta / distance;
+            if (body != null)
+            {
+                pathHits.Clear();
+                body.Cast(origin, body.rotation, dir, movementFilter, pathHits, distance);
+                for (int i = 0; i < pathHits.Count; i++)
+                {
+                    if (IsAutoCombatObstacle(pathHits[i].collider))
+                    {
+                        return false;
+                    }
+                }
+
+                return true;
+            }
+
+            RaycastHit2D[] circleHits = Physics2D.CircleCastAll(origin, 0.32f, dir, distance, movementFilter.layerMask);
+            for (int i = 0; i < circleHits.Length; i++)
+            {
+                if (IsAutoCombatObstacle(circleHits[i].collider))
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        private bool IsAutoCombatObstacle(Collider2D collider)
+        {
+            if (!IsClickPathBlocker(collider) || collider.CompareTag("Player"))
+            {
+                return false;
+            }
+
+            if (collider.GetComponentInParent<TopDownGame.Enemies.EnemyHealth>() != null ||
+                collider.GetComponentInParent<TopDownGame.Enemies.EnemyBase>() != null)
+            {
+                return false;
+            }
+
+            return true;
         }
 
         public void LockMovement(float duration)
@@ -405,6 +656,7 @@ namespace TopDownGame.Player
             movementLockedUntil = Mathf.Max(movementLockedUntil,
                 Time.time + Mathf.Max(0f, duration));
             moveDirection = Vector2.zero;
+            autoCombatMoveDirection = Vector2.zero;
             currentVelocity = Vector2.zero;
             impulseVelocity = Vector2.zero;
             observedVelocity = Vector2.zero;
@@ -431,6 +683,7 @@ namespace TopDownGame.Player
             gaitStepAdvance = 0f;
             ReleaseMovementLock();
             moveDirection = Vector2.zero;
+            autoCombatMoveDirection = Vector2.zero;
             currentVelocity = Vector2.zero;
             observedVelocity = Vector2.zero;
             CancelClickMovement();
@@ -682,6 +935,7 @@ namespace TopDownGame.Player
                 return false;
             }
 
+            autoCombatMoveDirection = Vector2.zero;
             requestedClickDestination = worldDestination;
             clickPathNeedsRebuild = false;
             blockedClickPhysicsSteps = 0;

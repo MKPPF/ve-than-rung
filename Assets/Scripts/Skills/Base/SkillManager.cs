@@ -106,7 +106,15 @@ namespace TopDownGame.Skills
         public bool TryAutoCast(Vector2 targetPosition, float targetDistance)
         {
             if (TopDownGame.Core.GameplayState.IsInputBlocked || Time.timeScale <= 0f) return false;
-            if (inventory == null || stats == null || inventory.Slots.Count == 0)
+            if (stats == null) stats = GetComponent<PlayerStats>();
+            if (inventory == null) inventory = GetComponent<SkillInventory>();
+            if (thanhGiongHero == null)
+            {
+                thanhGiongHero = GetComponent<ThanhGiongHeroController>();
+            }
+            bool isCustomHero = thanhGiongHero != null && thanhGiongHero.IsCustomHeroActive;
+            int slotCount = isCustomHero ? 4 : (inventory != null ? inventory.Slots.Count : 0);
+            if (stats == null || slotCount == 0 || (!isCustomHero && inventory == null))
             {
                 return false;
             }
@@ -119,39 +127,111 @@ namespace TopDownGame.Skills
 
             // Defensive skills are conditional so auto mode does not waste
             // healing at full health or shielding when no enemy is threatening.
-            for (int i = 0; i < inventory.Slots.Count; i++)
+            if (!isCustomHero)
             {
-                SkillData data = GetSkillData(i);
-                if (data == null || !ShouldAutoCastUtility(data.Id,
-                    targetDistance))
+                for (int i = 0; i < slotCount; i++)
                 {
-                    continue;
-                }
+                    SkillData data = GetSkillData(i);
+                    if (data == null || !ShouldAutoCastUtility(data.Id,
+                        targetDistance))
+                    {
+                        continue;
+                    }
 
-                if (TryCastSlot(i, true, targetPosition))
-                {
-                    nextAutoSkillSlot = (i + 1) % inventory.Slots.Count;
-                    return true;
+                    if (TryCastSlot(i, true, targetPosition))
+                    {
+                        nextAutoSkillSlot = (i + 1) % slotCount;
+                        return true;
+                    }
                 }
             }
 
             // Rotate through offensive slots instead of always consuming the
             // first ready skill. This lets Q/E/R/F all participate in combat.
-            for (int offset = 0; offset < inventory.Slots.Count; offset++)
+            for (int offset = 0; offset < slotCount; offset++)
             {
-                int slotIndex = (nextAutoSkillSlot + offset) %
-                    inventory.Slots.Count;
+                int slotIndex = (nextAutoSkillSlot + offset) % slotCount;
                 SkillData data = GetSkillData(slotIndex);
-                if (data == null || IsUtilitySkill(data.Id) ||
-                    targetDistance > Mathf.Max(0.75f,
-                        EffectiveRange(data, inventory.Slots[slotIndex].level)))
+                if (data == null || (!isCustomHero && IsUtilitySkill(data.Id)))
+                {
+                    continue;
+                }
+
+                int skillLevel = isCustomHero
+                    ? thanhGiongHero.GetEffectiveSkillLevel(slotIndex)
+                    : inventory.Slots[slotIndex].level;
+                if (targetDistance > Mathf.Max(0.75f, EffectiveRange(data, skillLevel)))
                 {
                     continue;
                 }
 
                 if (TryCastSlot(slotIndex, true, targetPosition))
                 {
-                    nextAutoSkillSlot = (slotIndex + 1) % inventory.Slots.Count;
+                    nextAutoSkillSlot = (slotIndex + 1) % slotCount;
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// Checks if any equipped offensive skill (Q/E/R/F) is ready off cooldown and has sufficient mana,
+        /// but the target enemy is currently beyond that skill's effective range so auto-combat should move closer.
+        /// </summary>
+        public bool HasReadyOffensiveSkillOutOfRange(float targetDistance, out float desiredRange)
+        {
+            desiredRange = 0f;
+            if (stats == null) stats = GetComponent<PlayerStats>();
+            if (inventory == null) inventory = GetComponent<SkillInventory>();
+            if (TopDownGame.Core.GameplayState.IsInputBlocked || Time.timeScale <= 0f || IsCasting || stats == null)
+            {
+                return false;
+            }
+
+            if (thanhGiongHero == null)
+            {
+                thanhGiongHero = GetComponent<ThanhGiongHeroController>();
+            }
+            bool isCustomHero = thanhGiongHero != null && thanhGiongHero.IsCustomHeroActive;
+            int slotCount = isCustomHero ? 4 : (inventory != null ? inventory.Slots.Count : 0);
+            if (slotCount == 0 || (!isCustomHero && inventory == null))
+            {
+                return false;
+            }
+
+            for (int offset = 0; offset < slotCount; offset++)
+            {
+                int slotIndex = (nextAutoSkillSlot + offset) % slotCount;
+                SkillData data = GetSkillData(slotIndex);
+                if (data == null || (!isCustomHero && IsUtilitySkill(data.Id)))
+                {
+                    continue;
+                }
+
+                if (GetCooldownRemaining(slotIndex) > 0.001f || stats.CurrentMana < data.ManaCost)
+                {
+                    continue;
+                }
+
+                if (!isCustomHero)
+                {
+                    SkillSlot slot = inventory.Slots[slotIndex];
+                    if (slot.IsEmpty) continue;
+                    SkillId id = ParseId(slot.skillId);
+                    if (!skillComponents.TryGetValue(id, out SkillBase comp) || !comp.IsInitialized)
+                    {
+                        continue;
+                    }
+                }
+
+                int skillLevel = isCustomHero
+                    ? thanhGiongHero.GetEffectiveSkillLevel(slotIndex)
+                    : inventory.Slots[slotIndex].level;
+                float range = Mathf.Max(0.75f, EffectiveRange(data, skillLevel));
+                if (targetDistance > range)
+                {
+                    desiredRange = range;
                     return true;
                 }
             }
@@ -274,11 +354,18 @@ namespace TopDownGame.Skills
         private bool TryCastSlot(int slotIndex, bool ignoreInteraction,
             Vector2? targetPosition)
         {
+            if (thanhGiongHero == null)
+            {
+                thanhGiongHero = GetComponent<ThanhGiongHeroController>();
+            }
+            bool isCustomHero = thanhGiongHero != null && thanhGiongHero.IsCustomHeroActive;
+            int maxSlots = isCustomHero ? 4 : (inventory != null ? inventory.Slots.Count : 0);
+
             if (GetComponent<PlayerDodge>()?.IsDodging == true || IsCasting || castController==null || !castController.isActiveAndEnabled ||
-                !isActiveAndEnabled || inventory == null || stats == null ||
+                !isActiveAndEnabled || (!isCustomHero && inventory == null) || stats == null ||
                 (health != null && !health.IsAlive) ||
                 TopDownGame.Core.GameplayState.IsInputBlocked || Time.timeScale <= 0f ||
-                slotIndex < 0 || slotIndex >= inventory.Slots.Count)
+                slotIndex < 0 || slotIndex >= maxSlots)
             {
                 return false;
             }
@@ -289,11 +376,7 @@ namespace TopDownGame.Skills
                 return false;
             }
 
-            if (thanhGiongHero == null)
-            {
-                thanhGiongHero = GetComponent<ThanhGiongHeroController>();
-            }
-            if (thanhGiongHero != null && thanhGiongHero.IsCustomHeroActive)
+            if (isCustomHero)
             {
                 return thanhGiongHero.TryCastActiveHeroSkill(slotIndex, targetPosition, ~0);
             }

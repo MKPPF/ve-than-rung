@@ -19,6 +19,40 @@ namespace TopDownGame.Tests.EditMode
             Assert.That(ThanhGiongHeroController.IsHeroUnlocked(HeroCharacterId.ThanhGiong), Is.True);
             Assert.That(ThanhGiongHeroController.IsHeroUnlocked(HeroCharacterId.SonTinh), Is.True);
             Assert.That(ThanhGiongHeroController.IsHeroUnlocked(HeroCharacterId.AnDuongVuong), Is.True);
+            Assert.That(ThanhGiongHeroController.IsHeroUnlocked(HeroCharacterId.Koalaoke), Is.True);
+        }
+
+        [Test]
+        public void KoalaokeVisualFactoryGeneratesAllPosesMicrophoneBabyKoalasAndSkillIcons()
+        {
+            foreach (KoalaokePose pose in System.Enum.GetValues(typeof(KoalaokePose)))
+            {
+                for (int stride = 0; stride < 4; stride++)
+                {
+                    Sprite sp = KoalaokeVisualFactory.GetHeroSprite(stride, pose);
+                    Assert.That(sp, Is.Not.Null, $"Pose {pose} frame {stride}");
+                    Assert.That(sp.texture.width, Is.EqualTo(192));
+                    Assert.That(sp.texture.height, Is.EqualTo(208));
+                    Assert.That(sp.pixelsPerUnit, Is.EqualTo(136f).Within(0.01f));
+                    Assert.That(sp.bounds.size.x, Is.InRange(1.2f, 1.7f), "Koalaoke width must match other heroes.");
+                    Assert.That(sp.bounds.size.y, Is.InRange(1.2f, 1.7f), "Koalaoke height must match other heroes.");
+                }
+            }
+
+            Assert.That(KoalaokeVisualFactory.GetMicrophoneSprite(), Is.Not.Null);
+            Assert.That(KoalaokeVisualFactory.GetSoundWaveSprite(), Is.Not.Null);
+            Assert.That(KoalaokeVisualFactory.GetMiniKoalaSprite(), Is.Not.Null);
+            Assert.That(KoalaokeVisualFactory.GetMusicAuraRingSprite(), Is.Not.Null);
+            Assert.That(KoalaokeVisualFactory.GetHeroPortraitSprite(), Is.Not.Null);
+
+            for (int slot = 0; slot < 4; slot++)
+            {
+                Sprite icon = KoalaokeVisualFactory.GetSkillIcon(slot);
+                Assert.That(icon, Is.Not.Null, "Koalaoke Skill Slot " + slot);
+            }
+
+            Assert.That(HeroSelectionUI.KoalaokeBioDescription,
+                Is.EqualTo("Koalaoke là cậu bé gấu Koala ở nước Úc rất thích ca hát, đặc biệt là các bài hát tiếng Việt. Các bạn có thể lên mạng xã hội tìm kiếm nhân vật này để tìm các bài hát của em ấy và ủng hộ em ấy nhé !"));
         }
 
         [Test]
@@ -153,6 +187,21 @@ namespace TopDownGame.Tests.EditMode
                 Assert.That(skill.Icon, Is.Not.Null);
             }
 
+            string[] expectedKoalaokeNames =
+            {
+                "Micro Tát Bát Phương",
+                "Khúc Ca Vang Vọng",
+                "Tốc Biến Du Kích",
+                "Bầy Koala Hộ Vệ"
+            };
+            for (int i = 0; i < 4; i++)
+            {
+                SkillData skill = hero.GetKoalaokeSkillData(i);
+                Assert.That(skill, Is.Not.Null);
+                Assert.That(skill.DisplayName, Is.EqualTo(expectedKoalaokeNames[i]));
+                Assert.That(skill.Icon, Is.Not.Null);
+            }
+
             Scene lobby = EditorSceneManager.OpenScene("Assets/Scenes/Lobby.unity", OpenSceneMode.Additive);
             try
             {
@@ -273,6 +322,21 @@ namespace TopDownGame.Tests.EditMode
                 Assert.That(advE.DisplayName, Is.EqualTo("Tam Tiễn Tề Phát"));
                 Assert.That(advR.DisplayName, Is.EqualTo("Hô Thiên Giáng Tiễn"));
                 Assert.That(advF.DisplayName, Is.EqualTo("Thiên Tru Thần Tiễn"));
+                ui.Close();
+
+                // 5. Koalaoke
+                heroController.SelectHero(HeroCharacterId.Koalaoke, false);
+                ui.Open();
+                SkillData koaQ = (SkillData)method.Invoke(ui, new object[] { "Koalaoke_0", 0 });
+                SkillData koaE = (SkillData)method.Invoke(ui, new object[] { "Koalaoke_1", 1 });
+                SkillData koaR = (SkillData)method.Invoke(ui, new object[] { "Koalaoke_2", 2 });
+                SkillData koaF = (SkillData)method.Invoke(ui, new object[] { "Koalaoke_3", 3 });
+
+                Assert.That(koaQ, Is.Not.Null);
+                Assert.That(koaQ.DisplayName, Is.EqualTo("Micro Tát Bát Phương"));
+                Assert.That(koaE.DisplayName, Is.EqualTo("Khúc Ca Vang Vọng"));
+                Assert.That(koaR.DisplayName, Is.EqualTo("Tốc Biến Du Kích"));
+                Assert.That(koaF.DisplayName, Is.EqualTo("Bầy Koala Hộ Vệ"));
                 ui.Close();
             }
             finally
