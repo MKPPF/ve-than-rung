@@ -440,6 +440,177 @@ namespace TopDownGame.Tests.PlayMode
             Object.Destroy(walledEnemy.gameObject);
         }
 
+        [UnityTest]
+        public IEnumerator AllHeroesChargeFirstEnemyAndRerouteToNearestEnemyWhenOpponentDodges()
+        {
+            SetupTestPlayer("AllHeroesSmartAutoPlayer", out SpriteRenderer _, out Rigidbody2D rb,
+                out PlayerStats stats, out PlayerCombat combat, out SkillManager _, out ThanhGiongHeroController hero);
+
+            CircleCollider2D playerCol = player.AddComponent<CircleCollider2D>();
+            playerCol.radius = 0.42f;
+            PlayerMovement movement = player.GetComponent<PlayerMovement>();
+
+            yield return null;
+
+            HeroCharacterId[] allHeroes =
+            {
+                HeroCharacterId.ForestWarrior,
+                HeroCharacterId.ThanhGiong,
+                HeroCharacterId.SonTinh,
+                HeroCharacterId.AnDuongVuong,
+                HeroCharacterId.Koalaoke
+            };
+
+            foreach (HeroCharacterId heroId in allHeroes)
+            {
+                hero.SelectHero(heroId, false);
+                typeof(PlayerCombat).GetField("hasDetectedEnemyOnce", BindingFlags.Instance | BindingFlags.NonPublic)
+                    ?.SetValue(combat, false);
+                rb.position = new Vector2(400f, 400f);
+                player.transform.position = new Vector3(400f, 400f, 0f);
+                movement.CancelMovement();
+                stats.RestoreFullMana();
+                combat.SetAutoAttackEnabled(true);
+
+                // 1. Encounter first enemy -> hero immediately locks on, charges in, and deals damage
+                EnemyHealth primaryEnemy = SpawnDummyEnemy(new Vector2(406.5f, 400f), 5000f);
+                float primaryHpInitial = primaryEnemy.CurrentHealth;
+                Physics2D.SyncTransforms();
+
+                float deadline = Time.time + 2.2f;
+                while (Time.time < deadline && primaryEnemy.CurrentHealth >= primaryHpInitial &&
+                       rb.position.x < 401.2f)
+                {
+                    yield return null;
+                }
+
+                Assert.That(combat.HasDetectedEnemyOnce, Is.True,
+                    $"{heroId} must detect the first enemy in range.");
+                Assert.That(rb.position.x > 400.6f || primaryEnemy.CurrentHealth < primaryHpInitial, Is.True,
+                    $"{heroId} must charge in and attack upon encountering the first enemy.");
+
+                // 2. Opponent dodges far away behind a wall while a nearby enemy appears ->
+                //    hero detects the dodge, finds the nearby enemy, plans an obstacle-free route, and attacks it!
+                GameObject obstacleWall = new GameObject("DodgeTestWall_" + heroId);
+                obstacleWall.transform.position = new Vector3(rb.position.x + 2.2f, rb.position.y + 1.8f, 0f);
+                obstacleWall.AddComponent<BoxCollider2D>().size = new Vector2(0.8f, 2.8f);
+
+                // Primary enemy dodges far away (18m east)
+                Vector2 dodgedFarPos = rb.position + new Vector2(18f, 0f);
+                primaryEnemy.GetComponent<Rigidbody2D>().position = dodgedFarPos;
+                primaryEnemy.transform.position = new Vector3(dodgedFarPos.x, dodgedFarPos.y, 0f);
+
+                // Nearby enemy behind/around the wall at ~4.6m northeast
+                Vector2 nearbyPos = rb.position + new Vector2(4.4f, 2.0f);
+                EnemyHealth nearbyEnemy = SpawnDummyEnemy(nearbyPos, 5000f);
+                float nearbyHpBefore = nearbyEnemy.CurrentHealth;
+                Physics2D.SyncTransforms();
+
+                float retargetDeadline = Time.time + 3.0f;
+                while (Time.time < retargetDeadline && nearbyEnemy.CurrentHealth >= nearbyHpBefore)
+                {
+                    yield return null;
+                }
+
+                Assert.That(combat.CurrentAutoTarget, Is.EqualTo(nearbyEnemy),
+                    $"{heroId} must switch to the nearer enemy when the first opponent dodges away.");
+                Assert.That(nearbyEnemy.CurrentHealth, Is.LessThan(nearbyHpBefore),
+                    $"{heroId} must build a route around obstacles to the nearby enemy and continue attacking.");
+
+                Object.Destroy(obstacleWall);
+                Object.Destroy(primaryEnemy.gameObject);
+                Object.Destroy(nearbyEnemy.gameObject);
+                yield return null;
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator AutoCombatRandomlyPicksOneNearbyEnemyAndCommitsWithoutOscillating()
+        {
+            SetupTestPlayer("SmartRandomCommitPlayer", out SpriteRenderer _, out Rigidbody2D rb,
+                out PlayerStats stats, out PlayerCombat combat, out SkillManager _, out ThanhGiongHeroController hero);
+
+            CircleCollider2D playerCol = player.AddComponent<CircleCollider2D>();
+            playerCol.radius = 0.42f;
+            PlayerMovement movement = player.GetComponent<PlayerMovement>();
+            hero.SelectHero(HeroCharacterId.ForestWarrior, false);
+            yield return null;
+
+            EnemyHealth northEnemy = SpawnDummyEnemy(new Vector2(400f, 404.2f), 5000f);
+            EnemyHealth southEnemy = SpawnDummyEnemy(new Vector2(400f, 395.8f), 5000f);
+            Physics2D.SyncTransforms();
+
+            rb.position = new Vector2(400f, 400f);
+            player.transform.position = new Vector3(400f, 400f, 0f);
+            movement.CancelMovement();
+            stats.RestoreFullMana();
+            combat.SetAutoAttackEnabled(true);
+
+            // Wait until character locks onto 1 target and charges toward it
+            float lockDeadline = Time.time + 1.0f;
+            while (Time.time < lockDeadline && combat.CurrentAutoTarget == null)
+            {
+                yield return null;
+            }
+
+            EnemyHealth lockedTarget = combat.CurrentAutoTarget;
+            Assert.That(lockedTarget == northEnemy || lockedTarget == southEnemy, Is.True,
+                "Auto-combat must pick one of the nearby enemies.");
+
+            // Observe for 0.85s: character must stay committed to that same target without oscillating up & down
+            int targetSwitches = 0;
+            float observeUntil = Time.time + 0.85f;
+            while (Time.time < observeUntil)
+            {
+                if (combat.CurrentAutoTarget != null && combat.CurrentAutoTarget != lockedTarget)
+                {
+                    targetSwitches++;
+                    lockedTarget = combat.CurrentAutoTarget;
+                }
+                yield return null;
+            }
+
+            Assert.That(targetSwitches, Is.EqualTo(0),
+                "Character must commit to the chosen nearby enemy instead of oscillating up and down.");
+            Assert.That(lockedTarget.CurrentHealth, Is.LessThan(5000f),
+                "Character must charge in and damage the committed enemy.");
+
+            Object.Destroy(northEnemy.gameObject);
+            Object.Destroy(southEnemy.gameObject);
+        }
+
+        [UnityTest]
+        public IEnumerator KoalaokeTeleportBlitzHandlesMidSkillEnemyDeathWithoutIndexOutOfRange()
+        {
+            SetupTestPlayer("KoalaokeBlitzSafetyPlayer", out SpriteRenderer _, out Rigidbody2D rb,
+                out PlayerStats stats, out PlayerCombat _, out SkillManager _, out ThanhGiongHeroController hero);
+
+            hero.SelectHero(HeroCharacterId.Koalaoke, false);
+            yield return null;
+
+            rb.position = new Vector2(400f, 400f);
+            player.transform.position = new Vector3(400f, 400f, 0f);
+            stats.RestoreFullMana();
+
+            // First target dies in 1 hit (low HP), second target is further away
+            EnemyHealth lowHpFirst = SpawnDummyEnemy(new Vector2(402.0f, 400f), 10f);
+            EnemyHealth sturdySecond = SpawnDummyEnemy(new Vector2(406.0f, 400f), 5000f);
+            EnemyHealth sturdyThird = SpawnDummyEnemy(new Vector2(410.0f, 400f), 5000f);
+            Physics2D.SyncTransforms();
+
+            Assert.That(hero.TryCastKoalaokeSkill(2, null, ~0), Is.True);
+            yield return null;
+
+            // Kill an enemy mid-blitz to ensure RemoveAt does not shift indices out of range
+            Object.Destroy(sturdySecond.gameObject);
+            yield return new WaitForSeconds(0.45f);
+
+            Assert.That(lowHpFirst == null || !lowHpFirst.IsAlive, Is.True);
+            Assert.That(sturdyThird.CurrentHealth, Is.LessThan(5000f),
+                "Koalaoke must safely finish teleporting to remaining live targets without IndexOutOfRangeException.");
+            Assert.That(hero.IsExecutingSkill, Is.False);
+        }
+
         private void SetupTestPlayer(string name, out SpriteRenderer sr, out Rigidbody2D rb,
             out PlayerStats stats, out PlayerCombat combat, out SkillManager skillManager, out ThanhGiongHeroController hero)
         {

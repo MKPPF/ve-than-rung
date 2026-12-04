@@ -223,6 +223,8 @@ namespace TopDownGame.Player
         private Vector2 autoCombatCachedGoal;
         private float autoCombatNextRepathTime;
         private int autoCombatDodgeSign = 1;
+        private int blockedAutoCombatPhysicsSteps;
+        private bool ignoreEnemiesInPathSearch;
 
         public Vector2 MoveDirection => moveDirection;
         public Vector2 CurrentVelocity => observedVelocity;
@@ -231,6 +233,7 @@ namespace TopDownGame.Player
         public bool IsMoving => moveDirection.sqrMagnitude > 0.001f;
         public bool IsFollowingClickPath => hasClickDestination;
         public bool IsAutoCombatMoving => autoCombatMoveDirection.sqrMagnitude > 0.001f;
+        public IReadOnlyList<Vector2> AutoCombatRoute => autoCombatRoute;
         public bool WantsToMove
         {
             get
@@ -435,6 +438,7 @@ namespace TopDownGame.Player
         {
             autoCombatRoute.Clear();
             autoCombatNextRepathTime = 0f;
+            blockedAutoCombatPhysicsSteps = 0;
             if (autoCombatMoveDirection.sqrMagnitude > 0.001f)
             {
                 autoCombatMoveDirection = Vector2.zero;
@@ -446,6 +450,17 @@ namespace TopDownGame.Player
                     locomotionSpeed = 0f;
                 }
             }
+        }
+
+        /// <summary>
+        /// Invalidates any cached auto-combat detour so the character immediately builds a fresh route
+        /// when the current target dodges, teleports, or switches to another nearby enemy.
+        /// </summary>
+        public void ForceAutoCombatRepath()
+        {
+            autoCombatRoute.Clear();
+            autoCombatNextRepathTime = 0f;
+            blockedAutoCombatPhysicsSteps = 0;
         }
 
         /// <summary>
@@ -501,16 +516,24 @@ namespace TopDownGame.Player
             {
                 bool cacheInvalid = autoCombatRoute.Count == 0 ||
                     Time.time >= autoCombatNextRepathTime ||
-                    (destination - autoCombatCachedGoal).sqrMagnitude > 1.25f;
+                    (destination - autoCombatCachedGoal).sqrMagnitude > 0.36f;
 
                 if (cacheInvalid)
                 {
                     autoCombatCachedGoal = destination;
-                    autoCombatNextRepathTime = Time.time + 0.25f;
+                    autoCombatNextRepathTime = Time.time + 0.18f;
                     autoCombatRoute.Clear();
-                    if (!TryBuildDirectClickRoute(origin, destination, autoCombatRoute))
+                    ignoreEnemiesInPathSearch = true;
+                    try
                     {
-                        TryBuildGridClickRoute(origin, destination, autoCombatRoute);
+                        if (!TryBuildDirectClickRoute(origin, destination, autoCombatRoute))
+                        {
+                            TryBuildGridClickRoute(origin, destination, autoCombatRoute);
+                        }
+                    }
+                    finally
+                    {
+                        ignoreEnemiesInPathSearch = false;
                     }
                 }
 
@@ -636,7 +659,8 @@ namespace TopDownGame.Player
 
         private bool IsAutoCombatObstacle(Collider2D collider)
         {
-            if (!IsClickPathBlocker(collider) || collider.CompareTag("Player"))
+            if (collider == null || collider.isTrigger || collider.attachedRigidbody == body ||
+                collider.CompareTag("Player"))
             {
                 return false;
             }
@@ -828,6 +852,23 @@ namespace TopDownGame.Player
             else
             {
                 blockedClickPhysicsSteps = 0;
+            }
+
+            if (!hasClickDestination && IsAutoCombatMoving &&
+                locomotionDisplacement.sqrMagnitude > 0.000001f &&
+                resolvedDisplacement.sqrMagnitude <= 0.00000001f &&
+                impulseVelocity.sqrMagnitude <= 0.0001f)
+            {
+                blockedAutoCombatPhysicsSteps++;
+                if (blockedAutoCombatPhysicsSteps >= 3)
+                {
+                    autoCombatDodgeSign *= -1;
+                    ForceAutoCombatRepath();
+                }
+            }
+            else
+            {
+                blockedAutoCombatPhysicsSteps = 0;
             }
 
             SampleResolvedMotion(previousPosition,
@@ -1384,8 +1425,17 @@ namespace TopDownGame.Player
 
         private bool IsClickPathBlocker(Collider2D collider)
         {
-            return collider != null && !collider.isTrigger &&
-                collider.attachedRigidbody != body;
+            if (collider == null || collider.isTrigger || collider.attachedRigidbody == body)
+            {
+                return false;
+            }
+
+            if (ignoreEnemiesInPathSearch)
+            {
+                return IsAutoCombatObstacle(collider);
+            }
+
+            return true;
         }
 
         private static void AppendCardinalWaypoint(List<Vector2> route,

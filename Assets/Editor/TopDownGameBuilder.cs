@@ -1048,12 +1048,17 @@ namespace TopDownGame.EditorTools
             player.AddComponent<PlayerPoisonStatus>();
             PlayerCombat combat = player.AddComponent<PlayerCombat>();
             Set(combat, "autoAttackEnabled", true);
+            Set(combat, "autoMoveToTarget", true);
             Set(combat, "clickToShoot", false);
             Set(movement, "clickToMove", true);
             Set(combat, "autoTargetScanInterval", 0.08f);
-            Set(combat, "autoSkillSearchRange", 7f);
+            Set(combat, "autoSkillSearchRange", 8.5f);
+            Set(combat, "autoMoveSearchRange", 40f);
             Set(combat, "autoCombatResumeDelay", 0.12f);
             Set(combat, "stationarySpeedThreshold", 0.08f);
+            Set(combat, "nearbyRandomTargetMargin", 3.25f);
+            Set(combat, "targetCommitDuration", 1.4f);
+            Set(combat, "targetSwitchDistanceAdvantage", 3.5f);
             PlayerInteraction interaction = player.AddComponent<PlayerInteraction>();
             Set(interaction, "worldDoubleClickEnabled", true);
             player.AddComponent<ThanhGiongHeroController>();
@@ -4037,10 +4042,12 @@ namespace TopDownGame.EditorTools
             panelRect.sizeDelta = new Vector2(620f, 690f);
             panel.GetComponent<Image>().color = new Color(0.025f, 0.045f, 0.04f, 0.93f);
 
-            CreateText(panel.transform, "Title", "TOP-DOWN ADVENTURE", 54f, new Vector2(0f, 250f));
+            CreateText(panel.transform, "Eyebrow", MainMenuController.GameHeaderTitle, 22f, new Vector2(0f, 275f))
+                .color = new Color(0.55f, 0.95f, 0.68f);
+            CreateText(panel.transform, "Title", MainMenuController.GameMainTitle, 52f, new Vector2(0f, 220f));
             TMP_Text subtitle = CreateText(panel.transform, "Subtitle",
-                "FOREST GUARDIAN", 24f, new Vector2(0f, 195f));
-            subtitle.color = new Color(0.55f, 0.95f, 0.68f);
+                MainMenuController.GameSloganText, 21f, new Vector2(0f, 155f));
+            subtitle.color = new Color(0.93f, 0.91f, 0.85f);
             CreateButton(panel.transform, "ContinueButton", "Continue", new Vector2(0f, 95f))
                 .GetComponent<RectTransform>().sizeDelta = new Vector2(420f, 65f);
             CreateButton(panel.transform, "StartButton", "New Game", new Vector2(0f, 5f))

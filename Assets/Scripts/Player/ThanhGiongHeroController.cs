@@ -95,6 +95,7 @@ namespace TopDownGame.Player
         private float koalaokePoseUntil;
         private float strideTimer;
         private bool isExecutingSkill;
+        private bool allowsAutoCombatChaseWhileCasting;
 
         public HeroCharacterId CurrentHero => currentHero;
         public bool IsThanhGiongActive => currentHero == HeroCharacterId.ThanhGiong;
@@ -103,6 +104,7 @@ namespace TopDownGame.Player
         public bool IsKoalaokeActive => currentHero == HeroCharacterId.Koalaoke;
         public bool IsCustomHeroActive => currentHero != HeroCharacterId.ForestWarrior;
         public bool IsExecutingSkill => isExecutingSkill;
+        public bool AllowsAutoCombatChaseWhileCasting => isExecutingSkill && allowsAutoCombatChaseWhileCasting;
 
         public float IronSwordRange => ironSwordRange;
         public float IronSwordArc => ironSwordArc;
@@ -259,6 +261,78 @@ namespace TopDownGame.Player
                    texName.IndexOf("SonTinh", StringComparison.OrdinalIgnoreCase) >= 0 ||
                    texName.IndexOf("AnDuongVuong", StringComparison.OrdinalIgnoreCase) >= 0 ||
                    texName.IndexOf("Koalaoke", StringComparison.OrdinalIgnoreCase) >= 0;
+        }
+
+        private void OnDisable()
+        {
+            isExecutingSkill = false;
+            allowsAutoCombatChaseWhileCasting = false;
+        }
+
+        private void FinishSkillExecution()
+        {
+            isExecutingSkill = false;
+            allowsAutoCombatChaseWhileCasting = false;
+            combat?.NotifySkillFinishedForAutoCombat();
+        }
+
+        /// <summary>
+        /// Re-acquires the live nearest enemy direction and position when the initial target dodges during skill windup.
+        /// </summary>
+        private Vector2 ReacquireLiveEnemyDirection(Vector2 origin, Vector2 fallbackDir, Vector2? initialTarget,
+            float maxSearchRange, LayerMask enemyLayers, out Vector2 resolvedTargetPoint)
+        {
+            Vector2 dir = fallbackDir.sqrMagnitude > 0.001f ? fallbackDir.normalized : Vector2.right;
+            resolvedTargetPoint = initialTarget ?? (origin + dir * Mathf.Min(4.0f, maxSearchRange));
+
+            if (combat != null && combat.CurrentAutoTarget != null && combat.CurrentAutoTarget.IsAlive)
+            {
+                Vector2 trackedPos = combat.CurrentAutoTarget.transform.position;
+                Vector2 toTracked = trackedPos - origin;
+                if (toTracked.sqrMagnitude > 0.001f && toTracked.magnitude <= maxSearchRange * 1.25f)
+                {
+                    resolvedTargetPoint = trackedPos;
+                    dir = toTracked.normalized;
+                    combat.SetAimDirection(dir);
+                    return dir;
+                }
+            }
+
+            Vector2 searchAnchor = initialTarget ?? origin;
+            float snapRadius = initialTarget.HasValue ? Mathf.Max(4.5f, maxSearchRange * 0.65f) : maxSearchRange;
+            if (TryFindNearestEnemyNearPoint(searchAnchor, snapRadius, origin, maxSearchRange * 1.2f, enemyLayers, out Vector2 liveEnemy))
+            {
+                Vector2 toLive = liveEnemy - origin;
+                if (toLive.sqrMagnitude > 0.001f)
+                {
+                    resolvedTargetPoint = liveEnemy;
+                    dir = toLive.normalized;
+                    combat?.SetAimDirection(dir);
+                }
+            }
+
+            return dir;
+        }
+
+        private Vector2 ResolveSafePushPosition(Vector2 origin, Vector2 pushDir, float desiredDistance)
+        {
+            int wallMask = movement != null ? movement.EffectiveMovementMask : GameplayCollisionRules.PlayerMovementMask;
+            float safeDist = desiredDistance;
+            RaycastHit2D[] hits = Physics2D.CircleCastAll(origin, 0.42f, pushDir, desiredDistance, wallMask);
+            for (int i = 0; i < hits.Length; i++)
+            {
+                Collider2D col = hits[i].collider;
+                if (col == null || col.isTrigger || col.CompareTag("Player") ||
+                    col.GetComponentInParent<EnemyHealth>() != null ||
+                    col.GetComponentInParent<EnemyBase>() != null)
+                {
+                    continue;
+                }
+
+                safeDist = Mathf.Min(safeDist, Mathf.Max(0.4f, hits[i].distance - 0.15f));
+            }
+
+            return origin + pushDir * safeDist;
         }
 
         private void EnsureDefaultSpriteCaptured()
@@ -906,22 +980,14 @@ namespace TopDownGame.Player
 
             float range = 8.2f * (1f + (level - 1) * 0.06f);
             Vector2 origin = transform.position;
-            Vector2 dir = aim.sqrMagnitude > 0.001f ? aim.normalized : Vector2.right;
-
-            if (targetPosition.HasValue)
-            {
-                Vector2 toTarget = targetPosition.Value - origin;
-                if (toTarget.sqrMagnitude > 0.001f)
-                {
-                    dir = toTarget.normalized;
-                    combat?.SetAimDirection(dir);
-                }
-            }
+            Vector2 dir = ReacquireLiveEnemyDirection(origin, aim, targetPosition, range, enemyLayers, out _);
 
             const float flightDuration = 0.16f;
             AnDuongVuongVfx.SpawnSkill1SingleArrow(origin, dir, range, flightDuration);
 
             yield return new WaitForSeconds(flightDuration * 0.6f);
+            origin = transform.position;
+            dir = ReacquireLiveEnemyDirection(origin, dir, targetPosition, range, enemyLayers, out _);
 
             float baseDamage = 72f * (1f + (level - 1) * 0.2f);
             float bonusDamage = stats != null ? stats.BaseDamage * 1.0f : 0f;
@@ -939,7 +1005,7 @@ namespace TopDownGame.Player
             }
 
             yield return new WaitForSeconds(0.12f);
-            isExecutingSkill = false;
+            FinishSkillExecution();
         }
 
         /// <summary>
@@ -955,23 +1021,15 @@ namespace TopDownGame.Player
 
             float range = 7.8f * (1f + (level - 1) * 0.06f);
             Vector2 origin = transform.position;
-            Vector2 dir = aim.sqrMagnitude > 0.001f ? aim.normalized : Vector2.right;
-
-            if (targetPosition.HasValue)
-            {
-                Vector2 toTarget = targetPosition.Value - origin;
-                if (toTarget.sqrMagnitude > 0.001f)
-                {
-                    dir = toTarget.normalized;
-                    combat?.SetAimDirection(dir);
-                }
-            }
+            Vector2 dir = ReacquireLiveEnemyDirection(origin, aim, targetPosition, range, enemyLayers, out _);
 
             const float spreadDeg = 26f;
             const float flightDuration = 0.18f;
             AnDuongVuongVfx.SpawnSkill2TripleArrows(origin, dir, spreadDeg, range, flightDuration);
 
             yield return new WaitForSeconds(flightDuration * 0.6f);
+            origin = transform.position;
+            dir = ReacquireLiveEnemyDirection(origin, dir, targetPosition, range, enemyLayers, out _);
 
             float baseDamage = 50f * (1f + (level - 1) * 0.2f);
             float bonusDamage = stats != null ? stats.BaseDamage * 0.75f : 0f;
@@ -994,7 +1052,7 @@ namespace TopDownGame.Player
             }
 
             yield return new WaitForSeconds(0.12f);
-            isExecutingSkill = false;
+            FinishSkillExecution();
         }
 
         /// <summary>
@@ -1053,7 +1111,7 @@ namespace TopDownGame.Player
             }
 
             yield return new WaitForSeconds(0.12f);
-            isExecutingSkill = false;
+            FinishSkillExecution();
         }
 
         /// <summary>
@@ -1120,7 +1178,7 @@ namespace TopDownGame.Player
                 7.8f, critical, enemyLayers, burstHits, 0.50f, 3.2f);
 
             yield return new WaitForSeconds(0.20f);
-            isExecutingSkill = false;
+            FinishSkillExecution();
         }
 
         // =====================================================================
@@ -1153,7 +1211,7 @@ namespace TopDownGame.Player
             DamageEnemiesAroundPointRadially(transform.position, radius, totalDamage, 6.2f, critical, enemyLayers, hitIds, 0.25f, 1.2f);
 
             yield return new WaitForSeconds(0.12f);
-            isExecutingSkill = false;
+            FinishSkillExecution();
         }
 
         /// <summary>
@@ -1164,6 +1222,7 @@ namespace TopDownGame.Player
         private IEnumerator KoalaokeSkill2EchoingSingWavesRoutine(int level, LayerMask enemyLayers)
         {
             isExecutingSkill = true;
+            allowsAutoCombatChaseWhileCasting = true;
             activeKoalaokePose = KoalaokePose.SingSoundWave;
             koalaokePoseUntil = Time.time + 0.75f;
             movement?.LockMovement(0.18f);
@@ -1186,7 +1245,7 @@ namespace TopDownGame.Player
                 DamageEnemiesAroundPointRadially(transform.position, radius, waveDamage, 4.4f, critical, enemyLayers, waveHits, 0.35f, 1.8f);
             }
 
-            isExecutingSkill = false;
+            FinishSkillExecution();
         }
 
         /// <summary>
@@ -1256,7 +1315,7 @@ namespace TopDownGame.Player
                 transform.position = new Vector3(blinkEnd.x, blinkEnd.y, transform.position.z);
                 KoalaokeVfx.SpawnSkill3TeleportBlitzStep(blinkStart, blinkEnd, aimDir);
                 yield return new WaitForSeconds(0.16f);
-                isExecutingSkill = false;
+                FinishSkillExecution();
                 yield break;
             }
 
@@ -1265,21 +1324,48 @@ namespace TopDownGame.Player
             const float stepDelay = 0.09f;
             float baseStrikeDamage = 118f * (1f + (level - 1) * 0.22f);
             float bonusStrikeDamage = stats != null ? stats.BaseDamage * 1.45f : 0f;
+            List<EnemyHealth> remainingTargets = new List<EnemyHealth>(blitzOrder);
 
-            for (int i = 0; i < blitzOrder.Count; i++)
+            int stepIndex = 0;
+            while (remainingTargets.Count > 0 && stepIndex < 12)
             {
                 if (!IsKoalaokeActive || (health != null && !health.IsAlive))
                 {
                     break;
                 }
 
-                EnemyHealth targetEnemy = blitzOrder[i];
-                if (targetEnemy == null || !targetEnemy.IsAlive)
+                // Remove dead/null/inactive entries first so indices cannot shift during nearest-target selection
+                for (int c = remainingTargets.Count - 1; c >= 0; c--)
                 {
-                    continue;
+                    EnemyHealth candidate = remainingTargets[c];
+                    if (candidate == null || !candidate.IsAlive || !candidate.gameObject.activeInHierarchy)
+                    {
+                        remainingTargets.RemoveAt(c);
+                    }
                 }
 
+                if (remainingTargets.Count == 0)
+                {
+                    break;
+                }
+
+                // Dynamically pick the live nearest remaining enemy so targets dodging mid-blitz are still caught
                 Vector2 prevPos = transform.position;
+                int nearestIdx = 0;
+                float nearestSq = ((Vector2)remainingTargets[0].transform.position - prevPos).sqrMagnitude;
+                for (int c = 1; c < remainingTargets.Count; c++)
+                {
+                    float sq = ((Vector2)remainingTargets[c].transform.position - prevPos).sqrMagnitude;
+                    if (sq < nearestSq)
+                    {
+                        nearestSq = sq;
+                        nearestIdx = c;
+                    }
+                }
+
+                EnemyHealth targetEnemy = remainingTargets[nearestIdx];
+                remainingTargets.RemoveAt(nearestIdx);
+
                 Vector2 enemyPos = targetEnemy.transform.position;
                 Vector2 arrivalPos = ResolveSafeTeleportPositionNearEnemy(enemyPos, prevPos);
                 Vector2 strikeDir = enemyPos - arrivalPos;
@@ -1298,7 +1384,7 @@ namespace TopDownGame.Player
                 transform.position = new Vector3(arrivalPos.x, arrivalPos.y, transform.position.z);
                 Physics2D.SyncTransforms();
 
-                activeKoalaokePose = i % 2 == 0 ? KoalaokePose.TeleportBlitz : KoalaokePose.MicSlapOmni;
+                activeKoalaokePose = stepIndex % 2 == 0 ? KoalaokePose.TeleportBlitz : KoalaokePose.MicSlapOmni;
                 koalaokePoseUntil = Time.time + stepDelay + 0.16f;
                 combat?.SetAimDirection(strikeDir);
 
@@ -1309,12 +1395,13 @@ namespace TopDownGame.Player
                 HashSet<int> stepHits = new HashSet<int>();
                 DamageEnemiesAroundPointRadially(enemyPos, 1.85f, hitDamage, 5.2f, critical, enemyLayers, stepHits, 0.25f, 1.2f);
 
+                stepIndex++;
                 yield return new WaitForSeconds(stepDelay);
             }
 
             movement?.LockMovement(0.08f);
             yield return new WaitForSeconds(0.08f);
-            isExecutingSkill = false;
+            FinishSkillExecution();
         }
 
         private Vector2 ResolveSafeTeleportPositionNearEnemy(Vector2 enemyPos, Vector2 fromPos)
@@ -1389,10 +1476,11 @@ namespace TopDownGame.Player
                 TryApplySkillDamage(hit, center, pushDir, doubleDamage, 14.0f, critical, pushHits, 0.45f, 2.5f);
                 if (pushHits.Count > countBefore)
                 {
-                    // Push enemy far away to the outer perimeter of the baby koala surge
+                    // Push enemy far away while respecting arena walls so Koalaoke can route right back to finish them
                     Transform enemyRoot = hit.GetComponentInParent<EnemyHealth>()?.transform ?? hit.transform;
                     Rigidbody2D enemyRb = enemyRoot.GetComponent<Rigidbody2D>();
-                    Vector2 pushedPos = center + pushDir * Mathf.Max(toEnemy.magnitude + 2.2f, radius * 0.92f);
+                    float desiredPushDist = Mathf.Max(toEnemy.magnitude + 2.2f, radius * 0.92f);
+                    Vector2 pushedPos = ResolveSafePushPosition(center, pushDir, desiredPushDist);
                     if (enemyRb != null)
                     {
                         enemyRb.position = pushedPos;
@@ -1402,7 +1490,7 @@ namespace TopDownGame.Player
             }
 
             yield return new WaitForSeconds(0.16f);
-            isExecutingSkill = false;
+            FinishSkillExecution();
         }
 
         // =====================================================================
@@ -1466,7 +1554,7 @@ namespace TopDownGame.Player
             }
 
             yield return new WaitForSeconds(0.10f);
-            isExecutingSkill = false;
+            FinishSkillExecution();
         }
 
         /// <summary>
@@ -1511,7 +1599,7 @@ namespace TopDownGame.Player
                 3.5f, false, enemyLayers, aftershockHits, 0f, 0f);
 
             yield return new WaitForSeconds(0.14f);
-            isExecutingSkill = false;
+            FinishSkillExecution();
         }
 
         /// <summary>
@@ -1528,6 +1616,7 @@ namespace TopDownGame.Player
             yield return new WaitForSeconds(0.08f);
 
             Vector2 origin = transform.position;
+            dir = ReacquireLiveEnemyDirection(origin, dir, null, 7.2f, enemyLayers, out _);
             SonTinhVfx.SpawnSkill3GroundSlamOrigin(origin, dir);
 
             const int ridgeCount = 5;
@@ -1581,7 +1670,7 @@ namespace TopDownGame.Player
             }
 
             yield return new WaitForSeconds(0.08f);
-            isExecutingSkill = false;
+            FinishSkillExecution();
         }
 
         /// <summary>
@@ -1591,6 +1680,7 @@ namespace TopDownGame.Player
         private IEnumerator SonTinhSkill4SurroundingMountainsRoutine(int level, LayerMask enemyLayers)
         {
             isExecutingSkill = true;
+            allowsAutoCombatChaseWhileCasting = true;
             activeSonTinhPose = SonTinhPose.PalmsRaiseSkyward;
             const float totalDuration = 0.92f;
             sonTinhPoseUntil = Time.time + totalDuration;
@@ -1621,7 +1711,7 @@ namespace TopDownGame.Player
                 yield return new WaitForSeconds(0.22f);
             }
 
-            isExecutingSkill = false;
+            FinishSkillExecution();
         }
 
         private Vector2 ResolveBoulderTarget(Vector2 origin, Vector2 aim, Vector2? targetPosition, float maxRange, LayerMask enemyLayers)
@@ -1632,7 +1722,7 @@ namespace TopDownGame.Player
                 float clampedDist = Mathf.Clamp(delta.magnitude, 1.2f, maxRange);
                 Vector2 desired = delta.sqrMagnitude > 0.001f ? origin + delta.normalized * clampedDist : origin + aim * 3.5f;
 
-                if (TryFindNearestEnemyNearPoint(desired, 1.8f, origin, maxRange, enemyLayers, out Vector2 snappedEnemy))
+                if (TryFindNearestEnemyNearPoint(desired, 4.5f, origin, maxRange, enemyLayers, out Vector2 snappedEnemy))
                 {
                     return snappedEnemy;
                 }
@@ -1875,6 +1965,7 @@ namespace TopDownGame.Player
             isExecutingSkill = true;
             swordPoseUntil = Time.time + 0.42f;
             float range = 3.2f * (1f + (level - 1) * 0.08f);
+            dir = ReacquireLiveEnemyDirection(transform.position, dir, null, range + 2.2f, enemyLayers, out _);
             ThanhGiongVfx.SpawnSkill1IronSwordHorse(transform, dir, range);
 
             Rigidbody2D body = GetComponent<Rigidbody2D>();
@@ -1886,6 +1977,11 @@ namespace TopDownGame.Player
                 yield return new WaitForFixedUpdate();
                 float dt = Mathf.Min(Time.fixedDeltaTime, lungeDuration - elapsed);
                 elapsed += dt;
+                Vector2 liveDir = ReacquireLiveEnemyDirection(transform.position, dir, null, range + 1.5f, enemyLayers, out _);
+                if (Vector2.Angle(dir, liveDir) <= 55f)
+                {
+                    dir = liveDir;
+                }
                 Vector2 step = dir * (lungeDistance / lungeDuration) * dt;
                 if (movement != null)
                 {
@@ -1927,7 +2023,7 @@ namespace TopDownGame.Player
             }
 
             yield return new WaitForSeconds(0.16f);
-            isExecutingSkill = false;
+            FinishSkillExecution();
         }
 
         private IEnumerator Skill2SingleBambooSmashRoutine(Vector2 dir, int level, LayerMask enemyLayers)
@@ -1937,16 +2033,18 @@ namespace TopDownGame.Player
             float length = 4.6f * (1f + (level - 1) * 0.08f);
             const float halfWidth = 1.15f;
             movement?.LockMovement(0.28f);
+            dir = ReacquireLiveEnemyDirection(transform.position, dir, null, length + 1.2f, enemyLayers, out _);
             ThanhGiongVfx.SpawnSkill2SingleBambooSmash(transform, dir, length);
 
             yield return new WaitForSeconds(0.11f);
+            Vector2 origin = transform.position;
+            dir = ReacquireLiveEnemyDirection(origin, dir, null, length + 1.2f, enemyLayers, out _);
 
             float baseDamage = 64f * (1f + (level - 1) * 0.2f);
             float bonusDamage = stats != null ? stats.BaseDamage * 0.9f : 0f;
             bool critical = stats != null && UnityEngine.Random.value < stats.CriticalChance;
             float totalDamage = (baseDamage + bonusDamage) * (critical ? 1.5f : 1f);
 
-            Vector2 origin = transform.position;
             Vector2 boxCenter = origin + dir * (length * 0.5f);
             float angleDeg = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
 
@@ -1971,12 +2069,13 @@ namespace TopDownGame.Player
             }
 
             yield return new WaitForSeconds(0.18f);
-            isExecutingSkill = false;
+            FinishSkillExecution();
         }
 
         private IEnumerator Skill3MountedBambooSpin360Routine(int level, LayerMask enemyLayers)
         {
             isExecutingSkill = true;
+            allowsAutoCombatChaseWhileCasting = true;
             const float duration = 1.38f;
             const int pulseCount = 6;
             float radius = 3.25f * (1f + (level - 1) * 0.06f);
@@ -2024,7 +2123,7 @@ namespace TopDownGame.Player
                 yield return new WaitForSeconds(pulseInterval);
             }
 
-            isExecutingSkill = false;
+            FinishSkillExecution();
         }
 
         private IEnumerator Skill4HorseBambooChargeRoutine(Vector2 dir, int level, LayerMask enemyLayers)
@@ -2034,6 +2133,7 @@ namespace TopDownGame.Player
             float chargeDistance = 5.8f * (1f + (level - 1) * 0.05f);
             const float sweepRadius = 1.65f;
             bambooPoseUntil = Time.time + chargeDuration + 0.15f;
+            dir = ReacquireLiveEnemyDirection(transform.position, dir, null, chargeDistance + 2f, enemyLayers, out _);
 
             ThanhGiongVfx.SpawnSkill4HorseBambooCharge(transform, dir, chargeDuration);
 
@@ -2130,7 +2230,7 @@ namespace TopDownGame.Player
                 movement.enabled = true;
             }
 
-            isExecutingSkill = false;
+            FinishSkillExecution();
         }
 
         public void EnsureSkillDefinitions()

@@ -19,6 +19,12 @@ namespace TopDownGame.UI
         private bool leaving;
         private bool recoveryPromptPending;
 
+        public const float SplashLoadingDuration = 5f;
+        public const string GameHeaderTitle = "GAME PHIÊU LƯU 2D";
+        public const string GameMainTitle = "VỆ THẦN RỪNG";
+        public const string GameSloganText = "Chinh phục mọi khu rừng\nTưng bừng mọi thắng lợi !";
+        public const string ContinuePromptText = "Nhấn phím hay chuột bất kì để tiếp tục";
+
         public static bool SkipSplashOnce { get; set; } = false;
         private static bool hasShownInitialSplash = false;
 
@@ -31,12 +37,21 @@ namespace TopDownGame.UI
 
         private GameObject splashPanel;
         private Transform menuSurface;
+        private Button splashClickCatcher;
         private bool inSplash = true;
+        private bool splashReadyToContinue;
+        private bool splashTickStarted;
+        private float splashElapsedSeconds;
         private float splashLoadProgress;
-        private float splashAutoAdvanceTimer;
+        private int splashProgressPercent = 1;
         private RectTransform splashFillRect;
+        private TMP_Text splashPercentText;
         private TMP_Text splashPromptText;
         private TMP_Text splashStatusText;
+
+        public bool IsInSplash => inSplash;
+        public bool IsSplashReadyToContinue => splashReadyToContinue;
+        public int SplashProgressPercent => splashProgressPercent;
 
         private void Awake()
         {
@@ -52,27 +67,29 @@ namespace TopDownGame.UI
             menuSurface = EquipmentPanelLayout.CreateSurface(menu.gameObject, new Vector2(900, 1080));
             menu.GetComponent<Image>().color = new Color(0.012f, 0.016f, 0.027f, 0.55f);
             Transform frame = FantasyEquipmentUI.Frame(menuSurface, "MainMenuWindow", 590, 80, 740, 920, FantasyEquipmentUI.Ink);
-            FantasyEquipmentUI.Text(frame, "Eyebrow", "PHIÊU LƯU HÀNH ĐỘNG 2D", 55, 42, 630, 30, 20,
-                FantasyEquipmentUI.Muted, TextAlignmentOptions.Center);
-            FantasyEquipmentUI.Text(frame, "Title", "VỆ THẦN RỪNG", 40, 88, 660, 90, 52,
+            FantasyEquipmentUI.Text(frame, "Eyebrow", GameHeaderTitle, 55, 30, 630, 32, 22,
+                FantasyEquipmentUI.Green, TextAlignmentOptions.Center);
+            FantasyEquipmentUI.Text(frame, "Title", GameMainTitle, 40, 66, 660, 78, 52,
                 FantasyEquipmentUI.Gold, TextAlignmentOptions.Center);
-            FantasyEquipmentUI.Line(frame, 70, 207, 600);
+            FantasyEquipmentUI.Text(frame, "Slogan", GameSloganText, 55, 148, 630, 62, 21,
+                FantasyEquipmentUI.TextColor, TextAlignmentOptions.Center);
+            FantasyEquipmentUI.Line(frame, 70, 224, 600);
             GameProgressManager progress = GameProgressManager.Instance;
             bool hasSave = progress != null && progress.HasSavedGame;
             saveSummary = FantasyEquipmentUI.Text(frame, "SaveSummary", hasSave
                 ? "Đã có tiến trình  •  Cấp " + progress.PlayerLevel + "\nTiếp tục từ sảnh để chuẩn bị chuyến đi."
                 : "Hành trình mới đang chờ bạn.\nBắt đầu ở sảnh, chuẩn bị trang bị rồi khám phá khu rừng.",
-                65, 232, 610, 70, 21, FantasyEquipmentUI.Muted, TextAlignmentOptions.Center);
-            continueButton = FantasyEquipmentUI.Button(frame, "ContinueButton", hasSave ? "TIẾP TỤC" : "TIẾP TỤC  •  CHƯA CÓ TIẾN TRÌNH", 70, 338, 600, 72, ContinueGame, hasSave || progress != null && progress.NeedsSaveRecovery);
+                65, 240, 610, 70, 20, FantasyEquipmentUI.Muted, TextAlignmentOptions.Center);
+            continueButton = FantasyEquipmentUI.Button(frame, "ContinueButton", hasSave ? "TIẾP TỤC" : "TIẾP TỤC  •  CHƯA CÓ TIẾN TRÌNH", 70, 332, 600, 72, ContinueGame, hasSave || progress != null && progress.NeedsSaveRecovery);
             continueButton.interactable = hasSave;
-            Button start = FantasyEquipmentUI.Button(frame, "StartButton", "CHƠI MỚI", 70, 434, 600, 72, StartNewGame, !hasSave);
+            Button start = FantasyEquipmentUI.Button(frame, "StartButton", "CHƠI MỚI", 70, 422, 600, 72, StartNewGame, !hasSave);
             startButton = start;
-            FantasyEquipmentUI.Button(frame, "SettingsButton", "CÀI ĐẶT", 70, 540, 290, 62, () => settings.Open(dialog));
-            FantasyEquipmentUI.Button(frame, "HelpButton", "HƯỚNG DẪN", 380, 540, 290, 62, dialog.ShowHelp);
-            FantasyEquipmentUI.Button(frame, "QuitButton", "THOÁT GAME", 70, 630, 600, 62, QuitGame);
-            FantasyEquipmentUI.Line(frame, 70, 736, 600);
+            FantasyEquipmentUI.Button(frame, "SettingsButton", "CÀI ĐẶT", 70, 518, 290, 62, () => settings.Open(dialog));
+            FantasyEquipmentUI.Button(frame, "HelpButton", "HƯỚNG DẪN", 380, 518, 290, 62, dialog.ShowHelp);
+            FantasyEquipmentUI.Button(frame, "QuitButton", "THOÁT GAME", 70, 598, 600, 62, QuitGame);
+            FantasyEquipmentUI.Line(frame, 70, 686, 600);
             FantasyEquipmentUI.Text(frame, "Controls", "WASD / Chuột trái: di chuyển  •  J / Chuột phải: đánh\nI: hành trang  •  P: tiềm năng  •  K: kỹ năng\nE ưu tiên tương tác khi ở gần đối tượng",
-                55, 766, 630, 100, 20, FantasyEquipmentUI.Muted, TextAlignmentOptions.Center);
+                55, 712, 630, 110, 20, FantasyEquipmentUI.Muted, TextAlignmentOptions.Center);
             firstButton = hasSave ? continueButton : start;
             foreach (Button button in frame.GetComponentsInChildren<Button>())
             {
@@ -88,17 +105,44 @@ namespace TopDownGame.UI
             if (shouldShowSplash)
             {
                 hasShownInitialSplash = true;
-                inSplash = true;
-                BuildSplashScreen(menu);
+                ShowSplashScreen();
             }
             else
             {
                 inSplash = false;
+                splashReadyToContinue = false;
                 if (menuSurface != null)
                 {
                     menuSurface.gameObject.SetActive(true);
                 }
             }
+        }
+
+        /// <summary>
+        /// Displays or restarts the initial 5-second Loading screen (1% -> 100%),
+        /// then waits for any keyboard key or mouse button press to enter the Main Menu.
+        /// </summary>
+        public void ShowSplashScreen()
+        {
+            Transform menu = transform.Find("MenuPanel");
+            if (menu == null)
+            {
+                return;
+            }
+
+            if (splashPanel != null)
+            {
+                Destroy(splashPanel);
+            }
+
+            inSplash = true;
+            splashReadyToContinue = false;
+            splashTickStarted = false;
+            splashElapsedSeconds = 0f;
+            splashLoadProgress = 0.01f;
+            splashProgressPercent = 1;
+            BuildSplashScreen(menu);
+            ApplySplashProgressVisual(1, 0.01f);
         }
 
         private void BuildSplashScreen(Transform parent)
@@ -110,41 +154,58 @@ namespace TopDownGame.UI
             splashRect.anchorMax = Vector2.one;
             splashRect.offsetMin = splashRect.offsetMax = Vector2.zero;
 
-            // Fullscreen click catcher
-            Button clickCatcher = splashPanel.AddComponent<Button>();
-            clickCatcher.onClick.AddListener(DismissSplash);
+            // Fullscreen click catcher (only transitions once loading has reached 100%)
+            splashClickCatcher = splashPanel.AddComponent<Button>();
+            splashClickCatcher.transition = Selectable.Transition.None;
+            splashClickCatcher.onClick.AddListener(OnSplashClickCatcherPressed);
             Image bg = splashPanel.AddComponent<Image>();
             bg.color = new Color(0.015f, 0.02f, 0.035f, 0.98f);
-            clickCatcher.targetGraphic = bg;
+            splashClickCatcher.targetGraphic = bg;
+            splashClickCatcher.interactable = false;
 
             Transform surface = EquipmentPanelLayout.CreateSurface(splashPanel, new Vector2(1000, 1080));
 
-            // Epic Title Banner
-            FantasyEquipmentUI.Text(surface, "SplashEyebrow", "PHIÊU LƯU HÀNH ĐỘNG 2D  •  VỆ THẦN RỪNG",
-                0, 240, 1920, 36, 22, FantasyEquipmentUI.Green, TextAlignmentOptions.Center);
-            FantasyEquipmentUI.Text(surface, "SplashTitle", "VỆ THẦN RỪNG",
-                0, 280, 1920, 110, 74, FantasyEquipmentUI.Gold, TextAlignmentOptions.Center);
-            FantasyEquipmentUI.Text(surface, "SplashSubtitle", "HUYỀN THOẠI PHÙ ĐỔNG THIÊN VƯƠNG",
-                0, 400, 1920, 40, 26, FantasyEquipmentUI.TextColor, TextAlignmentOptions.Center);
+            // Title & Slogan Banner (fits cleanly within 1000x1080 safe design bounds)
+            FantasyEquipmentUI.Text(surface, "SplashEyebrow", GameHeaderTitle,
+                460, 200, 1000, 44, 28, FantasyEquipmentUI.Green, TextAlignmentOptions.Center);
+            FantasyEquipmentUI.Text(surface, "SplashTitle", GameMainTitle,
+                460, 250, 1000, 106, 72, FantasyEquipmentUI.Gold, TextAlignmentOptions.Center);
+            FantasyEquipmentUI.Text(surface, "SplashSubtitle", GameSloganText,
+                460, 368, 1000, 82, 26, FantasyEquipmentUI.TextColor, TextAlignmentOptions.Center);
 
-            FantasyEquipmentUI.Line(surface, 660, 470, 600);
+            FantasyEquipmentUI.Line(surface, 660, 474, 600);
 
-            // Loading Section
-            Transform track = FantasyEquipmentUI.Frame(surface, "LoadingTrack", 680, 680, 560, 22, FantasyEquipmentUI.Ink);
-            Image fillImage = FantasyEquipmentUI.Box(track, "LoadingFill", 2, 2, 0, 18, FantasyEquipmentUI.Gold);
+            // Loading Progress Section (1% -> 100% over 5 seconds)
+            FantasyEquipmentUI.Text(surface, "LoadingHeader", "LOADING",
+                660, 616, 360, 34, 22, FantasyEquipmentUI.Gold, TextAlignmentOptions.MidlineLeft);
+            splashPercentText = FantasyEquipmentUI.Text(surface, "LoadingPercent", "1%",
+                1020, 616, 240, 34, 24, FantasyEquipmentUI.Gold, TextAlignmentOptions.MidlineRight);
+            splashPercentText.fontStyle = FontStyles.Bold;
+
+            Transform track = FantasyEquipmentUI.Frame(surface, "LoadingTrack", 660, 656, 600, 26, FantasyEquipmentUI.Ink);
+            Image fillImage = FantasyEquipmentUI.Box(track, "LoadingFill", 3, 3, 5.94f, 20, FantasyEquipmentUI.Gold);
             splashFillRect = fillImage.rectTransform;
 
-            splashStatusText = FantasyEquipmentUI.Text(surface, "LoadingStatus", "Đang nạp dữ liệu thế giới...",
-                0, 720, 1920, 36, 20, FantasyEquipmentUI.Muted, TextAlignmentOptions.Center);
+            splashStatusText = FantasyEquipmentUI.Text(surface, "LoadingStatus", "Đang tải tài nguyên... 1%",
+                460, 694, 1000, 36, 20, FantasyEquipmentUI.Muted, TextAlignmentOptions.Center);
 
-            // Press Any Key Prompt (hidden initially until loading finishes)
-            splashPromptText = FantasyEquipmentUI.Text(surface, "PressPrompt", "* NHẤN NÚT BẤT KỲ HOẶC NHẤP CHUỘT ĐỂ TIẾP TỤC *",
-                0, 690, 1920, 50, 26, FantasyEquipmentUI.Gold, TextAlignmentOptions.Center);
+            // Press Any Key / Mouse Prompt (hidden until 5s loading completes at 100%)
+            splashPromptText = FantasyEquipmentUI.Text(surface, "PressPrompt", ContinuePromptText,
+                460, 746, 1000, 52, 26, FantasyEquipmentUI.Gold, TextAlignmentOptions.Center);
+            splashPromptText.fontStyle = FontStyles.Bold;
             splashPromptText.gameObject.SetActive(false);
 
             if (menuSurface != null)
             {
                 menuSurface.gameObject.SetActive(false);
+            }
+        }
+
+        private void OnSplashClickCatcherPressed()
+        {
+            if (splashReadyToContinue)
+            {
+                DismissSplash();
             }
         }
 
@@ -169,68 +230,135 @@ namespace TopDownGame.UI
 
         private void UpdateSplashScreen()
         {
-            if (splashLoadProgress < 1f)
+            if (!splashReadyToContinue)
             {
-                splashLoadProgress += Time.unscaledDeltaTime * 1.15f;
-                if (splashFillRect != null)
+                if (!splashTickStarted)
                 {
-                    splashFillRect.sizeDelta = new Vector2(Mathf.Clamp01(splashLoadProgress) * 556f, 18f);
+                    // Absorb initial PlayMode/scene-load startup frame hitch so the bar visibly starts at 1%
+                    splashTickStarted = true;
+                    ApplySplashProgressVisual(1, 0.01f);
+                    return;
                 }
 
-                if (splashStatusText != null)
-                {
-                    splashStatusText.text = splashLoadProgress < 0.35f
-                        ? "Đang khởi tạo tài nguyên đại ngàn..."
-                        : splashLoadProgress < 0.75f
-                            ? "Đang nạp kỹ năng và anh hùng Phù Đổng..."
-                            : "Sẵn sàng phiêu lưu!";
-                }
+                splashElapsedSeconds = Mathf.Min(
+                    SplashLoadingDuration,
+                    splashElapsedSeconds + Mathf.Max(0f, Time.unscaledDeltaTime));
 
-                if (splashLoadProgress >= 1f)
+                float normalized = Mathf.Clamp01(splashElapsedSeconds / SplashLoadingDuration);
+                int percent = splashElapsedSeconds >= SplashLoadingDuration
+                    ? 100
+                    : Mathf.Clamp(1 + Mathf.FloorToInt(normalized * 99f), 1, 99);
+                float fillRatio = Mathf.Lerp(0.01f, 1f, normalized);
+                ApplySplashProgressVisual(percent, fillRatio);
+
+                if (splashElapsedSeconds >= SplashLoadingDuration)
                 {
-                    if (splashFillRect != null && splashFillRect.parent != null)
-                    {
-                        splashFillRect.parent.gameObject.SetActive(false);
-                    }
-                    if (splashStatusText != null)
-                    {
-                        splashStatusText.gameObject.SetActive(false);
-                    }
-                    if (splashPromptText != null)
-                    {
-                        splashPromptText.gameObject.SetActive(true);
-                    }
+                    CompleteSplashLoading();
                 }
             }
             else
             {
-                splashAutoAdvanceTimer += Time.unscaledDeltaTime;
-
-                // Pulsing glow animation on prompt text
+                // Pulsing highlight animation on "Nhấn phím hay chuột bất kì để tiếp tục"
                 if (splashPromptText != null)
                 {
-                    float alpha = 0.38f + Mathf.PingPong(Time.unscaledTime * 1.4f, 0.62f);
+                    float alpha = 0.42f + Mathf.PingPong(Time.unscaledTime * 1.4f, 0.58f);
                     Color c = FantasyEquipmentUI.Gold;
                     c.a = alpha;
                     splashPromptText.color = c;
                 }
 
-                bool keyPressed = Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame;
-                bool mousePressed = Mouse.current != null &&
-                    (Mouse.current.leftButton.wasPressedThisFrame || Mouse.current.rightButton.wasPressedThisFrame);
-
-                // Tự động chuyển vào Main Menu sau khi loading hoặc bấm phím / nhấp chuột ngay
-                if (keyPressed || mousePressed || splashAutoAdvanceTimer >= 1.2f)
+                if (WasAnyKeyOrMousePressedThisFrame())
                 {
                     DismissSplash();
                 }
             }
         }
 
+        private void ApplySplashProgressVisual(int percent, float fillRatio)
+        {
+            splashProgressPercent = Mathf.Clamp(percent, 1, 100);
+            splashLoadProgress = Mathf.Clamp01(fillRatio);
+
+            if (splashFillRect != null)
+            {
+                splashFillRect.sizeDelta = new Vector2(splashLoadProgress * 594f, 20f);
+            }
+
+            if (splashPercentText != null)
+            {
+                splashPercentText.text = splashProgressPercent + "%";
+            }
+
+            if (splashStatusText != null)
+            {
+                splashStatusText.text = splashProgressPercent < 35
+                    ? "Đang khởi tạo tài nguyên đại ngàn... " + splashProgressPercent + "%"
+                    : splashProgressPercent < 75
+                        ? "Đang nạp bản đồ, kỹ năng và anh hùng... " + splashProgressPercent + "%"
+                        : splashProgressPercent < 100
+                            ? "Đang hoàn tất chuẩn bị phiêu lưu... " + splashProgressPercent + "%"
+                            : "Hoàn tất tải 100%!";
+            }
+        }
+
+        private void CompleteSplashLoading()
+        {
+            splashReadyToContinue = true;
+            ApplySplashProgressVisual(100, 1f);
+            if (splashClickCatcher != null)
+            {
+                splashClickCatcher.interactable = true;
+            }
+            if (splashPromptText != null)
+            {
+                splashPromptText.gameObject.SetActive(true);
+            }
+        }
+
+        private static bool WasAnyKeyOrMousePressedThisFrame()
+        {
+            if (Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame)
+            {
+                return true;
+            }
+
+            if (Mouse.current != null &&
+                (Mouse.current.leftButton.wasPressedThisFrame ||
+                 Mouse.current.rightButton.wasPressedThisFrame ||
+                 Mouse.current.middleButton.wasPressedThisFrame ||
+                 Mouse.current.forwardButton.wasPressedThisFrame ||
+                 Mouse.current.backButton.wasPressedThisFrame))
+            {
+                return true;
+            }
+
+            if (Touchscreen.current != null &&
+                Touchscreen.current.primaryTouch.press.wasPressedThisFrame)
+            {
+                return true;
+            }
+
+            if (Gamepad.current != null &&
+                (Gamepad.current.buttonSouth.wasPressedThisFrame ||
+                 Gamepad.current.buttonNorth.wasPressedThisFrame ||
+                 Gamepad.current.buttonEast.wasPressedThisFrame ||
+                 Gamepad.current.buttonWest.wasPressedThisFrame ||
+                 Gamepad.current.startButton.wasPressedThisFrame ||
+                 Gamepad.current.selectButton.wasPressedThisFrame ||
+                 Gamepad.current.leftShoulder.wasPressedThisFrame ||
+                 Gamepad.current.rightShoulder.wasPressedThisFrame))
+            {
+                return true;
+            }
+
+            return false;
+        }
+
         public void DismissSplash()
         {
             if (!inSplash) return;
             inSplash = false;
+            splashReadyToContinue = false;
             if (splashPanel != null)
             {
                 splashPanel.SetActive(false);

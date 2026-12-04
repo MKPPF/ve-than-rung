@@ -25,6 +25,8 @@ namespace TopDownGame.Skills
         private SkillCastController castController;
         public bool IsCasting => (castController != null && castController.IsCasting) ||
             (thanhGiongHero != null && thanhGiongHero.IsExecutingSkill);
+        public bool BlocksAutoCombatMovement => (castController != null && castController.IsCasting) ||
+            (thanhGiongHero != null && thanhGiongHero.IsExecutingSkill && !thanhGiongHero.AllowsAutoCombatChaseWhileCasting);
         public const float CastWindup = 0.12f;
 
         public SkillCooldown Cooldowns => cooldown;

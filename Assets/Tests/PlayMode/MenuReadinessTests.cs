@@ -606,6 +606,97 @@ namespace TopDownGame.Tests.PlayMode
             finally { Object.Destroy(root); }
         }
 
+        [UnityTest]
+        public IEnumerator SplashLoadingRunsOneToHundredPercentInFiveSecondsAndWaitsForKeyOrMouse()
+        {
+            var menu = Object.FindAnyObjectByType<MainMenuController>();
+            Assert.That(menu, Is.Not.Null);
+
+            // Verify updated Main Menu title and slogan
+            Transform menuWindow = menu.transform.Find("MenuPanel/Surface/MainMenuWindow");
+            Assert.That(menuWindow, Is.Not.Null);
+            Assert.That(menuWindow.Find("Eyebrow").GetComponent<TMP_Text>().text,
+                Is.EqualTo("GAME PHIÊU LƯU 2D"));
+            Assert.That(menuWindow.Find("Title").GetComponent<TMP_Text>().text,
+                Is.EqualTo("VỆ THẦN RỪNG"));
+            Assert.That(menuWindow.Find("Slogan").GetComponent<TMP_Text>().text,
+                Is.EqualTo("Chinh phục mọi khu rừng\nTưng bừng mọi thắng lợi !"));
+
+            // Activate initial Loading screen and verify initial 1% state and titles
+            menu.ShowSplashScreen();
+            Assert.That(menu.IsInSplash, Is.True);
+            Assert.That(menu.IsSplashReadyToContinue, Is.False);
+            Assert.That(menu.SplashProgressPercent, Is.EqualTo(1));
+
+            Transform splashSurface = menu.transform.Find("MenuPanel/SplashScreenRoot/Surface");
+            Assert.That(splashSurface, Is.Not.Null);
+            Assert.That(splashSurface.Find("SplashEyebrow").GetComponent<TMP_Text>().text,
+                Is.EqualTo("GAME PHIÊU LƯU 2D"));
+            Assert.That(splashSurface.Find("SplashTitle").GetComponent<TMP_Text>().text,
+                Is.EqualTo("VỆ THẦN RỪNG"));
+            Assert.That(splashSurface.Find("SplashSubtitle").GetComponent<TMP_Text>().text,
+                Is.EqualTo("Chinh phục mọi khu rừng\nTưng bừng mọi thắng lợi !"));
+
+            TMP_Text percentText = splashSurface.Find("LoadingPercent").GetComponent<TMP_Text>();
+            TMP_Text promptText = splashSurface.Find("PressPrompt").GetComponent<TMP_Text>();
+            Assert.That(percentText.text, Is.EqualTo("1%"));
+            Assert.That(promptText.text, Is.EqualTo("Nhấn phím hay chuột bất kì để tiếp tục"));
+            Assert.That(promptText.gameObject.activeSelf, Is.False,
+                "Prompt must stay hidden until loading reaches 100%.");
+
+            var keyboard = InputSystem.AddDevice<Keyboard>();
+            var mouse = InputSystem.AddDevice<Mouse>();
+            try
+            {
+                // Premature key press before 5s must NOT skip the loading screen
+                yield return null;
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(UnityEngine.InputSystem.Key.Space));
+                yield return null;
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+                Assert.That(menu.IsInSplash, Is.True);
+                Assert.That(menu.IsSplashReadyToContinue, Is.False);
+
+                // Around 2.5s (midway of 5s), progress should be roughly midway and not yet finished
+                yield return new WaitForSecondsRealtime(2.4f);
+                Assert.That(menu.SplashProgressPercent, Is.InRange(35, 70));
+                Assert.That(menu.IsSplashReadyToContinue, Is.False);
+                Assert.That(promptText.gameObject.activeSelf, Is.False);
+
+                // Wait for the remaining time of the 5-second loading bar
+                yield return new WaitForSecondsRealtime(2.8f);
+                Assert.That(menu.SplashProgressPercent, Is.EqualTo(100));
+                Assert.That(percentText.text, Is.EqualTo("100%"));
+                Assert.That(menu.IsSplashReadyToContinue, Is.True);
+                Assert.That(promptText.gameObject.activeSelf, Is.True);
+
+                // Must wait for user input instead of auto-advancing on its own
+                yield return new WaitForSecondsRealtime(0.4f);
+                Assert.That(menu.IsInSplash, Is.True, "Loading screen must wait for any key or mouse press.");
+
+                // Press any key -> transitions into Main Menu
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(UnityEngine.InputSystem.Key.Enter));
+                yield return null;
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+                Assert.That(menu.IsInSplash, Is.False);
+                Assert.That(menu.transform.Find("MenuPanel/Surface").gameObject.activeSelf, Is.True);
+
+                // Also verify mouse click continues from completed splash screen
+                menu.ShowSplashScreen();
+                typeof(MainMenuController).GetMethod("CompleteSplashLoading", BindingFlags.Instance | BindingFlags.NonPublic)
+                    ?.Invoke(menu, null);
+                Assert.That(menu.IsSplashReadyToContinue, Is.True);
+                InputSystem.QueueStateEvent(mouse, new MouseState { buttons = 1 });
+                yield return null;
+                InputSystem.QueueStateEvent(mouse, new MouseState { buttons = 0 });
+                Assert.That(menu.IsInSplash, Is.False);
+            }
+            finally
+            {
+                InputSystem.RemoveDevice(keyboard);
+                InputSystem.RemoveDevice(mouse);
+            }
+        }
+
         [UnityTearDown]
         public IEnumerator Cleanup()
         {

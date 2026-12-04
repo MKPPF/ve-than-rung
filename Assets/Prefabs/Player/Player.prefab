@@ -473,10 +473,15 @@ MonoBehaviour:
   shotSpeed: 16
   shotRange: 12
   autoAttackEnabled: 1
+  autoMoveToTarget: 1
   autoTargetScanInterval: 0.08
-  autoSkillSearchRange: 7
+  autoSkillSearchRange: 8.5
+  autoMoveSearchRange: 40
   autoCombatResumeDelay: 0.12
   stationarySpeedThreshold: 0.08
+  nearbyRandomTargetMargin: 3.25
+  targetCommitDuration: 1.4
+  targetSwitchDistanceAdvantage: 3.5
 --- !u!114 &6795856155369312583
 MonoBehaviour:
   m_ObjectHideFlags: 0
