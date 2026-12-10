@@ -465,11 +465,21 @@ namespace TopDownGame.EditorTools
             if (sceneName == "MainMenu")
             {
                 MainMenuController[] menus = FindComponentsInScene<MainMenuController>(scene).ToArray();
-                if (menus.Length != 1 || !menus[0].enabled || !menus[0].gameObject.activeInHierarchy ||
-                    new SerializedObject(menus[0]).FindProperty("forestWarriorPortrait").objectReferenceValue == null)
+                if (menus.Length != 1 || !menus[0].enabled || !menus[0].gameObject.activeInHierarchy)
                 {
                     result.AddError("MainMenu requires one enabled menu with the starter hero portrait.");
+                    return;
                 }
+
+                var menu = new SerializedObject(menus[0]);
+                if (menu.FindProperty("forestWarriorPortrait").objectReferenceValue == null)
+                    result.AddError("MainMenu requires the starter hero portrait.");
+                foreach (string illustration in new[] { "prologueWaystation", "prologueSwamp", "prologueForgeKeeper", "prologueLisa" })
+                {
+                    if (menu.FindProperty(illustration).objectReferenceValue == null)
+                        result.AddError($"MainMenu requires the campaign prologue illustration '{illustration}'.");
+                }
+
                 return;
             }
 

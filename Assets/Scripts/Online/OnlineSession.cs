@@ -45,6 +45,7 @@ namespace TopDownGame.Online
         private double lastContact = double.NegativeInfinity;
         private Vector2 movement;
         private bool attackQueued;
+        private ArenaSkill skillQueued;
         private PlayerMovement lobbyMovement;
         private PlayerCharacterAnimator lobbyAnimator;
         private ThanhGiongHeroController lobbyHero;
@@ -186,11 +187,19 @@ namespace TopDownGame.Online
         public void Respond(string id, bool accept, Action<string> completed = null) =>
             Command("/respond", new RespondBody { id = id, accept = accept }, completed);
 
-        public void SetArenaInput(float dx, float dy, bool attack)
+        public void SetArenaInput(float dx, float dy, bool attack, ArenaSkill skill = ArenaSkill.None)
         {
             if (leavingArena || SceneManager.GetActiveScene().name != ArenaScene || State.arena?.status != "active") return;
             movement = Vector2.ClampMagnitude(new Vector2(dx, dy), 1f);
             attackQueued |= attack;
+            if (skillQueued == ArenaSkill.None) skillQueued = skill;
+        }
+
+        internal void ClearArenaInput()
+        {
+            movement = Vector2.zero;
+            attackQueued = false;
+            skillQueued = ArenaSkill.None;
         }
 
         public void LeaveArena(Action<string> completed = null)
@@ -198,8 +207,7 @@ namespace TopDownGame.Online
             if (leavingArena || SceneManager.GetActiveScene().name != ArenaScene) return;
             leavingArena = true;
             dismissedArena = State.arena?.id ?? dismissedArena;
-            movement = Vector2.zero;
-            attackQueued = false;
+            ClearArenaInput();
             if (IsAuthenticated)
                 StartCoroutine(Post(ServerUrl, "/arena/leave", "{}", token, 3, (_, error, status) =>
                 {
@@ -226,8 +234,12 @@ namespace TopDownGame.Online
             int revision = generation;
             if (arena)
             {
-                string body = JsonUtility.ToJson(new ArenaInput { dx = movement.x, dy = movement.y, attack = attackQueued });
+                string body = JsonUtility.ToJson(new ArenaInput
+                {
+                    dx = movement.x, dy = movement.y, attack = attackQueued, skill = (int)skillQueued
+                });
                 attackQueued = false;
+                skillQueued = ArenaSkill.None;
                 StartCoroutine(Post(ServerUrl, "/arena/input", body, token, 3,
                     (json, error, status) => ReadArena(json, error, status, revision)));
             }
@@ -410,8 +422,7 @@ namespace TopDownGame.Online
             if (mode != LoadSceneMode.Single) return;
             sceneLoad = null;
             leavingArena = false;
-            movement = Vector2.zero;
-            attackQueued = false;
+            ClearArenaInput();
             lobbyMovement = null;
             lobbyAnimator = null;
             lobbyHero = null;
@@ -423,6 +434,7 @@ namespace TopDownGame.Online
         {
             generation++;
             token = null;
+            ClearArenaInput();
             Username = "";
             polling = false;
             lastContact = double.NegativeInfinity;
@@ -504,7 +516,7 @@ namespace TopDownGame.Online
             public bool includeDirect = true;
         }
         [Serializable] private sealed class LobbyStateRequest : StateRequest { public OnlineLobbyPose lobbyPose; }
-        [Serializable] private sealed class ArenaInput { public float dx; public float dy; public bool attack; }
+        [Serializable] private sealed class ArenaInput { public float dx; public float dy; public bool attack; public int skill; }
         [Serializable] private sealed class CommandResult { public bool ok; public OnlineArenaState arena; }
         [Serializable] private sealed class ServerError { public string error; }
     }

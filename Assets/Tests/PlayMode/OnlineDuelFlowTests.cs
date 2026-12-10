@@ -11,6 +11,8 @@ using TopDownGame.Save;
 using TopDownGame.UI;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.Networking;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
@@ -115,10 +117,11 @@ namespace TopDownGame.Tests.PlayMode
                 Assert.That(arena.opponent.username, Is.EqualTo(first));
             });
 
-            yield return Post("/arena/input", "{\"dx\":0,\"dy\":0,\"attack\":false}", peerToken, _ => { });
+            yield return Post("/arena/input", "{\"dx\":0,\"dy\":0,\"attack\":false,\"skill\":0}", peerToken, _ => { });
             yield return Until(() => session.State.arena.started, "Both players should be ready before the fight starts.");
             CaptureArena();
             yield return VerifyTouchControls(session);
+            yield return VerifyArenaSkills(session);
             float peerStart = session.State.arena.opponent.x;
             yield return Post("/arena/input", "{\"dx\":-1,\"dy\":0,\"attack\":false}", peerToken, _ => { });
             yield return Until(() => session.State.arena?.opponent.x < peerStart - 0.08f,
@@ -306,6 +309,40 @@ namespace TopDownGame.Tests.PlayMode
                 if (joystick != null) joystick.Release();
                 MobileInputState.PreviewInEditor = previousPreview;
             }
+        }
+
+        private IEnumerator VerifyArenaSkills(OnlineSession session)
+        {
+            Assert.That(GameObject.Find("DuelSkillQ"), Is.Not.Null);
+            Assert.That(GameObject.Find("DuelSkillE"), Is.Not.Null);
+            Assert.That(GameObject.Find("DuelSkillR").GetComponent<Button>().interactable, Is.False);
+            Assert.That(GameObject.Find("DuelMana"), Is.Not.Null);
+            var fireball = GameObject.Find("DuelLocalFighterFireballGlow").GetComponent<SpriteRenderer>();
+            Assert.That(fireball.enabled, Is.False, "The arena should start with no visible projectile.");
+            Click("DuelSkillF");
+            yield return Until(() => session.State.arena?.you.lastSkill == ArenaSkill.Shield &&
+                session.State.arena.you.shieldRemaining > 0, "Touch should activate the shield on the server.");
+            Assert.That(session.State.arena.you.mana, Is.LessThan(100));
+            Assert.That(session.State.arena.you.cooldowns[3], Is.GreaterThan(0f));
+            Assert.That(GameObject.Find("DuelLocalFighterShieldAura").GetComponent<SpriteRenderer>().enabled, Is.True);
+            yield return Post("/state", "{\"inLobby\":false}", peerToken, response =>
+                Assert.That(JsonUtility.FromJson<OnlineState>(response).arena.opponent.shieldRemaining, Is.GreaterThan(0f)));
+
+            yield return Until(() => GameObject.Find("DuelSkillQ").GetComponent<Button>().interactable,
+                "The cast lock should clear on the skill bar.");
+            Keyboard keyboard = InputSystem.AddDevice<Keyboard>();
+            try
+            {
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Q));
+                yield return null;
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+                yield return Until(() => session.State.arena?.you.lastSkill == ArenaSkill.Fireball && fireball.enabled,
+                    "The keyboard shortcut should launch a visible server fireball.");
+                Assert.That(session.State.arena.you.cooldowns[0], Is.GreaterThan(0f));
+                CaptureArena();
+                yield return Until(() => !fireball.enabled, "The projectile should disappear after impact or expiry.");
+            }
+            finally { InputSystem.RemoveDevice(keyboard); }
         }
 
         private IEnumerator Post(string path, string json, string bearer, Action<string> completed)

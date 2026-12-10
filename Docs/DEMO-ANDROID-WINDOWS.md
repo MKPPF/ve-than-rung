@@ -1,6 +1,6 @@
 # Trình diễn Vệ Thần Rừng trên Android và Windows
 
-Gói `Builds/Demo-Android-Windows` gồm hai bản chơi 5.3.0, máy chủ sảnh Docker và hướng dẫn này. Khi gửi gói, gửi cả thư mục để giữ đủ các tệp Windows và máy chủ. Nếu chỉ gửi bản điện thoại, gửi tệp `Android/TanTichNhatThuc-Android-LAN.apk`.
+Gói `Builds/Demo-Android-Windows` gồm hai bản chơi 5.3.1, máy chủ sảnh Docker và hướng dẫn này. Khi gửi gói, gửi cả thư mục để giữ đủ các tệp Windows và máy chủ. Nếu chỉ gửi bản điện thoại, gửi tệp `Android/TanTichNhatThuc-Android-LAN.apk`.
 
 ## Khởi động
 
@@ -40,7 +40,7 @@ Trên điện thoại, mở `http://192.168.1.2:8766/health` với IP và cổng
 
 1. Tạo hai tài khoản khác nhau và so mã máy chủ ở góc sảnh.
 2. Vào **Trạm nghỉ Tán Rừng** trên cả hai máy và đóng bảng sảnh. Di chuyển một nhân vật để quan sát từ máy kia. Nhấp hoặc chạm nhân vật để mở **Nhắn riêng**, rồi gửi thử một tin từ mỗi máy.
-3. Android gửi **Thách đấu**. Windows bấm **Chấp nhận**. Hai bản mở đấu trường riêng. Dùng cần ảo trên Android hoặc WASD trên Windows để áp sát và đánh, rồi chọn **Rời trận**.
+3. Android gửi **Thách đấu**. Windows bấm **Chấp nhận**. Hai bản mở đấu trường riêng. Dùng cần ảo trên Android hoặc WASD trên Windows để di chuyển. Thử Cầu Lửa, Lướt Băng, Hồi Phục và Hộ Thuẫn bằng Q/E/R/F hoặc các ô cảm ứng. Cuối lượt chọn **Rời trận** để quay lại.
 4. Trong phần chơi đơn, vào **Chơi mới** để xem bốn anh hùng. Ở Trạm nghỉ có **Đổi nhân vật**, cửa hàng Lisa, lò rèn, vòng quay và thú cưỡi. Trong bản đồ, **Tạm dừng → Lưu và mở tài khoản online** đưa người chơi trở lại sảnh trực tuyến.
 
 Docker cần tiếp tục chạy trong lúc chơi online theo cấu hình demo. Tài khoản của máy chủ sảnh nằm trong volume `multiplayer-accounts`.

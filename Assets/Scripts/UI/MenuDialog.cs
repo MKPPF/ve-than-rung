@@ -20,7 +20,7 @@ namespace TopDownGame.UI
             "<b>KHỞI ĐẦU</b>\nMua đồ ở lò rèn tự trang bị ngay; mở I để đổi hoặc tháo. Vào trận truyền tống bên phải sảnh để chọn vùng đã mở.\n\n" +
             "<b>ĐIỀU KHIỂN</b>\nWASD / mũi tên / chuột trái: di chuyển. Chuột phải / J: đánh.\nSpace / nút dưới gamepad: né; hồi 1 giây, miễn đòn trực tiếp 0,18 giây đầu. Q / E / R / F: kỹ năng. T: bật/tắt tự đánh.\nE ưu tiên tương tác ở gần đối tượng; có thể nhấp đúp để đến tương tác.\n\n" +
             "<b>PHÁT TRIỂN NHÂN VẬT</b>\nI: hành trang • P: tiềm năng • K: kỹ năng • Esc: đóng bảng / tạm dừng. Săn quái, nhặt đồ và lên cấp để khám phá vùng khó hơn, đối đầu Vệ Thần Rừng. Quái thường có thể hồi sinh; không cần dọn sạch mới được đi tiếp.\n\n" +
-            "<b>LƯU TIẾN TRÌNH</b>\nCổng Về trạm nghỉ ở lối vào mỗi vùng sẽ lưu và đưa bạn về sảnh. Tiếp tục giữ tiến trình. Khi chơi mới, Vào hành trình sẽ bắt đầu bản lưu mới cho nhân vật đã chọn.";
+            "<b>LƯU TIẾN TRÌNH</b>\nCổng Về trạm nghỉ ở lối vào mỗi vùng sẽ lưu và đưa bạn về sảnh. Tiếp tục giữ tiến trình. Chơi mới tạo bản lưu cho nhân vật đã chọn khi bạn vào trạm nghỉ sau đoạn mở đầu.";
 
         private const string TouchHelpText =
             "<b>KHỞI ĐẦU</b>\nKéo cần bên trái để đi. Đến gần lò rèn, kho hoặc cổng rồi chạm TƯƠNG TÁC.\n\n" +

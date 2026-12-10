@@ -4125,6 +4125,13 @@ namespace TopDownGame.EditorTools
             MainMenuController mainMenu = canvasObject.AddComponent<MainMenuController>();
             canvasObject.AddComponent<OnlineLobbyUI>();
             Set(mainMenu, "forestWarriorPortrait", PlayerIdleSprite());
+            Set(mainMenu, "prologueWaystation",
+                AssetDatabase.LoadAssetAtPath<Texture2D>(LobbyArtRoot + "/WoodlandWaystationV3.png"));
+            Set(mainMenu, "prologueSwamp",
+                AssetDatabase.LoadAssetAtPath<Texture2D>(EnvironmentArtRoot + "/Map01_EmeraldSanctuaryV7.png"));
+            Set(mainMenu, "prologueForgeKeeper",
+                AssetDatabase.LoadAssetAtPath<Sprite>(EquipmentUIArtRoot + "/ForgeKeeperV2.png"));
+            Set(mainMenu, "prologueLisa", GeneratedCharacterSprite("LisaMerchant"));
 
             GameObject background = new GameObject("Background", typeof(RectTransform), typeof(Image));
             background.transform.SetParent(canvasObject.transform, false);

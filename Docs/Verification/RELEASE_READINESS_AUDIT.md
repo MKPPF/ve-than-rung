@@ -9,7 +9,16 @@
 | Mở khóa anh hùng | Hành trình mới mặc định bắt đầu với Chiến Binh Rừng. Ba anh hùng còn lại mở theo các mốc sẵn có. Bản lưu cũ giữ quyền dùng anh hùng hợp lệ đã chọn. Kiểm tra wiring chọn anh hùng trong validator. |
 | Kết chiến dịch | Hạ Vệ Thần Rừng và dùng cổng cuối ở Tàn Tích Nhật Thực. Màn tổng kết mở sau khi nhân vật về Trạm nghỉ, ghi dấu hoàn thành vào bản lưu và chỉ mở tự động lần đầu. |
 | Pooling | DamagePopup tái sử dụng theo scene và loại prefab. Prefab được sinh hiện để trống tham chiếu popup. Pool đạn/VFX nhân vật và đo hiệu năng vẫn thuộc T1. |
-| File tạm | Đưa ba scene Test Runner và một scene khôi phục cùng metadata ra khỏi thư mục Assets, giữ bản sao trong Backups. |
+| File tạm | Đưa các scene tạm của Test Runner và một scene khôi phục cùng metadata ra khỏi thư mục Assets, giữ bản sao trong Backups. |
+
+## Kiểm thử trên mã nguồn ngày 10/12/2026
+
+- Unity 6000.5.6f1 chạy `Build Complete MVP` hai lượt và `Validate Project` đạt.
+- EditMode đạt 126 bài trong lượt toàn bộ. Bài HTTP bị bỏ qua ở lượt này và đạt 1/1 khi chạy riêng với Docker ở chế độ `file`. Lượt PlayMode tập trung đạt 41/41, gồm mở khóa nhân vật, lưu tiến trình, kết chiến dịch, pool số sát thương và tương tác trong Trạm nghỉ.
+- Nhóm chuyển cảnh đạt 8/8 ở lượt riêng. Bài kiểm tra đi qua sáu vùng giữ cấp, XP, vàng, kỹ năng, trang bị và đồ đã cất. Ảnh `Assets/Screenshots/ChienDich_HoanThanh.png` chụp màn tổng kết 1280×800 với dữ liệu kiểm thử.
+- PlayMode toàn bộ đã nạp cảnh chiến đấu, nhưng không ghi thêm tiến độ sau lần nạp `BossMap01` cuối cùng. Lượt chạy dừng mà chưa xuất XML. Chưa xác định bài gây kẹt.
+- Máy chủ sảnh đạt 8/8 bài Python. Dịch vụ sao lưu đạt 3/3 bài Node. Menu Unity tải lên và khôi phục thành công tại Docker cục bộ ở chế độ `file` trong bài PlayMode riêng.
+- Mô hình và luồng điều khiển cử chỉ đạt 18/18 bài Python. `doctor` nạp được MediaPipe và chạy suy luận trên khung hình thử. Cần kiểm tra hai tay qua webcam thật trong bản chạy.
 
 ## Phần còn mở
 
@@ -18,6 +27,6 @@
 - **G2 và G1**. Player đã có độc, địch đã có làm chậm. Còn thiếu status dùng chung và cấu hình kháng boss. Động tác né đang dùng lại khung có sẵn, cần bộ sprite né riêng.
 - **C1–C3 và P1–P3**. Hang Băng, Ice Queen, Necromancer, nhiệm vụ, thành tựu và bộ Mythic vẫn nằm trên lộ trình. Rarity còn suy ra từ giá. Việc chuẩn hóa cần giữ độ hiếm của vật phẩm hiện hữu khi đọc lại save.
 
-Minh chứng Android, Docker, Adafruit IO và mô hình cử chỉ nằm trong
-[hồ sơ bản đồ án](SUBMISSION_VERIFICATION.md). Bản demo hiện dùng Unity 2D và
-mô hình cử chỉ theo phạm vi của báo cáo học phần.
+Minh chứng trên các bản cài trước, gồm Android, Windows, Docker và Adafruit IO, nằm trong
+[hồ sơ bản đồ án](SUBMISSION_VERIFICATION.md). Phạm vi báo cáo học phần là game Unity 2D
+và mô hình nhận diện cử chỉ tay.

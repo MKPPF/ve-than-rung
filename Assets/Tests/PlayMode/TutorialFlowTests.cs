@@ -53,6 +53,18 @@ namespace TopDownGame.Tests.PlayMode
             Assert.That(Button("BeginHeroAdventure").interactable, Is.False);
             Button("PickForestWarrior").onClick.Invoke();
             Button("BeginHeroAdventure").onClick.Invoke();
+            for (int page = 1; page <= 3; page++)
+            {
+                Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo("MainMenu"));
+                Assert.That(PlayerPrefs.HasKey(SaveKey), Is.False);
+                Assert.That(GameObject.Find("ProloguePage").GetComponent<TMP_Text>().text, Is.EqualTo($"{page} / 3"));
+                Assert.That(GameObject.Find("PrologueArt").GetComponent<RawImage>().texture, Is.Not.Null);
+                Assert.That(GameObject.Find("ProloguePortrait").GetComponent<Image>().enabled, Is.EqualTo(page > 1));
+                Assert.That(EventSystem.current.currentSelectedGameObject.name, Is.EqualTo("NextPrologue"));
+                if (System.Environment.GetEnvironmentVariable("TOPDOWN_CAPTURE_PROLOGUE") == "1")
+                    yield return CapturePrologue(page);
+                Button("NextPrologue").onClick.Invoke();
+            }
             yield return Settle();
             Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo("Lobby"));
             Assert.That(GameObject.FindWithTag("Player").GetComponent<ThanhGiongHeroController>().CurrentHero,
@@ -91,6 +103,9 @@ namespace TopDownGame.Tests.PlayMode
             Button("ConfirmDialog").onClick.Invoke();
             Button("PickForestWarrior").onClick.Invoke();
             Button("BeginHeroAdventure").onClick.Invoke();
+            Assert.That(GameObject.Find("ProloguePage").GetComponent<TMP_Text>().text, Is.EqualTo("1 / 3"));
+            Assert.That(GameProgressManager.Instance.TutorialCompleted, Is.True);
+            Button("CloseDialog").onClick.Invoke();
             yield return Settle();
             Assert.That(TutorialDialog().IsOpen, Is.True);
             Assert.That(GameProgressManager.Instance.TutorialCompleted, Is.False);
@@ -339,6 +354,42 @@ namespace TopDownGame.Tests.PlayMode
                 File.WriteAllBytes("Assets/Screenshots/" + name + "_Verified.png", texture.EncodeToPNG());
             }
             finally { RenderTexture.active = previous; Object.Destroy(texture); }
+        }
+
+        private static IEnumerator CapturePrologue(int page)
+        {
+            if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null) yield break;
+            Canvas canvas = GameObject.Find("PrologueArt").GetComponentInParent<Canvas>();
+            RenderMode originalMode = canvas.renderMode;
+            Camera originalCamera = canvas.worldCamera;
+            float originalDistance = canvas.planeDistance;
+            var camera = new GameObject("PrologueCapture").AddComponent<Camera>();
+            var target = new RenderTexture(1280, 800, 24);
+            try
+            {
+                camera.clearFlags = CameraClearFlags.SolidColor;
+                camera.backgroundColor = Color.black;
+                camera.targetTexture = target;
+                canvas.renderMode = RenderMode.ScreenSpaceCamera;
+                canvas.worldCamera = camera;
+                canvas.planeDistance = 1f;
+                yield return new WaitForSecondsRealtime(0.35f);
+                Canvas.ForceUpdateCanvases();
+                TMP_Text story = GameObject.Find("PrologueStory").GetComponent<TMP_Text>();
+                story.ForceMeshUpdate();
+                Assert.That(story.isTextOverflowing, Is.False);
+                Capture(camera, target, $"MoDau_TanTichNhatThuc_{page}_1280x800");
+            }
+            finally
+            {
+                canvas.renderMode = originalMode;
+                canvas.worldCamera = originalCamera;
+                canvas.planeDistance = originalDistance;
+                camera.targetTexture = null;
+                target.Release();
+                Object.Destroy(target);
+                Object.Destroy(camera.gameObject);
+            }
         }
 
         [UnityTearDown]

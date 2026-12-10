@@ -9,9 +9,25 @@
 4. Khi người nhận bấm **Chấp nhận**, cả hai được đưa vào một đấu trường riêng. Trận bắt đầu sau khi cả hai tải xong. Mỗi người có cùng lượng HP, tốc độ và sát thương.
 5. Di chuyển bằng WASD, phím mũi tên hoặc cần ảo. Đánh bằng J, Space, chuột phải hoặc nút **Đánh**. Chọn **Rời đấu trường** để về nơi đã mở sảnh trực tuyến.
 
+### Kỹ năng đấu trường
+
+Khi cả hai dùng bản 5.3.1 và máy chủ Docker đã cập nhật, đấu trường cấp cùng
+bốn kỹ năng cho hai bên. Trên Windows dùng Q/E/R/F. Trên Android dùng bốn ô
+kỹ năng bên phải. Cầu Lửa và Lướt Băng đi theo hướng nhân vật đang nhìn.
+
+| Phím | Kỹ năng | Mana | Hồi chiêu |
+| --- | --- | ---: | ---: |
+| Q | Cầu Lửa. Bắn cầu lửa có thể né bằng di chuyển. | 18 | 3 giây |
+| E | Lướt Băng. Lướt nhanh và gây sát thương nếu đối thủ ở trên đường lướt. | 24 | 5 giây |
+| R | Hồi Phục. Hồi tối đa 22 HP đã mất. | 28 | 9 giây |
+| F | Hộ Thuẫn. Giảm một nửa sát thương trong 2 giây. | 22 | 7 giây |
+
+Mỗi người có 100 mana và hồi 8 mana mỗi giây. Máy chủ tính hồi chiêu, va
+chạm, sát thương, hồi HP và khiên. Trận có bản cũ vẫn chơi được bằng đánh thường.
+
 ## Gặp nhau trong Trạm nghỉ Tán Rừng
 
-Đăng nhập trên hai bản 5.3.0 bằng hai tài khoản cùng máy chủ. Sau khi đăng nhập
+Đăng nhập trên hai bản 5.3.0 trở lên bằng hai tài khoản cùng máy chủ. Sau khi đăng nhập
 từ menu chính, đóng bảng sảnh rồi chọn **Tiếp tục** nếu lượt chơi đang ở Trạm nghỉ.
 Nếu đăng nhập ngay trong Trạm nghỉ, chỉ cần đóng bảng sảnh. Khi cả hai cùng ở bản
 đồ Trạm nghỉ, mỗi máy thấy nhân vật, tên tài khoản và hướng di chuyển của người kia.
@@ -23,7 +39,7 @@ vật áp dụng ở Trạm nghỉ. Các vùng săn quái vẫn dùng tiến tr�
 
 [Kịch bản và thư mục demo Android–Windows](DEMO-ANDROID-WINDOWS.md)
 
-Trận PvP sử dụng nhân vật và chỉ số riêng. Vị trí, HP và kết quả trận do máy chủ tính.
+Trận PvP sử dụng nhân vật và chỉ số riêng. Vị trí, HP, mana và kết quả trận do máy chủ tính.
 
 ## Chơi LAN khi Docker Desktop tắt
 
@@ -96,6 +112,20 @@ Sao lưu tiến trình qua Adafruit IO là dịch vụ riêng trong `compose.yam
 trình diễn phần IO cloud, dùng cấu hình hiện có. [Hướng dẫn Adafruit IO](CLOUD_SAVE.md)
 
 ## Kiểm thử
+
+### Kỹ năng đấu trường trên 5.3.1
+
+Hai bài PlayMode chạy với Docker, 11 bài EditMode về địa chỉ máy chủ và chín bài
+HTTP đã đạt. PlayMode xác nhận phím Q, nút cảm ứng Hộ Thuẫn, mana, hồi chiêu,
+khiên hiển thị cho đối thủ và Cầu Lửa biến mất sau khi va chạm hoặc hết tầm.
+[Ảnh kiểm thử đấu trường](../Assets/Screenshots/DauTruong531_KyNang_PlayMode.png)
+
+APK 5.3.1 đã cài trên điện thoại thật và vào sảnh Docker qua Wi-Fi. Trong trận
+với đối thủ thử nghiệm, chạm Cầu Lửa làm đối thủ từ 100 xuống 73 HP. Cả hai đầu
+kết nối nhận cùng kết quả và quả cầu biến mất sau va chạm. Hồi Phục tăng 22 HP,
+Hộ Thuẫn giảm đòn Cầu Lửa từ 27 xuống 13 sát thương và Lướt Băng đổi vị trí
+nhân vật theo hướng nhìn.
+[Cầu Lửa trên điện thoại](../Assets/Screenshots/DauTruong531_KyNang_Android.png) · [Sau va chạm](../Assets/Screenshots/DauTruong531_CauLuaTrung_Android.png)
 
 ### Trạm nghỉ dùng chung trên 5.3.0
 

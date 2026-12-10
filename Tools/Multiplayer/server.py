@@ -44,6 +44,19 @@ MAX_HP = 100
 ATTACK_COOLDOWN = 0.55
 ATTACK_RANGE = 1.35
 ATTACK_DAMAGE = 20
+MAX_MANA = 100
+MANA_REGEN = 8
+SKILL_LOCK = 0.30
+# Q: Cầu Lửa, E: Lướt Băng, R: Hồi Phục, F: Hộ Thuẫn.
+SKILL_COSTS = (18, 24, 28, 22)
+SKILL_COOLDOWNS = (3.0, 5.0, 9.0, 7.0)
+FIREBALL_SPEED = 9.0
+FIREBALL_RANGE = 6.5
+FIREBALL_DAMAGE = 27
+DASH_RANGE = 2.8
+DASH_DAMAGE = 16
+HEAL_AMOUNT = 22
+SHIELD_SECONDS = 2.0
 
 
 class RequestError(Exception):
@@ -123,6 +136,18 @@ class Invitation:
 
 
 @dataclass
+class Fireball:
+    x: float
+    y: float
+    dx: float
+    dy: float
+    remaining: float = FIREBALL_RANGE
+
+    def snapshot(self):
+        return {"active": True, "x": self.x, "y": self.y}
+
+
+@dataclass
 class Fighter:
     username: str
     x: float
@@ -136,6 +161,19 @@ class Fighter:
     input_y: float = 0.0
     input_expires: float = 0.0
     wants_attack: bool = False
+    mana: float = MAX_MANA
+    wants_skill: int = 0
+    skill_seq: int = 0
+    last_skill: int = 0
+    skill_origin_x: float = 0.0
+    skill_origin_y: float = 0.0
+    next_skill: float = 0.0
+    skill_ready_at: list = field(default_factory=lambda: [0.0] * len(SKILL_COSTS))
+    shield_until: float = 0.0
+    fireball: Fireball | None = None
+    impact_seq: int = 0
+    impact_x: float = 0.0
+    impact_y: float = 0.0
 
     def move(self, now, delta):
         if now >= self.input_expires or (self.input_x == 0 and self.input_y == 0):
@@ -163,10 +201,78 @@ class Fighter:
         distance = math.hypot(x, y)
         return distance <= ATTACK_RANGE and x * self.facing_x + y * self.facing_y >= distance * 0.35
 
-    def snapshot(self):
+    def cast(self, opponent, now):
+        skill, self.wants_skill = self.wants_skill, 0
+        if not skill or now >= self.input_expires or now < self.next_skill:
+            return 0
+        slot = skill - 1
+        if now < self.skill_ready_at[slot] or self.mana < SKILL_COSTS[slot]:
+            return 0
+        if skill == 3 and self.hp == MAX_HP:
+            return 0
+
+        self.mana -= SKILL_COSTS[slot]
+        self.skill_ready_at[slot] = now + SKILL_COOLDOWNS[slot]
+        self.next_skill = now + SKILL_LOCK
+        self.next_attack = max(self.next_attack, self.next_skill)
+        self.skill_seq += 1
+        self.last_skill = skill
+        self.skill_origin_x, self.skill_origin_y = self.x, self.y
+        if skill == 1:
+            self.fireball = Fireball(self.x, self.y, self.facing_x, self.facing_y)
+        elif skill == 2:
+            return self.dash(opponent)
+        elif skill == 3:
+            self.hp = min(MAX_HP, self.hp + HEAL_AMOUNT)
+        else:
+            self.shield_until = now + SHIELD_SECONDS
+        return 0
+
+    def dash(self, opponent):
+        dx, dy = self.facing_x, self.facing_y
+        end_x = clamp(self.x + dx * DASH_RANGE, ARENA_HALF_WIDTH)
+        end_y = clamp(self.y + dy * DASH_RANGE, ARENA_HALF_HEIGHT)
+        progress = (opponent.x - self.x) * dx + (opponent.y - self.y) * dy
+        hit = progress >= 0 and segment_distance_squared(
+            self.x, self.y, end_x, end_y, opponent.x, opponent.y) <= FIGHTER_DISTANCE ** 2
+        if hit:
+            travel = min(max(0, progress - FIGHTER_DISTANCE), math.hypot(end_x - self.x, end_y - self.y))
+            self.x = clamp(self.x + dx * travel, ARENA_HALF_WIDTH)
+            self.y = clamp(self.y + dy * travel, ARENA_HALF_HEIGHT)
+        else:
+            self.x, self.y = end_x, end_y
+        return DASH_DAMAGE if hit else 0
+
+    def advance_fireball(self, opponent, delta):
+        fireball = self.fireball
+        if fireball is None:
+            return 0
+        step = min(fireball.remaining, FIREBALL_SPEED * delta)
+        x, y = fireball.x + fireball.dx * step, fireball.y + fireball.dy * step
+        hit = segment_distance_squared(fireball.x, fireball.y, x, y, opponent.x, opponent.y) <= 0.52 ** 2
+        if hit:
+            self.impact_seq += 1
+            self.impact_x, self.impact_y = opponent.x, opponent.y
+        fireball.remaining -= step
+        if hit or fireball.remaining <= 0 or abs(x) > ARENA_HALF_WIDTH or abs(y) > ARENA_HALF_HEIGHT:
+            self.fireball = None
+        else:
+            fireball.x, fireball.y = x, y
+        return FIREBALL_DAMAGE if hit else 0
+
+    def take_damage(self, damage, now):
+        self.hp = max(0, self.hp - (damage // 2 if now < self.shield_until else damage))
+
+    def snapshot(self, now):
         return {"username": self.username, "x": self.x, "y": self.y, "hp": self.hp,
                 "maxHp": MAX_HP, "facingX": self.facing_x, "facingY": self.facing_y,
-                "attackSeq": self.attack_seq}
+                "attackSeq": self.attack_seq, "mana": self.mana, "maxMana": MAX_MANA,
+                "skillSeq": self.skill_seq, "lastSkill": self.last_skill,
+                "skillOriginX": self.skill_origin_x, "skillOriginY": self.skill_origin_y,
+                "shieldRemaining": max(0.0, self.shield_until - now),
+                "cooldowns": [max(0.0, max(self.next_skill, ready) - now) for ready in self.skill_ready_at],
+                "fireball": self.fireball.snapshot() if self.fireball else None,
+                "impactSeq": self.impact_seq, "impactX": self.impact_x, "impactY": self.impact_y}
 
 
 @dataclass
@@ -175,6 +281,7 @@ class Arena:
     fighters: dict
     joined: set = field(init=False)
     ready: set = field(default_factory=set)
+    skill_clients: set = field(default_factory=set)
     finished: float | None = None
     winner: str = ""
     reason: str = ""
@@ -186,6 +293,10 @@ class Arena:
     def started(self):
         return len(self.ready) == len(self.fighters)
 
+    @property
+    def skills_enabled(self):
+        return len(self.skill_clients) == len(self.fighters)
+
     def finish(self, now, winner_key, reason):
         self.finished = now
         self.winner = self.fighters[winner_key].username if winner_key else ""
@@ -194,16 +305,20 @@ class Arena:
     def opponent_of(self, key):
         return next(other for other in self.fighters if other != key)
 
-    def snapshot(self, key):
+    def snapshot(self, key, now):
         return {"id": self.id, "status": "active" if self.finished is None else "finished", "started": self.started,
-                "winner": self.winner, "reason": self.reason, "you": self.fighters[key].snapshot(),
-                "opponent": self.fighters[self.opponent_of(key)].snapshot()}
+                "winner": self.winner, "reason": self.reason, "manaCosts": SKILL_COSTS if self.skills_enabled else [],
+                "you": self.fighters[key].snapshot(now), "opponent": self.fighters[self.opponent_of(key)].snapshot(now)}
 
     def tick(self, now, delta):
         (first_key, first), (second_key, second) = self.fighters.items()
         previous_x, previous_y = second.x - first.x, second.y - first.y
         first.move(now, delta)
         second.move(now, delta)
+        first.mana = min(MAX_MANA, first.mana + MANA_REGEN * delta)
+        second.mana = min(MAX_MANA, second.mana + MANA_REGEN * delta)
+        first_dash_damage = first.cast(second, now)
+        second_dash_damage = second.cast(first, now)
         x, y = second.x - first.x, second.y - first.y
         distance = math.hypot(x, y)
         if distance < FIGHTER_DISTANCE:
@@ -221,12 +336,14 @@ class Arena:
             first.x, first.y = center_x - half_gap_x, center_y - half_gap_y
             second.x, second.y = center_x + half_gap_x, center_y + half_gap_y
 
-        first_hits = first.attack_hits(second, now)
-        second_hits = second.attack_hits(first, now)
-        if first_hits:
-            second.hp = max(0, second.hp - ATTACK_DAMAGE)
-        if second_hits:
-            first.hp = max(0, first.hp - ATTACK_DAMAGE)
+        first_damage = first_dash_damage + first.advance_fireball(second, delta)
+        second_damage = second_dash_damage + second.advance_fireball(first, delta)
+        if first.attack_hits(second, now):
+            first_damage += ATTACK_DAMAGE
+        if second.attack_hits(first, now):
+            second_damage += ATTACK_DAMAGE
+        first.take_damage(second_damage, now)
+        second.take_damage(first_damage, now)
         if first.hp == 0 or second.hp == 0:
             winner = first_key if first.hp else second_key if second.hp else None
             self.finish(now, winner, "knockout")
@@ -234,6 +351,16 @@ class Arena:
 
 def clamp(number, limit):
     return min(limit, max(-limit, number))
+
+
+def segment_distance_squared(x, y, end_x, end_y, sample_x, sample_y):
+    dx, dy = end_x - x, end_y - y
+    distance_squared = dx * dx + dy * dy
+    if distance_squared > 0:
+        t = ((sample_x - x) * dx + (sample_y - y) * dy) / distance_squared
+        t = max(0, min(1, t))
+        x, y = x + t * dx, y + t * dy
+    return (sample_x - x) ** 2 + (sample_y - y) ** 2
 
 
 def valid_axis(value, limit=1):
@@ -362,7 +489,7 @@ class OnlineGame:
             self.clear_invites(key)
         state = {"players": [], "lobbyPlayers": [], "chat": [], "incoming": [], "outgoing": [],
                  "serverId": self.accounts.server_id, "directChat": True,
-                 "arena": arena.snapshot(key) if arena else None}
+                 "arena": arena.snapshot(key, now) if arena else None}
         if not self.lobby_ready(key, now):
             return state
 
@@ -478,17 +605,23 @@ class OnlineGame:
             raise RequestError(409, "arena_required", "Bạn chưa ở trong một trận thách đấu.")
         if arena.finished is None:
             x, y, attack = body.get("dx"), body.get("dy"), body.get("attack")
-            if not valid_axis(x) or not valid_axis(y) or type(attack) is not bool:
+            skill = body.get("skill", 0)
+            if (not valid_axis(x) or not valid_axis(y) or type(attack) is not bool
+                    or type(skill) is not int or not 0 <= skill <= len(SKILL_COSTS)):
                 raise invalid_payload("Điều khiển đấu trường không hợp lệ.")
             if arena.started:
                 fighter = arena.fighters[key]
                 magnitude = max(1.0, math.hypot(x, y))
                 fighter.input_x, fighter.input_y = x / magnitude, y / magnitude
                 fighter.wants_attack |= attack
+                if arena.skills_enabled:
+                    fighter.wants_skill = fighter.wants_skill or skill
                 fighter.input_expires = now + INPUT_TTL
             else:
                 arena.ready.add(key)
-        return {"ok": True, "arena": arena.snapshot(key)}
+                if "skill" in body:
+                    arena.skill_clients.add(key)
+        return {"ok": True, "arena": arena.snapshot(key, now)}
 
     def leave_arena(self, key, now, reason):
         arena = self.membership.pop(key, None)

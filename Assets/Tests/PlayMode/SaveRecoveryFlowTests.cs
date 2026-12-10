@@ -272,6 +272,8 @@ namespace TopDownGame.Tests.PlayMode
             Assert.That(PlayerPrefs.GetString(Key), Is.EqualTo(Broken));
             Button("PickForestWarrior").onClick.Invoke();
             Button("BeginHeroAdventure").onClick.Invoke();
+            Assert.That(PlayerPrefs.GetString(Key), Is.EqualTo(Broken));
+            Button("CloseDialog").onClick.Invoke();
             yield return Settle();
             Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo("Lobby"));
             Assert.That(Progress.PlayerLevel, Is.EqualTo(1)); Assert.That(Progress.Gold, Is.EqualTo(2500));

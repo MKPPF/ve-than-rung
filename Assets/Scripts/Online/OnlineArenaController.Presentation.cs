@@ -52,11 +52,12 @@ namespace TopDownGame.Online
             if (!Application.isMobilePlatform)
             {
                 TMP_Text hint = FantasyEquipmentUI.Text(safeArea, "DuelControls",
-                    "WASD / Mũi tên để di chuyển   •   J / Chuột phải để đánh", 0, 0, 578, 35,
+                    "WASD / Mũi tên: di chuyển   •   J / Chuột phải: đánh", 0, 0, 578, 35,
                     20, FantasyEquipmentUI.TextColor, TextAlignmentOptions.Center);
                 Pin(hint.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 30f));
             }
             BuildTouchControls();
+            BuildSkillHud();
             BuildDialog();
         }
 
@@ -194,6 +195,7 @@ namespace TopDownGame.Online
             private float swingTime;
             private float flashTime;
             private float walkTime;
+            private readonly FighterSkillView skills;
 
             public FighterView(Transform actor, SpriteRenderer body, TMP_Text name, TMP_Text health, Image fill,
                 Color tint, Sprite idle, Sprite[] walk, Sprite[] attack, bool local)
@@ -208,6 +210,7 @@ namespace TopDownGame.Online
                 this.walk = walk;
                 this.attack = attack;
                 this.local = local;
+                skills = new FighterSkillView(actor);
                 body.flipX = !local;
                 SetHealthFraction(0f);
             }
@@ -217,6 +220,7 @@ namespace TopDownGame.Online
                 if (player == null)
                 {
                     if (actor.gameObject.activeSelf) actor.gameObject.SetActive(false);
+                    skills.Clear();
                     return;
                 }
 
@@ -236,6 +240,7 @@ namespace TopDownGame.Online
                 body.sortingOrder = 100 - Mathf.RoundToInt(actor.position.y * 10f);
                 if (Mathf.Abs(player.facingX) > 0.20f) body.flipX = player.facingX < 0;
 
+                if (skills.Render(player, firstSnapshot, delta)) swingTime = AttackAnimationSeconds;
                 if (player.attackSeq > previousAttack)
                 {
                     swingTime = AttackAnimationSeconds;

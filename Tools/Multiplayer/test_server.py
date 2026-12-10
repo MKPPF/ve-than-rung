@@ -64,8 +64,11 @@ class Client:
             body["lobbyPose"] = pose
         return self.request("/v1/state", body)
 
-    def input(self, x, y, attack=False):
-        return self.request("/v1/arena/input", {"dx": x, "dy": y, "attack": attack})["arena"]
+    def input(self, x, y, attack=False, skill=None):
+        body = {"dx": x, "dy": y, "attack": attack}
+        if skill is not None:
+            body["skill"] = skill
+        return self.request("/v1/arena/input", body)["arena"]
 
 
 class MultiplayerTests(unittest.TestCase):
@@ -278,7 +281,9 @@ class MultiplayerTests(unittest.TestCase):
         waiting = self.alice.input(1, 0, True)
         self.assertEqual(waiting["you"]["x"], -3.0)
         self.assertEqual(waiting["you"]["attackSeq"], 0)
-        self.assertTrue(self.bob.input(0, 0)["started"])
+        started = self.bob.input(0, 0)
+        self.assertTrue(started["started"])
+        self.assertEqual(started["manaCosts"], [])
         self.assertEqual(self.alice.input(0, 0, True)["opponent"]["hp"], 100)
         self.alice.input(1, 0)
         time.sleep(0.55)
@@ -313,6 +318,61 @@ class MultiplayerTests(unittest.TestCase):
         self.assertEqual(self.bob.state(False)["arena"]["you"]["hp"], 0)
         self.bob.request("/v1/arena/leave")
         self.assertEqual(self.alice.state(False)["arena"]["winner"], "Alice")
+
+    def test_arena_skills_resolve_mana_cooldowns_and_effects_on_both_clients(self):
+        self.join_lobby()
+        self.accept_challenge()
+        for bad_slot in [True, -1, 5, "1"]:
+            self.alice.request("/v1/arena/input", {"dx": 0, "dy": 0, "attack": False, "skill": bad_slot}, status=400)
+        self.alice.input(0, 0, skill=1)
+        self.alice.input(0, 0, skill=1)
+        ready = self.bob.input(0, 0, skill=0)
+        self.assertEqual(ready["opponent"]["skillSeq"], 0)
+        self.assertEqual(len(ready["manaCosts"]), 4)
+
+        def wait_for(client, condition):
+            deadline = time.monotonic() + 2
+            while time.monotonic() < deadline:
+                state = client.state(False)["arena"]
+                if condition(state):
+                    return state
+                time.sleep(0.025)
+            self.fail("The server did not publish the expected skill result")
+
+        self.alice.input(0, 0, skill=3)
+        self.bob.input(0, 0, skill=4)
+        ward = wait_for(self.bob, lambda state: state["you"]["shieldRemaining"] > 0)
+        self.assertEqual(ward["you"]["lastSkill"], 4)
+        self.assertEqual(ward["opponent"]["skillSeq"], 0)
+        self.assertEqual(ward["opponent"]["mana"], 100)
+        self.alice.input(0, 0, skill=1)
+        fired = wait_for(self.bob, lambda state: state["opponent"]["fireball"] is not None)
+        self.assertLess(fired["opponent"]["mana"], 100)
+        self.assertGreater(fired["opponent"]["cooldowns"][0], 1)
+        self.alice.input(0, 0, skill=1)
+        hit = wait_for(self.bob, lambda state: state["opponent"]["impactSeq"] == 1)
+        self.assertEqual(hit["opponent"]["skillSeq"], 1)
+        self.assertEqual(hit["you"]["hp"], 87)
+        self.assertEqual(self.alice.state(False)["arena"]["opponent"]["hp"], 87)
+
+        self.bob.input(0, 0, skill=3)
+        healed = wait_for(self.alice, lambda state: state["opponent"]["lastSkill"] == 3)
+        self.assertEqual(healed["opponent"]["hp"], 100)
+        self.assertGreater(healed["opponent"]["cooldowns"][2], 1)
+
+        self.alice.input(0, 0, skill=2)
+        dashed = wait_for(self.bob, lambda state: state["opponent"]["lastSkill"] == 2)
+        self.assertGreater(dashed["opponent"]["x"], -0.3)
+        self.assertEqual(dashed["you"]["hp"], 100)
+        self.assertGreater(dashed["opponent"]["cooldowns"][1], 1)
+
+        with self.server.game.lock:
+            self.server.game.membership["alice"].fighters["alice"].mana = 0
+        self.alice.input(0, 0, skill=4)
+        time.sleep(0.4)
+        self.alice.input(0, 0, skill=4)
+        time.sleep(0.10)
+        self.assertEqual(self.alice.state(False)["arena"]["you"]["skillSeq"], 2)
 
     def test_disconnected_fighter_is_removed_without_losing_result(self):
         self.join_lobby()

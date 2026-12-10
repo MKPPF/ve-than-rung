@@ -15,6 +15,12 @@ namespace TopDownGame.UI
     {
         [SerializeField] private Sprite forestWarriorPortrait;
 
+        [Header("Campaign Prologue")]
+        [SerializeField] private Texture2D prologueWaystation;
+        [SerializeField] private Texture2D prologueSwamp;
+        [SerializeField] private Sprite prologueForgeKeeper;
+        [SerializeField] private Sprite prologueLisa;
+
         private MenuDialog dialog;
         private Button firstButton;
         private Button continueButton;
@@ -502,8 +508,10 @@ namespace TopDownGame.UI
                     {
                         if (!frame.gameObject.activeInHierarchy || !selectedHero.HasValue ||
                             !ThanhGiongHeroController.CanStartNewGameWith(selectedHero.Value) || GameplayState.IsBlockedByOther(dialog)) return;
+                        HeroCharacterId hero = selectedHero.Value;
                         dialog.Close();
-                        ConfirmNewGame(selectedHero.Value);
+                        CampaignPrologue.Show(dialog, prologueWaystation, prologueSwamp, prologueForgeKeeper,
+                            prologueLisa, () => ConfirmNewGame(hero));
                     }, true);
                 begin.interactable = false;
 

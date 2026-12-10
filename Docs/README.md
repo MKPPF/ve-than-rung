@@ -15,6 +15,7 @@
 
 ## Thiết kế và yêu cầu
 
+- [Cốt truyện Vệ Thần Rừng — Tàn Tích Nhật Thực](Design/CAMPAIGN_STORY.md).
 - [AI1 — Thu dữ liệu, train và điều khiển bằng cử chỉ tay](Design/HAND_GESTURE_CONTROL.md).
 - [Các yêu cầu phát triển đã gộp](Prompts/REQUESTS.md).
 - [Painted skills V4](Design/SPELLS_PAINTED_V4.md).

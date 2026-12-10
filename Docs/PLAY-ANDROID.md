@@ -3,7 +3,7 @@
 ## Bản chơi trực tuyến qua Wi-Fi
 
 APK LAN nằm ở `Builds/Android-LAN/TanTichNhatThuc-Android-LAN.apk` sau khi xuất
-với `-LanDevelopment`. Bản 5.3.0 hiển thị số phiên bản ở menu chính. Từ menu,
+với `-LanDevelopment`. Bản 5.3.1 hiển thị số phiên bản ở menu chính. Từ menu,
 chọn **Đăng nhập / Tạo tài khoản online**, nhập địa chỉ máy chủ, tên và mật khẩu,
 rồi chọn **Tạo tài khoản** hoặc **Đăng nhập**. Trong lúc khám phá, vào
 **Tạm dừng** → **Lưu và mở tài khoản online** để lưu lượt chơi và mở sảnh.

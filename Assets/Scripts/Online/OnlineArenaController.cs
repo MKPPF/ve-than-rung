@@ -83,7 +83,8 @@ namespace TopDownGame.Online
                           Mouse.current?.rightButton.wasPressedThisFrame == true ||
                           Gamepad.current?.buttonSouth.wasPressedThisFrame == true;
             touchAttackQueued = false;
-            session.SetArenaInput(direction.x, direction.y, attack);
+            ArenaSkill skill = ReadSkill(arena);
+            session.SetArenaInput(direction.x, direction.y, attack, skill);
         }
 
         private void OnApplicationFocus(bool focused)
@@ -103,8 +104,9 @@ namespace TopDownGame.Online
         private void ClearInput()
         {
             touchAttackQueued = false;
+            touchSkill = ArenaSkill.None;
             if (joystick != null) joystick.Release();
-            if (session != null) session.SetArenaInput(0f, 0f, false);
+            if (session != null) session.ClearArenaInput();
         }
 
         private Vector2 ReadDirection()
@@ -156,11 +158,13 @@ namespace TopDownGame.Online
 
             bool finished = arena?.status == "finished";
             if (finished) confirmingLeave = false;
+            RenderSkillHud(arena);
             touchAttack.interactable = arena?.status == "active" && arena.started;
             leaveButton.interactable = !leaving && !confirmingLeave && !finished;
             leaveButton.gameObject.SetActive(!finished);
 
-            string status = "Di chuyển để áp sát rồi tấn công";
+            string status = arena?.manaCosts?.Length == 4 ? "Dùng kỹ năng và di chuyển để né đòn" :
+                "Di chuyển để áp sát rồi tấn công";
             if (!session.IsAuthenticated) status = "Phiên đăng nhập đã kết thúc";
             else if (arena == null) status = string.IsNullOrEmpty(session.LastError)
                 ? "Đang chờ dữ liệu trận đấu…" : session.LastError;
