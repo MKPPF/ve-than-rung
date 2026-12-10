@@ -56,6 +56,8 @@ namespace TopDownGame.UI
         private int recentLootCount;
 
         private float nextHuntHudRefresh;
+        private float targetMana, targetMaxMana, displayedMana;
+        private bool hasDisplayedMana;
         private TMP_Text healthValue, manaValue, recommendation;
         private readonly TMP_Text[] skillNames = new TMP_Text[4];
         private readonly TMP_Text[] skillStates = new TMP_Text[4];
@@ -150,6 +152,8 @@ namespace TopDownGame.UI
             promptText.text = interaction != null ? interaction.CurrentPrompt : string.Empty;
             if (promptBackdrop != null) promptBackdrop.SetActive(!string.IsNullOrWhiteSpace(promptText.text));
 
+            UpdateSmoothManaBar();
+
             if (skills != null && skills.Inventory != null)
             {
                 EnsureSkillLabelsResolved();
@@ -233,6 +237,32 @@ namespace TopDownGame.UI
         }
 
         private void SetMana(float current, float maximum)
+        {
+            targetMana = current;
+            targetMaxMana = maximum;
+            if (!hasDisplayedMana || Time.timeScale <= 0f)
+            {
+                displayedMana = current;
+                hasDisplayedMana = true;
+                RenderManaBar(displayedMana, targetMaxMana);
+            }
+        }
+
+        private void UpdateSmoothManaBar()
+        {
+            if (!hasDisplayedMana || Time.timeScale <= 0f || Mathf.Approximately(displayedMana, targetMana))
+            {
+                return;
+            }
+
+            float rate = displayedMana > targetMana
+                ? (stats != null ? stats.EffectiveManaDrainRate : PlayerStats.DefaultManaDrainRate)
+                : (stats != null ? stats.EffectiveManaRegeneration : PlayerStats.DefaultManaRegeneration);
+            displayedMana = Mathf.MoveTowards(displayedMana, targetMana, rate * Time.deltaTime);
+            RenderManaBar(displayedMana, targetMaxMana);
+        }
+
+        private void RenderManaBar(float current, float maximum)
         {
             if (manaBar != null)
             {

@@ -339,7 +339,8 @@ MonoBehaviour:
   criticalChance: 0.1
   criticalMultiplier: 1.75
   maxMana: 100
-  manaRegeneration: 8
+  manaRegeneration: 18
+  manaDrainRate: 12
   cooldownRate: 1
   gold: 0
   level: 1

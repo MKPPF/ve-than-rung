@@ -66,6 +66,7 @@ namespace TopDownGame.Player
         private Camera mainCamera;
         private bool coolingDown;
         private bool inPostAttackRecovery;
+        private bool lastAutoActionWasSkill;
         private float nextAutoTargetScanTime;
         private float lastMovementTime;
         private float previousObservedHealth = -1f;
@@ -333,10 +334,16 @@ namespace TopDownGame.Player
                         return;
                     }
 
-                    if (hasLineOfSight && !GestureInputState.IsActive && !MobileInputState.Enabled &&
+                    bool shouldWeaveNormalAttack = lastAutoActionWasSkill &&
+                        hasLineOfSight &&
+                        targetDistance <= effectiveAutoRange;
+
+                    if (!shouldWeaveNormalAttack &&
+                        hasLineOfSight && !GestureInputState.IsActive &&
                         skillManager != null && skillManager.TryAutoCast(
                         target.transform.position, targetDistance))
                     {
+                        lastAutoActionWasSkill = true;
                         if (skillManager.BlocksAutoCombatMovement)
                         {
                             movement?.ClearAutoCombatMoveDirection();
@@ -350,10 +357,9 @@ namespace TopDownGame.Player
 
                     // If an obstacle blocks line-of-sight or a ready offensive skill (Q/E/R/F) needs closer range,
                     // establish an obstacle-avoiding route toward the target enemy and rush in.
-                    if (canAutoMoveNow && (!hasLineOfSight ||
-                        (!GestureInputState.IsActive && !MobileInputState.Enabled &&
+                    if (!shouldWeaveNormalAttack && canAutoMoveNow && (!hasLineOfSight ||
+                        (!GestureInputState.IsActive &&
                          skillManager != null &&
-                         thanhGiongHero?.IsCustomHeroActive != true &&
                          skillManager.HasReadyOffensiveSkillOutOfRange(targetDistance, out _))))
                     {
                         SteerAutoCombatTowards(target.transform.position, targetDirection);
@@ -362,6 +368,7 @@ namespace TopDownGame.Player
 
                     if (hasLineOfSight && targetDistance <= effectiveAutoRange)
                     {
+                        lastAutoActionWasSkill = false;
                         // Keep closing smoothly to optimal strike depth if the enemy is near the outer edge or moving away
                         if (canAutoMoveNow && targetDistance > optimalEngageRange)
                         {
@@ -429,6 +436,7 @@ namespace TopDownGame.Player
             {
                 currentAutoTarget = null;
                 targetCommitUntil = 0f;
+                lastAutoActionWasSkill = false;
                 movement?.ClearAutoCombatMoveDirection();
             }
             if (rememberForSession) PlayerAutomationState.SetAutoAttackEnabled(enabled);

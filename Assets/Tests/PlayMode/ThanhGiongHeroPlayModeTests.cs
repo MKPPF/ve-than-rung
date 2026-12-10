@@ -482,6 +482,186 @@ namespace TopDownGame.Tests.PlayMode
             Assert.That(hero.TryCastThanhGiongSkill(1, target, ~0), Is.False);
         }
 
+        [UnityTest]
+        public IEnumerator AllHeroesAutoCastSkillsDuringAutoCombatIncludingMobileMode()
+        {
+            GameObject prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Player/Player.prefab");
+            Assert.That(prefab, Is.Not.Null);
+            player = Object.Instantiate(prefab, new Vector3(400f, 400f, 0f), Quaternion.identity);
+            Rigidbody2D rb = player.GetComponent<Rigidbody2D>();
+            PlayerStats stats = player.GetComponent<PlayerStats>();
+            PlayerCombat combat = player.GetComponent<PlayerCombat>();
+            SkillManager skillManager = player.GetComponent<SkillManager>();
+            ThanhGiongHeroController hero = player.GetComponent<ThanhGiongHeroController>();
+
+            bool previousMobilePreview = MobileInputState.PreviewInEditor;
+            try
+            {
+                yield return null;
+                HeroCharacterId[] allHeroes =
+                {
+                    HeroCharacterId.ForestWarrior,
+                    HeroCharacterId.ThanhGiong,
+                    HeroCharacterId.SonTinh,
+                    HeroCharacterId.AnDuongVuong
+                };
+
+                foreach (bool mobileMode in new[] { false, true })
+                {
+                    MobileInputState.PreviewInEditor = mobileMode;
+                    foreach (HeroCharacterId heroId in allHeroes)
+                    {
+                        hero.SelectHero(heroId, false);
+                        rb.position = new Vector2(400f, 400f);
+                        player.transform.position = new Vector3(400f, 400f, 0f);
+                        stats.RestoreFullMana();
+                        combat.SetAutoAttackEnabled(true);
+
+                        EnemyHealth enemy = SpawnDummyEnemy(new Vector2(402.2f, 400f), 5000f);
+                        Physics2D.SyncTransforms();
+
+                        bool sawSkillCast = false;
+                        float deadline = Time.time + 1.5f;
+                        while (Time.time < deadline)
+                        {
+                            if (skillManager.IsCasting ||
+                                skillManager.GetCooldownRemaining(0) > 0f ||
+                                skillManager.GetCooldownRemaining(1) > 0f ||
+                                skillManager.GetCooldownRemaining(2) > 0f ||
+                                skillManager.GetCooldownRemaining(3) > 0f)
+                            {
+                                sawSkillCast = true;
+                                break;
+                            }
+                            yield return null;
+                        }
+
+                        Assert.That(sawSkillCast, Is.True,
+                            $"{heroId} (mobile={mobileMode}) must automatically cast a skill during auto-combat.");
+
+                        Object.Destroy(enemy.gameObject);
+                        // Wait briefly for any active skill cast to finish before switching hero
+                        float finishDeadline = Time.time + 1.5f;
+                        while (Time.time < finishDeadline && skillManager.IsCasting)
+                        {
+                            yield return null;
+                        }
+                    }
+                }
+            }
+            finally
+            {
+                MobileInputState.PreviewInEditor = previousMobilePreview;
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator ManaDrainsGraduallyAfterSkillCastAndRegeneratesFasterThanDrain()
+        {
+            GameObject prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Player/Player.prefab");
+            Assert.That(prefab, Is.Not.Null);
+            player = Object.Instantiate(prefab, new Vector3(400f, 400f, 0f), Quaternion.identity);
+            PlayerStats stats = player.GetComponent<PlayerStats>();
+            yield return null;
+
+            Assert.That(stats.EffectiveManaRegeneration, Is.GreaterThan(stats.EffectiveManaDrainRate),
+                "Mana regeneration rate must always be faster than the gradual mana drain rate.");
+
+            GameObject canvasObj = new GameObject("ManaHudProbeCanvas", typeof(Canvas));
+            TopDownGame.UI.GameplayHUD hud = canvasObj.AddComponent<TopDownGame.UI.GameplayHUD>();
+            UnityEngine.UI.Slider manaSlider = new GameObject("ManaBarProbe", typeof(RectTransform), typeof(UnityEngine.UI.Slider)).GetComponent<UnityEngine.UI.Slider>();
+            manaSlider.transform.SetParent(canvasObj.transform, false);
+            typeof(TopDownGame.UI.GameplayHUD).GetField("manaBar", BindingFlags.Instance | BindingFlags.NonPublic)
+                ?.SetValue(hud, manaSlider);
+            yield return null;
+
+            try
+            {
+                float initialMax = stats.MaxMana;
+                Assert.That(manaSlider.value, Is.EqualTo(initialMax).Within(0.1f));
+
+                // Spend a chunk of mana (simulating casting a skill)
+                float spendAmount = 40f;
+                Assert.That(stats.SpendMana(spendAmount), Is.True);
+                yield return null;
+
+                // Visual mana bar must decrease gradually rather than dropping by all 40 in one frame
+                Assert.That(manaSlider.value, Is.LessThan(initialMax),
+                    "Mana bar must begin draining after spending mana.");
+                Assert.That(manaSlider.value, Is.GreaterThan(initialMax - spendAmount + 1f),
+                    "Mana bar must drain gradually at a moderate rate instead of snapping down instantaneously.");
+            }
+            finally
+            {
+                Object.Destroy(canvasObj);
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator AllHeroesWeaveNormalAttacksAndSkillsDuringAutoCombat()
+        {
+            GameObject prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Player/Player.prefab");
+            Assert.That(prefab, Is.Not.Null);
+            player = Object.Instantiate(prefab, new Vector3(400f, 400f, 0f), Quaternion.identity);
+            Rigidbody2D rb = player.GetComponent<Rigidbody2D>();
+            PlayerStats stats = player.GetComponent<PlayerStats>();
+            PlayerCombat combat = player.GetComponent<PlayerCombat>();
+            SkillManager skillManager = player.GetComponent<SkillManager>();
+            ThanhGiongHeroController hero = player.GetComponent<ThanhGiongHeroController>();
+
+            yield return null;
+            HeroCharacterId[] allHeroes =
+            {
+                HeroCharacterId.ForestWarrior,
+                HeroCharacterId.ThanhGiong,
+                HeroCharacterId.SonTinh,
+                HeroCharacterId.AnDuongVuong
+            };
+
+            foreach (HeroCharacterId heroId in allHeroes)
+            {
+                hero.SelectHero(heroId, false);
+                rb.position = new Vector2(400f, 400f);
+                player.transform.position = new Vector3(400f, 400f, 0f);
+                stats.RestoreFullMana();
+                combat.SetAutoAttackEnabled(true);
+
+                // Place enemy inside normal attack + skill range so both can weave
+                EnemyHealth enemy = SpawnDummyEnemy(new Vector2(401.2f, 400f), 10000f);
+                Physics2D.SyncTransforms();
+
+                bool sawSkillCast = false;
+                bool sawNormalAttack = false;
+                float deadline = Time.time + 2.5f;
+                while (Time.time < deadline && (!sawSkillCast || !sawNormalAttack))
+                {
+                    if (skillManager.IsCasting ||
+                        skillManager.GetCooldownRemaining(0) > 0f ||
+                        skillManager.GetCooldownRemaining(1) > 0f ||
+                        skillManager.GetCooldownRemaining(2) > 0f ||
+                        skillManager.GetCooldownRemaining(3) > 0f)
+                    {
+                        sawSkillCast = true;
+                    }
+                    if (combat.IsAttacking)
+                    {
+                        sawNormalAttack = true;
+                    }
+                    yield return null;
+                }
+
+                Assert.That(sawSkillCast, Is.True, $"{heroId} must cast skills during auto-combat.");
+                Assert.That(sawNormalAttack, Is.True, $"{heroId} must also perform normal attacks during auto-combat.");
+
+                Object.Destroy(enemy.gameObject);
+                float finishDeadline = Time.time + 1.5f;
+                while (Time.time < finishDeadline && (skillManager.IsCasting || combat.IsAttacking))
+                {
+                    yield return null;
+                }
+            }
+        }
+
         private void SetupTestPlayer(string name, out SpriteRenderer sr, out Rigidbody2D rb,
             out PlayerStats stats, out PlayerCombat combat, out SkillManager skillManager, out ThanhGiongHeroController hero)
         {

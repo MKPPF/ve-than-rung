@@ -21,14 +21,16 @@ namespace TopDownGame.Player
         public const float DefaultMoveSpeed = 3f;
         public const float DefaultMaxHealth = 100f;
         public const float DefaultMaxMana = 100f;
-        public const float DefaultManaRegeneration = 8f;
+        public const float DefaultManaRegeneration = 18f;
+        public const float DefaultManaDrainRate = 12f;
         public const float VitalityHealthPerPoint = 8f;
         public const float PowerDamagePerPoint = 1.5f;
         public const float GuardArmorPerPoint = 1.25f;
         public const float HasteCooldownPerPoint = 0.025f;
         public const float ExperimentalMaxHealth = 50000f;
         public const float ExperimentalMaxMana = 25000f;
-        public const float ExperimentalManaRegeneration = 400f;
+        public const float ExperimentalManaRegeneration = 4500f;
+        public const float ExperimentalManaDrainRate = 3000f;
         internal const float ExperimentalHealthBonus = ExperimentalMaxHealth - DefaultMaxHealth;
 
         [Header("Testing")]
@@ -45,6 +47,7 @@ namespace TopDownGame.Player
         [Header("Mana")]
         [SerializeField, Min(0f)] private float maxMana = DefaultMaxMana;
         [SerializeField, Min(0f)] private float manaRegeneration = DefaultManaRegeneration;
+        [SerializeField, Min(0.1f)] private float manaDrainRate = DefaultManaDrainRate;
 
         [Header("Utility")]
         [SerializeField, Min(0.1f)] private float cooldownRate = 1f;
@@ -110,6 +113,17 @@ namespace TopDownGame.Player
             ? Mathf.Max(maxMana, ExperimentalMaxMana)
             : maxMana;
         public float CurrentMana => currentMana;
+        public float EffectiveManaDrainRate => UsesExperimentalVitals
+            ? ExperimentalManaDrainRate
+            : Mathf.Max(0.1f, manaDrainRate);
+        public float EffectiveManaRegeneration
+        {
+            get
+            {
+                float baseRegen = UsesExperimentalVitals ? ExperimentalManaRegeneration : manaRegeneration;
+                return Mathf.Max(baseRegen, EffectiveManaDrainRate * 1.5f);
+            }
+        }
         public float CooldownRate => Mathf.Max(0.1f,
             cooldownRate + hastePoints * HasteCooldownPerPoint +
             (Equipment?.BonusCooldownRate ?? 0f));
@@ -148,7 +162,7 @@ namespace TopDownGame.Player
         private void Update()
         {
             float maximumMana = MaxMana;
-            float regeneration = UsesExperimentalVitals ? ExperimentalManaRegeneration : manaRegeneration;
+            float regeneration = EffectiveManaRegeneration;
             if (currentMana >= maximumMana || regeneration <= 0f)
             {
                 return;

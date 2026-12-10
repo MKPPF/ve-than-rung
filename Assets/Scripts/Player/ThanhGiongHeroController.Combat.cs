@@ -17,7 +17,7 @@ namespace TopDownGame.Player
         private static readonly int[] DistantCavalry = { 1, 0, 2, 3 };
         private static readonly int[] MountainOrder = { 0, 1, 2, 3 };
         private static readonly int[] CloseCrossbow = { 2, 0, 1, 3 };
-        private static readonly int[] DistantCrossbow = { 0, 1, 3 };
+        private static readonly int[] DistantCrossbow = { 0, 1, 2, 3 };
         private int lastAutoSlot = -1;
 
         internal bool TryAutoCastCombatSkill(Vector2 target, float distance)
@@ -38,16 +38,29 @@ namespace TopDownGame.Player
                 HeroCharacterId.ThanhGiong => distance < 2.6f ? CloseCavalry : DistantCavalry,
                 HeroCharacterId.SonTinh => MountainOrder,
                 HeroCharacterId.AnDuongVuong => distance < 2.2f ? CloseCrossbow : DistantCrossbow,
-                _ => System.Array.Empty<int>()
+                _ => MountainOrder
             };
             foreach (int slot in order)
             {
+                if (slot == lastAutoSlot)
+                    continue;
                 SkillData skill = GetActiveHeroSkillData(slot);
-                if (slot == lastAutoSlot || distance > skill.RangeAtLevel(GetEffectiveSkillLevel(slot)))
+                if (skill == null || distance > skill.RangeAtLevel(GetEffectiveSkillLevel(slot)))
                     continue;
                 if (TryCastActiveHeroSkill(slot, target, ~0))
                 {
                     lastAutoSlot = slot;
+                    return true;
+                }
+            }
+
+            if (lastAutoSlot >= 0)
+            {
+                SkillData fallbackSkill = GetActiveHeroSkillData(lastAutoSlot);
+                if (fallbackSkill != null &&
+                    distance <= fallbackSkill.RangeAtLevel(GetEffectiveSkillLevel(lastAutoSlot)) &&
+                    TryCastActiveHeroSkill(lastAutoSlot, target, ~0))
+                {
                     return true;
                 }
             }

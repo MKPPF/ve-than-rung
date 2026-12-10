@@ -120,14 +120,14 @@ namespace TopDownGame.Skills
                 return false;
             }
 
-            if (isCustomHero)
-                return thanhGiongHero.TryAutoCastCombatSkill(targetPosition, targetDistance);
-
             Vector2 targetDirection = targetPosition - (Vector2)transform.position;
             if (targetDirection.sqrMagnitude > 0.001f)
             {
                 combat?.SetAimDirection(targetDirection);
             }
+
+            if (isCustomHero)
+                return thanhGiongHero.TryAutoCastCombatSkill(targetPosition, targetDistance);
 
             // Defensive skills are conditional so auto mode does not waste
             // healing at full health or shielding when no enemy is threatening.
