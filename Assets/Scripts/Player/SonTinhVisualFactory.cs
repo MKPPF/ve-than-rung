@@ -149,6 +149,8 @@ namespace TopDownGame.Player
 
         public static Sprite GetHeroPortraitSprite()
         {
+            Sprite portrait = HumanHeroArt.Get(HeroCharacterId.SonTinh)?.Portrait;
+            if (portrait != null) return portrait;
             if (IsValidSprite(portraitSprite))
             {
                 return portraitSprite;
@@ -469,64 +471,76 @@ namespace TopDownGame.Player
             return CreateSafeSprite(tex, new Rect(0, 0, width, height), new Vector2(0.5f, 0.26f), 96f);
         }
 
-        private static Sprite BuildGiantBoulderSprite()
+        private static Sprite BuildGiantBoulderSprite() => BuildStoneSprite(0, false);
+
+        private static Sprite BuildMountainPeakSprite(int variant) => BuildStoneSprite(variant, true);
+
+        private static Sprite BuildStoneSprite(int variant, bool upright)
         {
-            const int width = 128;
-            const int height = 112;
-            Texture2D tex = CreateBlankTexture(width, height, "SonTinh_GiantBoulder");
-            Color[] pixels = new Color[width * height];
+            const int width = 108;
+            const int height = 96;
+            string name = upright ? "SonTinh_StoneRidge_" + variant : "SonTinh_GiantBoulder";
+            Texture2D texture = CreateBlankTexture(width, height, name);
+            var pixels = new Color[width * height];
+            float lift = upright ? 17f - variant * 4f : 0f;
+            float shift = upright ? (variant - 1) * 7f : 0f;
+            float bottom = upright ? 11f : 15f;
+            Vector2[] edge =
+            {
+                new(15f, bottom + 3f), new(7f, bottom + 20f), new(20f, bottom + 43f),
+                new(39f + shift, bottom + 48f + lift), new(55f + shift, bottom + 54f + lift),
+                new(73f + shift, bottom + 48f + lift), new(93f, bottom + 37f), new(100f, bottom + 17f),
+                new(89f, bottom + 4f), new(61f, bottom), new(31f, bottom + 1f)
+            };
+            Vector2 core = new(54f + shift, bottom + (upright ? 28f : 31f));
+            Color outline = new(0.10f, 0.13f, 0.12f);
+            Color[] facets =
+            {
+                new(0.28f, 0.31f, 0.28f), new(0.40f, 0.43f, 0.39f),
+                new(0.52f, 0.54f, 0.49f), new(0.63f, 0.63f, 0.55f),
+                new(0.50f, 0.52f, 0.48f), new(0.39f, 0.44f, 0.42f),
+                new(0.29f, 0.34f, 0.33f), new(0.24f, 0.28f, 0.26f),
+                new(0.32f, 0.33f, 0.29f), new(0.30f, 0.32f, 0.27f), new(0.36f, 0.38f, 0.31f)
+            };
+            for (int side = 0; side < edge.Length; side++)
+            {
+                Vector2 left = edge[side], right = edge[(side + 1) % edge.Length];
+                DrawTriangle(pixels, width, height, core, left, right, outline);
+                DrawTriangle(pixels, width, height, core, Vector2.Lerp(left, core, 0.045f),
+                    Vector2.Lerp(right, core, 0.045f), facets[side]);
+            }
 
-            DrawBoulderMass(pixels, width, height, new Vector2(64f, 56f), 50f, 38f);
-            // Extra craggy facets & cracks
-            DrawThickLine(pixels, width, height, new Vector2(34, 62), new Vector2(62, 76), 2.4f, BoulderIceLight);
-            DrawThickLine(pixels, width, height, new Vector2(62, 76), new Vector2(92, 66), 2.2f, BoulderIceLight);
-            DrawThickLine(pixels, width, height, new Vector2(46, 38), new Vector2(68, 52), 2.0f, OutlineDark);
-            DrawThickLine(pixels, width, height, new Vector2(68, 52), new Vector2(86, 40), 1.8f, OutlineDark);
+            // Textured planes and a few shadowed fracture seams keep the rock readable on terrain.
+            Color seam = new(0.22f, 0.27f, 0.25f);
+            Vector2 shoulder = Vector2.Lerp(edge[3], core, 0.46f);
+            Vector2 shoulderEnd = Vector2.Lerp(edge[2], core, 0.28f);
+            DrawThickLine(pixels, width, height, shoulder, shoulderEnd, 1.15f, seam);
+            DrawThickLine(pixels, width, height, shoulder, core + new Vector2(3f, 9f), 1.25f, seam);
+            DrawThickLine(pixels, width, height, core + new Vector2(8f, -1f),
+                Vector2.Lerp(edge[7], core, 0.20f), 1.1f, seam);
 
-            tex.SetPixels(pixels);
-            tex.Apply();
-            return CreateSafeSprite(tex, new Rect(0, 0, width, height), new Vector2(0.5f, 0.5f), 64f);
-        }
+            for (int y = 0; y < height; y++)
+            {
+                for (int x = 0; x < width; x++)
+                {
+                    int index = y * width + x;
+                    Color color = pixels[index];
+                    if (color.a < 0.5f || color.r < 0.17f)
+                        continue;
 
-        private static Sprite BuildMountainPeakSprite(int variant)
-        {
-            const int width = 128;
-            const int height = 144;
-            Texture2D tex = CreateBlankTexture(width, height, "SonTinh_MountainPeak_" + variant);
-            Color[] pixels = new Color[width * height];
+                    float noise = Mathf.PerlinNoise(x * 0.13f + variant * 4.37f, y * 0.17f);
+                    int mottling = (x * 17 + y * 29 + variant * 67) & 7;
+                    float textureValue = (noise - 0.5f) * 0.13f + (mottling - 3.5f) * 0.007f;
+                    float moss = (y - bottom < 25f && noise > 0.57f) ? (noise - 0.57f) * 0.30f : 0f;
+                    pixels[index] = new Color(color.r + textureValue - moss * 0.5f,
+                        color.g + textureValue + moss, color.b + textureValue - moss, 1f);
+                }
+            }
 
-            float peakOffsetX = variant == 0 ? 0f : (variant == 1 ? -10f : 10f);
-            Vector2 apex = new Vector2(64f + peakOffsetX, 134f - variant * 5f);
-            Vector2 leftBase = new Vector2(10f, 16f);
-            Vector2 rightBase = new Vector2(118f, 16f);
-
-            // Secondary side spire for craggy silhouette
-            Vector2 sideApex = variant % 2 == 0
-                ? new Vector2(96f, 92f)
-                : new Vector2(32f, 96f);
-            DrawTriangle(pixels, width, height, new Vector2(6f, 14f), new Vector2(122f, 14f), sideApex, OutlineDark);
-            DrawTriangle(pixels, width, height, new Vector2(10f, 16f), new Vector2(118f, 16f), sideApex, MountainDark);
-
-            // Main towering peak with dark outline
-            DrawTriangle(pixels, width, height, new Vector2(6f, 14f), new Vector2(122f, 14f), apex + new Vector2(0f, 4f), OutlineDark);
-            // Left sunlit rocky facet & right shadowed rocky facet
-            DrawTriangle(pixels, width, height, leftBase, new Vector2(64f, 16f), apex, MountainLight);
-            DrawTriangle(pixels, width, height, new Vector2(64f, 16f), rightBase, apex, MountainDark);
-            DrawTriangle(pixels, width, height, new Vector2(34f, 16f), new Vector2(82f, 16f), apex, MountainMid);
-
-            // Ridge spine & mossy earth ledges
-            DrawThickLine(pixels, width, height, apex, new Vector2(62f, 20f), 2.8f, BoulderIceLight);
-            DrawThickLine(pixels, width, height, new Vector2(34f, 64f), new Vector2(58f, 76f), 3.6f, MossGreen);
-            DrawThickLine(pixels, width, height, new Vector2(68f, 52f), new Vector2(92f, 44f), 3.4f, MossGreen);
-
-            // Glowing golden seismic vein at base
-            DrawEllipse(pixels, width, height, 64, 16, 54, 9, EarthBrown);
-            DrawThickLine(pixels, width, height, new Vector2(20f, 18f), new Vector2(108f, 18f), 2.8f, SeismicAmber);
-            DrawThickLine(pixels, width, height, new Vector2(44f, 20f), new Vector2(58f, 48f), 1.8f, DivineGold);
-
-            tex.SetPixels(pixels);
-            tex.Apply();
-            return CreateSafeSprite(tex, new Rect(0, 0, width, height), new Vector2(0.5f, 0.12f), 64f);
+            texture.SetPixels(pixels);
+            texture.Apply();
+            return CreateSafeSprite(texture, new Rect(0, 0, width, height),
+                new Vector2(0.5f, upright ? bottom / height : 0.5f), 72f);
         }
 
         private static Sprite BuildEarthFissureSprite()
@@ -536,7 +550,7 @@ namespace TopDownGame.Player
             Texture2D tex = CreateBlankTexture(width, height, "SonTinh_EarthFissure");
             Color[] pixels = new Color[width * height];
 
-            DrawEllipse(pixels, width, height, 64, 32, 54, 18, new Color(0.26f, 0.17f, 0.09f, 0.85f));
+            DrawEllipse(pixels, width, height, 64, 32, 54, 14, new Color(0.11f, 0.13f, 0.10f, 0.34f));
             Vector2[] pts =
             {
                 new Vector2(12, 30),
@@ -548,9 +562,10 @@ namespace TopDownGame.Player
             };
             for (int i = 0; i < pts.Length - 1; i++)
             {
-                DrawThickLine(pixels, width, height, pts[i], pts[i + 1], 4.8f, OutlineDark);
-                DrawThickLine(pixels, width, height, pts[i], pts[i + 1], 2.8f, SeismicAmber);
-                DrawThickLine(pixels, width, height, pts[i], pts[i + 1], 1.4f, DivineGold);
+                DrawThickLine(pixels, width, height, pts[i], pts[i + 1], 3.3f, new Color(0.10f, 0.13f, 0.10f, 0.89f));
+                DrawThickLine(pixels, width, height, pts[i], pts[i + 1], 0.85f, new Color(0.61f, 0.77f, 0.44f, 0.73f));
+                Vector2 branch = pts[i] + new Vector2(4f + i, (i % 2 == 0 ? 1f : -1f) * (6f + i * 1.5f));
+                DrawThickLine(pixels, width, height, pts[i], branch, 1.4f, new Color(0.14f, 0.17f, 0.13f, 0.80f));
             }
 
             tex.SetPixels(pixels);
@@ -563,7 +578,7 @@ namespace TopDownGame.Player
             const int size = 36;
             Texture2D tex = CreateBlankTexture(size, size, "SonTinh_RockShard");
             Color[] pixels = new Color[size * size];
-            DrawPolygonRock(pixels, size, size, new Vector2(18f, 18f), 11f, BoulderBlueMid, BoulderIceLight);
+            DrawPolygonRock(pixels, size, size, new Vector2(18f, 18f), 9f, new Color(0.34f, 0.40f, 0.36f), new Color(0.63f, 0.68f, 0.54f));
             tex.SetPixels(pixels);
             tex.Apply();
             return CreateSafeSprite(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 64f);

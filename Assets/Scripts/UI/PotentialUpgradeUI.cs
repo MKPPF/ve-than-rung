@@ -41,7 +41,7 @@ namespace TopDownGame.UI
 
         private void OnEnable()
         {
-            if (launcherButton != null) launcherButton.gameObject.SetActive(true);
+            if (launcherButton != null) launcherButton.gameObject.SetActive(!MobileInputState.Enabled);
             Subscribe();
             Refresh();
         }
@@ -97,7 +97,7 @@ namespace TopDownGame.UI
         public void Close()
         {
             if (panel != null) panel.SetActive(false);
-            if (launcherButton != null) launcherButton.gameObject.SetActive(isActiveAndEnabled);
+            if (launcherButton != null) launcherButton.gameObject.SetActive(isActiveAndEnabled && !MobileInputState.Enabled);
             GameplayState.ExitModal(this);
             focus.Release();
         }

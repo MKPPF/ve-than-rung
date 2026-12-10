@@ -1,0 +1,5213 @@
+fileFormatVersion: 2
+guid: e69b8979ea9b9d747b7fc7eb472b6b49
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7388915591447885353
+    second: AnDuongVuongChibiWalk_0
+  - first:
+      213: -2976630588899130956
+    second: AnDuongVuongChibiWalk_1
+  - first:
+      213: -1662698178687272934
+    second: AnDuongVuongChibiWalk_2
+  - first:
+      213: 5498903332873218506
+    second: AnDuongVuongChibiWalk_3
+  - first:
+      213: 2637713046561524881
+    second: AnDuongVuongChibiWalk_4
+  - first:
+      213: 2016813946956015296
+    second: AnDuongVuongChibiWalk_5
+  - first:
+      213: -300039654413140512
+    second: AnDuongVuongChibiWalk_6
+  - first:
+      213: 7501854394018868468
+    second: AnDuongVuongChibiWalk_7
+  - first:
+      213: 2125130768218404046
+    second: AnDuongVuongChibiWalk_8
+  - first:
+      213: -3826775598898259967
+    second: AnDuongVuongChibiWalk_9
+  - first:
+      213: 1612790619095316474
+    second: AnDuongVuongChibiWalk_10
+  - first:
+      213: -3183734682322888111
+    second: AnDuongVuongChibiWalk_11
+  - first:
+      213: -7368239482443980598
+    second: AnDuongVuongChibiWalk_12
+  - first:
+      213: 9162144975089008294
+    second: AnDuongVuongChibiWalk_13
+  - first:
+      213: -2421605949383493733
+    second: AnDuongVuongChibiWalk_14
+  - first:
+      213: 1007972692865988543
+    second: AnDuongVuongChibiWalk_15
+  - first:
+      213: -5271655956185740462
+    second: AnDuongVuongChibiWalk_16
+  - first:
+      213: -742488541257501938
+    second: AnDuongVuongChibiWalk_17
+  - first:
+      213: -3483318935947527185
+    second: AnDuongVuongChibiWalk_18
+  - first:
+      213: -5308093432286515983
+    second: AnDuongVuongChibiWalk_19
+  - first:
+      213: 1981504497230167340
+    second: AnDuongVuongChibiWalk_20
+  - first:
+      213: 8156352838144501634
+    second: AnDuongVuongChibiWalk_21
+  - first:
+      213: 8365281175711562374
+    second: AnDuongVuongChibiWalk_22
+  - first:
+      213: -7953699704202477780
+    second: AnDuongVuongChibiWalk_23
+  - first:
+      213: -2797201566659302883
+    second: AnDuongVuongChibiWalk_24
+  - first:
+      213: 3523098800537378745
+    second: AnDuongVuongChibiWalk_25
+  - first:
+      213: 967990923260563824
+    second: AnDuongVuongChibiWalk_26
+  - first:
+      213: -7157977534636617837
+    second: AnDuongVuongChibiWalk_27
+  - first:
+      213: -2662463364761071769
+    second: AnDuongVuongChibiWalk_28
+  - first:
+      213: -6837803707533025637
+    second: AnDuongVuongChibiWalk_29
+  - first:
+      213: -8338572179416378443
+    second: AnDuongVuongChibiWalk_30
+  - first:
+      213: -3123569950869393801
+    second: AnDuongVuongChibiWalk_31
+  - first:
+      213: -814776944680959087
+    second: AnDuongVuongChibiWalk_32
+  - first:
+      213: -8624688385105144075
+    second: AnDuongVuongChibiWalk_33
+  - first:
+      213: -3144138015496455210
+    second: AnDuongVuongChibiWalk_34
+  - first:
+      213: 6360724153724271768
+    second: AnDuongVuongChibiWalk_35
+  - first:
+      213: 1772717129738942858
+    second: AnDuongVuongChibiWalk_36
+  - first:
+      213: 2945841957694161062
+    second: AnDuongVuongChibiWalk_37
+  - first:
+      213: -5945150804123576599
+    second: AnDuongVuongChibiWalk_38
+  - first:
+      213: 9012403976289497987
+    second: AnDuongVuongChibiWalk_39
+  - first:
+      213: -1574290156399003192
+    second: AnDuongVuongChibiWalk_40
+  - first:
+      213: 8600466723126312906
+    second: AnDuongVuongChibiWalk_41
+  - first:
+      213: -7716865240249556115
+    second: AnDuongVuongChibiWalk_42
+  - first:
+      213: 3760351684565794579
+    second: AnDuongVuongChibiWalk_43
+  - first:
+      213: -2537501701757015670
+    second: AnDuongVuongChibiWalk_44
+  - first:
+      213: -499240408256211544
+    second: AnDuongVuongChibiWalk_45
+  - first:
+      213: 3757713063282687653
+    second: AnDuongVuongChibiWalk_46
+  - first:
+      213: 3621172306318224983
+    second: AnDuongVuongChibiWalk_47
+  - first:
+      213: 3307570581296924506
+    second: AnDuongVuongChibiWalk_48
+  - first:
+      213: -447256488861889899
+    second: AnDuongVuongChibiWalk_49
+  - first:
+      213: -8774439796039583557
+    second: AnDuongVuongChibiWalk_50
+  - first:
+      213: 4719081728345090470
+    second: AnDuongVuongChibiWalk_51
+  - first:
+      213: 6028392405953556897
+    second: AnDuongVuongChibiWalk_52
+  - first:
+      213: -7579107447983360028
+    second: AnDuongVuongChibiWalk_53
+  - first:
+      213: -863381081107610025
+    second: AnDuongVuongChibiWalk_54
+  - first:
+      213: 2972248561523594214
+    second: AnDuongVuongChibiWalk_55
+  - first:
+      213: 755575033851093921
+    second: AnDuongVuongChibiWalk_56
+  - first:
+      213: -3234860147271739778
+    second: AnDuongVuongChibiWalk_57
+  - first:
+      213: -5417057781783337856
+    second: AnDuongVuongChibiWalk_58
+  - first:
+      213: -2093818179766250898
+    second: AnDuongVuongChibiWalk_59
+  - first:
+      213: -2653977228629595867
+    second: AnDuongVuongChibiWalk_60
+  - first:
+      213: 7682032365037990128
+    second: AnDuongVuongChibiWalk_61
+  - first:
+      213: 6661410621596099437
+    second: AnDuongVuongChibiWalk_62
+  - first:
+      213: -6327803349073281365
+    second: AnDuongVuongChibiWalk_63
+  - first:
+      213: 2949771551676528829
+    second: AnDuongVuongChibiWalk_64
+  - first:
+      213: -6961151987112464679
+    second: AnDuongVuongChibiWalk_65
+  - first:
+      213: -1926700789833456789
+    second: AnDuongVuongChibiWalk_66
+  - first:
+      213: 4122580807104443286
+    second: AnDuongVuongChibiWalk_67
+  - first:
+      213: 6977065199191918042
+    second: AnDuongVuongChibiWalk_68
+  - first:
+      213: 4598098137500424031
+    second: AnDuongVuongChibiWalk_69
+  - first:
+      213: -6685120912695954054
+    second: AnDuongVuongChibiWalk_70
+  - first:
+      213: -7400528029615191292
+    second: AnDuongVuongChibiWalk_71
+  - first:
+      213: -8977520607584516138
+    second: AnDuongVuongChibiWalk_72
+  - first:
+      213: -597054126147057785
+    second: AnDuongVuongChibiWalk_73
+  - first:
+      213: -5951792878497387446
+    second: AnDuongVuongChibiWalk_74
+  - first:
+      213: 5452899502832160378
+    second: AnDuongVuongChibiWalk_75
+  - first:
+      213: -4510687571132811261
+    second: AnDuongVuongChibiWalk_76
+  - first:
+      213: 1794710346084719164
+    second: AnDuongVuongChibiWalk_77
+  - first:
+      213: 1520728608342118393
+    second: AnDuongVuongChibiWalk_78
+  - first:
+      213: 3258942185064504219
+    second: AnDuongVuongChibiWalk_79
+  - first:
+      213: -2360766281136813843
+    second: AnDuongVuongChibiWalk_80
+  - first:
+      213: -7009432521400230516
+    second: AnDuongVuongChibiWalk_81
+  - first:
+      213: 2638000317941372714
+    second: AnDuongVuongChibiWalk_82
+  - first:
+      213: -5349067447083617651
+    second: AnDuongVuongChibiWalk_83
+  - first:
+      213: 3381818999692619341
+    second: AnDuongVuongChibiWalk_84
+  - first:
+      213: 3341953992115806915
+    second: AnDuongVuongChibiWalk_85
+  - first:
+      213: 4322211056279424233
+    second: AnDuongVuongChibiWalk_86
+  - first:
+      213: 4706430680441122105
+    second: AnDuongVuongChibiWalk_87
+  - first:
+      213: -8983751097660062035
+    second: AnDuongVuongChibiWalk_88
+  - first:
+      213: -8451710618082051948
+    second: AnDuongVuongChibiWalk_89
+  - first:
+      213: 4804984758515645389
+    second: AnDuongVuongChibiWalk_90
+  - first:
+      213: -8549109753036274514
+    second: AnDuongVuongChibiWalk_91
+  - first:
+      213: -4361573276914516696
+    second: AnDuongVuongChibiWalk_92
+  - first:
+      213: -8673721927848966708
+    second: AnDuongVuongChibiWalk_93
+  - first:
+      213: -9176011087939168142
+    second: AnDuongVuongChibiWalk_94
+  - first:
+      213: -1142990620457164125
+    second: AnDuongVuongChibiWalk_95
+  - first:
+      213: -5175208149786585809
+    second: AnDuongVuongChibiWalk_96
+  - first:
+      213: -1607018124378608241
+    second: AnDuongVuongChibiWalk_97
+  - first:
+      213: 8702789152493234309
+    second: AnDuongVuongChibiWalk_98
+  - first:
+      213: -941728230317314023
+    second: AnDuongVuongChibiWalk_99
+  - first:
+      213: 1723662189617604942
+    second: AnDuongVuongChibiWalk_100
+  - first:
+      213: -7824505210201699099
+    second: AnDuongVuongChibiWalk_101
+  - first:
+      213: 5043629317210775722
+    second: AnDuongVuongChibiWalk_102
+  - first:
+      213: 4806920523935375616
+    second: AnDuongVuongChibiWalk_103
+  - first:
+      213: 531697264714309418
+    second: AnDuongVuongChibiWalk_104
+  - first:
+      213: -8742263228432095016
+    second: AnDuongVuongChibiWalk_105
+  - first:
+      213: -3054612034487467957
+    second: AnDuongVuongChibiWalk_106
+  - first:
+      213: 6701060264529495795
+    second: AnDuongVuongChibiWalk_107
+  - first:
+      213: 8538486905624790050
+    second: AnDuongVuongChibiWalk_108
+  - first:
+      213: 8763074924431148843
+    second: AnDuongVuongChibiWalk_109
+  - first:
+      213: 9199470901342260982
+    second: AnDuongVuongChibiWalk_110
+  - first:
+      213: -3397368753142606567
+    second: AnDuongVuongChibiWalk_111
+  - first:
+      213: -9019936728329681311
+    second: AnDuongVuongChibiWalk_112
+  - first:
+      213: 544940883193596608
+    second: AnDuongVuongChibiWalk_113
+  - first:
+      213: -6156485304141806883
+    second: AnDuongVuongChibiWalk_114
+  - first:
+      213: -9042010017353029049
+    second: AnDuongVuongChibiWalk_115
+  - first:
+      213: 889548174015261924
+    second: AnDuongVuongChibiWalk_116
+  - first:
+      213: 221605932143528547
+    second: AnDuongVuongChibiWalk_117
+  - first:
+      213: 1489968515732202152
+    second: AnDuongVuongChibiWalk_118
+  - first:
+      213: 9148241260873299787
+    second: AnDuongVuongChibiWalk_119
+  - first:
+      213: -3245304909723857318
+    second: AnDuongVuongChibiWalk_120
+  - first:
+      213: -4668648880531402813
+    second: AnDuongVuongChibiWalk_121
+  - first:
+      213: -2735075432508165788
+    second: AnDuongVuongChibiWalk_122
+  - first:
+      213: -7947809135055694778
+    second: AnDuongVuongChibiWalk_123
+  - first:
+      213: -5263304001837468945
+    second: AnDuongVuongChibiWalk_124
+  - first:
+      213: -5735605684668679267
+    second: AnDuongVuongChibiWalk_125
+  - first:
+      213: -5073121732072643895
+    second: AnDuongVuongChibiWalk_126
+  - first:
+      213: -1680413766242855221
+    second: AnDuongVuongChibiWalk_127
+  - first:
+      213: -4223315334976719597
+    second: AnDuongVuongChibiWalk_128
+  - first:
+      213: 6936040562510890251
+    second: AnDuongVuongChibiWalk_129
+  - first:
+      213: 764920335852976935
+    second: AnDuongVuongChibiWalk_130
+  - first:
+      213: 1659625183168671797
+    second: AnDuongVuongChibiWalk_131
+  - first:
+      213: 4368242430438071898
+    second: AnDuongVuongChibiWalk_132
+  - first:
+      213: 7282685797358750854
+    second: AnDuongVuongChibiWalk_133
+  - first:
+      213: 8041372025523852644
+    second: AnDuongVuongChibiWalk_134
+  - first:
+      213: 3724303485999860605
+    second: AnDuongVuongChibiWalk_135
+  - first:
+      213: -8012850589985236300
+    second: AnDuongVuongChibiWalk_136
+  - first:
+      213: 6508183371077443994
+    second: AnDuongVuongChibiWalk_137
+  - first:
+      213: 8082448236819923137
+    second: AnDuongVuongChibiWalk_138
+  - first:
+      213: -481177503038438114
+    second: AnDuongVuongChibiWalk_139
+  - first:
+      213: 5145395562260732442
+    second: AnDuongVuongChibiWalk_140
+  - first:
+      213: 8411685281975992552
+    second: AnDuongVuongChibiWalk_141
+  - first:
+      213: -4992017127251620025
+    second: AnDuongVuongChibiWalk_142
+  - first:
+      213: -6092878153515970267
+    second: AnDuongVuongChibiWalk_143
+  - first:
+      213: 8142255842672719301
+    second: AnDuongVuongChibiWalk_144
+  - first:
+      213: 1834143753686681039
+    second: AnDuongVuongChibiWalk_145
+  - first:
+      213: 8574038794295884608
+    second: AnDuongVuongChibiWalk_146
+  - first:
+      213: -367073985466507680
+    second: AnDuongVuongChibiWalk_147
+  - first:
+      213: 7538314114373577614
+    second: AnDuongVuongChibiWalk_148
+  - first:
+      213: -6515467541551257496
+    second: AnDuongVuongChibiWalk_149
+  - first:
+      213: -8630077828688849997
+    second: AnDuongVuongChibiWalk_150
+  - first:
+      213: -8033863890905949394
+    second: AnDuongVuongChibiWalk_151
+  - first:
+      213: -6605079249578779739
+    second: AnDuongVuongChibiWalk_152
+  - first:
+      213: 2146282977747543672
+    second: AnDuongVuongChibiWalk_153
+  - first:
+      213: -1619719146924188581
+    second: AnDuongVuongChibiWalk_154
+  - first:
+      213: -5604507345295280087
+    second: AnDuongVuongChibiWalk_155
+  - first:
+      213: -611751922665227839
+    second: AnDuongVuongChibiWalk_156
+  - first:
+      213: 2651533941941162483
+    second: AnDuongVuongChibiWalk_157
+  - first:
+      213: -8017389597935093438
+    second: AnDuongVuongChibiWalk_158
+  - first:
+      213: 7216387898874190475
+    second: AnDuongVuongChibiWalk_159
+  - first:
+      213: -598789131148349929
+    second: AnDuongVuongChibiWalk_160
+  - first:
+      213: 7428374428803658014
+    second: AnDuongVuongChibiWalk_161
+  - first:
+      213: -2256894567582120164
+    second: AnDuongVuongChibiWalk_162
+  - first:
+      213: 7590412548240971592
+    second: AnDuongVuongChibiWalk_163
+  - first:
+      213: -824056596762750386
+    second: AnDuongVuongChibiWalk_164
+  - first:
+      213: -8665325235198117659
+    second: AnDuongVuongChibiWalk_165
+  - first:
+      213: 3239578679785758818
+    second: AnDuongVuongChibiWalk_166
+  - first:
+      213: -2011633881598752092
+    second: AnDuongVuongChibiWalk_167
+  - first:
+      213: -8870754341155401253
+    second: AnDuongVuongChibiWalk_168
+  - first:
+      213: 5266302712609695832
+    second: AnDuongVuongChibiWalk_169
+  - first:
+      213: 6101328470115442928
+    second: AnDuongVuongChibiWalk_170
+  - first:
+      213: 3555897936156465563
+    second: AnDuongVuongChibiWalk_171
+  - first:
+      213: 1757499527405551148
+    second: AnDuongVuongChibiWalk_172
+  - first:
+      213: 8901041976598878646
+    second: AnDuongVuongChibiWalk_173
+  - first:
+      213: 4884103213386986076
+    second: AnDuongVuongChibiWalk_174
+  - first:
+      213: 5141896262950821427
+    second: AnDuongVuongChibiWalk_175
+  - first:
+      213: 6059926149262171106
+    second: AnDuongVuongChibiWalk_176
+  - first:
+      213: -3522082638015667941
+    second: AnDuongVuongChibiWalk_177
+  - first:
+      213: 4909040470374731015
+    second: AnDuongVuongChibiWalk_178
+  - first:
+      213: 3200813101209504599
+    second: AnDuongVuongChibiWalk_179
+  - first:
+      213: -692661941508791362
+    second: AnDuongVuongChibiWalk_180
+  - first:
+      213: -2084851207445828384
+    second: AnDuongVuongChibiWalk_181
+  - first:
+      213: -9088029849543566843
+    second: AnDuongVuongChibiWalk_182
+  - first:
+      213: -338314613406864507
+    second: AnDuongVuongChibiWalk_183
+  - first:
+      213: 7679822735330478982
+    second: AnDuongVuongChibiWalk_184
+  - first:
+      213: -5142823726838211491
+    second: AnDuongVuongChibiWalk_185
+  - first:
+      213: 5730756524599190313
+    second: AnDuongVuongChibiWalk_186
+  - first:
+      213: 5448146675645318800
+    second: AnDuongVuongChibiWalk_187
+  - first:
+      213: -402924535281456544
+    second: AnDuongVuongChibiWalk_188
+  - first:
+      213: -4564146416170445187
+    second: AnDuongVuongChibiWalk_189
+  - first:
+      213: 3848417696747024490
+    second: AnDuongVuongChibiWalk_190
+  - first:
+      213: 3007539825749362770
+    second: AnDuongVuongChibiWalk_191
+  - first:
+      213: 8411753266995702152
+    second: AnDuongVuongChibiWalk_192
+  - first:
+      213: -3699269861256852568
+    second: AnDuongVuongChibiWalk_193
+  - first:
+      213: 5093743316670844810
+    second: AnDuongVuongChibiWalk_194
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_0
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 1553
+        width: 67
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 926b89f0593ba8660800000000000000
+      internalID: 7388915591447885353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_1
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 1553
+        width: 66
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b10b111042e0b6d0800000000000000
+      internalID: -2976630588899130956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_2
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 1553
+        width: 65
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a18f7aad0d8ece8e0800000000000000
+      internalID: -1662698178687272934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_3
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 1553
+        width: 65
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac9ae126277005c40800000000000000
+      internalID: 5498903332873218506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_4
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 1553
+        width: 65
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19c86b76a0a0b9420800000000000000
+      internalID: 2637713046561524881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_5
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 1553
+        width: 66
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c6ed5669992dfb10800000000000000
+      internalID: 2016813946956015296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_6
+      rect:
+        serializedVersion: 2
+        x: 797
+        y: 1554
+        width: 67
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ed7c24268b06dbf0800000000000000
+      internalID: -300039654413140512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_7
+      rect:
+        serializedVersion: 2
+        x: 925
+        y: 1553
+        width: 67
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fca23823d0fb1860800000000000000
+      internalID: 7501854394018868468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_8
+      rect:
+        serializedVersion: 2
+        x: 1053
+        y: 1553
+        width: 67
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec439ec9c2bfd7d10800000000000000
+      internalID: 2125130768218404046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_9
+      rect:
+        serializedVersion: 2
+        x: 1182
+        y: 1553
+        width: 66
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10859803edf84eac0800000000000000
+      internalID: -3826775598898259967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_10
+      rect:
+        serializedVersion: 2
+        x: 1311
+        y: 1553
+        width: 65
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af7324ce588c16610800000000000000
+      internalID: 1612790619095316474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_11
+      rect:
+        serializedVersion: 2
+        x: 1439
+        y: 1553
+        width: 65
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15a9d01bc2a11d3d0800000000000000
+      internalID: -3183734682322888111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_12
+      rect:
+        serializedVersion: 2
+        x: 1567
+        y: 1553
+        width: 65
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac02be4ba31ceb990800000000000000
+      internalID: -7368239482443980598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_13
+      rect:
+        serializedVersion: 2
+        x: 1694
+        y: 1553
+        width: 66
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ae7fcccf4a762f70800000000000000
+      internalID: 9162144975089008294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_14
+      rect:
+        serializedVersion: 2
+        x: 1821
+        y: 1554
+        width: 67
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b973601283ab46ed0800000000000000
+      internalID: -2421605949383493733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_15
+      rect:
+        serializedVersion: 2
+        x: 1949
+        y: 1553
+        width: 67
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb7329dd2d90dfd00800000000000000
+      internalID: 1007972692865988543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_16
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 1425
+        width: 68
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25b0a7996d057d6b0800000000000000
+      internalID: -5271655956185740462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_17
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 1425
+        width: 67
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e037c880b9622b5f0800000000000000
+      internalID: -742488541257501938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_18
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 1425
+        width: 66
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: febb47712e3c8afc0800000000000000
+      internalID: -3483318935947527185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_19
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 1425
+        width: 65
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fc6af5952dd556b0800000000000000
+      internalID: -5308093432286515983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_20
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 1425
+        width: 66
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2d3e3e77d7bf7b10800000000000000
+      internalID: 1981504497230167340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_21
+      rect:
+        serializedVersion: 2
+        x: 671
+        y: 1425
+        width: 67
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2872a5c21bf213170800000000000000
+      internalID: 8156352838144501634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_22
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 1425
+        width: 68
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68abc8c78e2771470800000000000000
+      internalID: 8365281175711562374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_23
+      rect:
+        serializedVersion: 2
+        x: 926
+        y: 1425
+        width: 68
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2fb1e07248ce9190800000000000000
+      internalID: -7953699704202477780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_24
+      rect:
+        serializedVersion: 2
+        x: 1054
+        y: 1425
+        width: 68
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1a2b1ecef75e29d0800000000000000
+      internalID: -2797201566659302883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_25
+      rect:
+        serializedVersion: 2
+        x: 1183
+        y: 1425
+        width: 67
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bf92a261bf84e030800000000000000
+      internalID: 3523098800537378745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_26
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 1426
+        width: 66
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0719fb6bd9efe6d00800000000000000
+      internalID: 967990923260563824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_27
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 1426
+        width: 66
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39f02c95b51c9ac90800000000000000
+      internalID: -7157977534636617837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_28
+      rect:
+        serializedVersion: 2
+        x: 1568
+        y: 1426
+        width: 66
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76fcce31da70d0bd0800000000000000
+      internalID: -2662463364761071769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_29
+      rect:
+        serializedVersion: 2
+        x: 1695
+        y: 1426
+        width: 67
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9e15a891cd3b11a0800000000000000
+      internalID: -6837803707533025637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_30
+      rect:
+        serializedVersion: 2
+        x: 1822
+        y: 1426
+        width: 68
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b39eef48c0774c80800000000000000
+      internalID: -8338572179416378443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_31
+      rect:
+        serializedVersion: 2
+        x: 1949
+        y: 1426
+        width: 69
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77e6857dda9d6a4d0800000000000000
+      internalID: -3123569950869393801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_32
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 1297
+        width: 65
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1930d198fa451b4f0800000000000000
+      internalID: -814776944680959087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_33
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 1297
+        width: 64
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f6de5bfb93fe4880800000000000000
+      internalID: -8624688385105144075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_34
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 1297
+        width: 64
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6db388d1227cd54d0800000000000000
+      internalID: -3144138015496455210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_35
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 1297
+        width: 65
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89c7bf0dae4d54850800000000000000
+      internalID: 6360724153724271768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_36
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 1297
+        width: 65
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a89f65556d4f99810800000000000000
+      internalID: 1772717129738942858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_37
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 1297
+        width: 65
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a04dcc17abb1e820800000000000000
+      internalID: 2945841957694161062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_38
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 1297
+        width: 65
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e61618a7d49e7da0800000000000000
+      internalID: -5945150804123576599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_39
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 1297
+        width: 65
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 383bd0baaad721d70800000000000000
+      internalID: 9012403976289497987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_40
+      rect:
+        serializedVersion: 2
+        x: 1060
+        y: 1297
+        width: 65
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c97176917ff62ae0800000000000000
+      internalID: -1574290156399003192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_41
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 1297
+        width: 65
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acff28edaeefa5770800000000000000
+      internalID: 8600466723126312906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_42
+      rect:
+        serializedVersion: 2
+        x: 1316
+        y: 1297
+        width: 65
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d63ad5f13ff28e490800000000000000
+      internalID: -7716865240249556115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_43
+      rect:
+        serializedVersion: 2
+        x: 1444
+        y: 1297
+        width: 65
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31ff5151fe37f2430800000000000000
+      internalID: 3760351684565794579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_44
+      rect:
+        serializedVersion: 2
+        x: 1572
+        y: 1297
+        width: 65
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a89e2d185abf8ccd0800000000000000
+      internalID: -2537501701757015670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_45
+      rect:
+        serializedVersion: 2
+        x: 1699
+        y: 1297
+        width: 66
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a51e586e775219f0800000000000000
+      internalID: -499240408256211544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_46
+      rect:
+        serializedVersion: 2
+        x: 1827
+        y: 1297
+        width: 66
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ae3fc03f14162430800000000000000
+      internalID: 3757713063282687653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_47
+      rect:
+        serializedVersion: 2
+        x: 1956
+        y: 1297
+        width: 65
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75e649cd60df04230800000000000000
+      internalID: 3621172306318224983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_48
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 1169
+        width: 68
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a574cbf5be9d6ed20800000000000000
+      internalID: 3307570581296924506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_49
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 1169
+        width: 67
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59a06e1d7960bc9f0800000000000000
+      internalID: -447256488861889899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_50
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 1169
+        width: 65
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb872069e7dea3680800000000000000
+      internalID: -8774439796039583557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_51
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 1169
+        width: 64
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a9ab0444db8d7140800000000000000
+      internalID: 4719081728345090470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_52
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 1169
+        width: 65
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a1368314f629a350800000000000000
+      internalID: 6028392405953556897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_53
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 1169
+        width: 66
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e73f609ee991d690800000000000000
+      internalID: -7579107447983360028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_54
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 1170
+        width: 68
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 756c9ca2b77a404f0800000000000000
+      internalID: -863381081107610025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_55
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 1169
+        width: 68
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e397cda15c8f3920800000000000000
+      internalID: 2972248561523594214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_56
+      rect:
+        serializedVersion: 2
+        x: 1052
+        y: 1169
+        width: 68
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a329d57d775c7a00800000000000000
+      internalID: 755575033851093921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_57
+      rect:
+        serializedVersion: 2
+        x: 1182
+        y: 1169
+        width: 65
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e76dcc7c5d77b13d0800000000000000
+      internalID: -3234860147271739778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_58
+      rect:
+        serializedVersion: 2
+        x: 1311
+        y: 1169
+        width: 64
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 084e905f5aeb2d4b0800000000000000
+      internalID: -5417057781783337856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_59
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 1169
+        width: 63
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6217c2857341f2e0800000000000000
+      internalID: -2093818179766250898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_60
+      rect:
+        serializedVersion: 2
+        x: 1567
+        y: 1169
+        width: 64
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 529ae8d95cd2b2bd0800000000000000
+      internalID: -2653977228629595867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_61
+      rect:
+        serializedVersion: 2
+        x: 1693
+        y: 1169
+        width: 67
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f0b42f1cbf0c9a60800000000000000
+      internalID: 7682032365037990128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_62
+      rect:
+        serializedVersion: 2
+        x: 1820
+        y: 1170
+        width: 68
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d63ef3baaa5127c50800000000000000
+      internalID: 6661410621596099437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_63
+      rect:
+        serializedVersion: 2
+        x: 1947
+        y: 1169
+        width: 69
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baeb5f151602f28a0800000000000000
+      internalID: -6327803349073281365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_64
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 1041
+        width: 70
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db87b320991bfe820800000000000000
+      internalID: 2949771551676528829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_65
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 1041
+        width: 68
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9de28a44625056f90800000000000000
+      internalID: -6961151987112464679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_66
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 1041
+        width: 66
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b632389f6dbf245e0800000000000000
+      internalID: -1926700789833456789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_67
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 1041
+        width: 65
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 693bd45d669563930800000000000000
+      internalID: 4122580807104443286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_68
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 1041
+        width: 66
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad5039425d383d060800000000000000
+      internalID: 6977065199191918042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_69
+      rect:
+        serializedVersion: 2
+        x: 671
+        y: 1041
+        width: 67
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f571910f4e9bfcf30800000000000000
+      internalID: 4598098137500424031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_70
+      rect:
+        serializedVersion: 2
+        x: 797
+        y: 1041
+        width: 69
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a75f83ef2fda933a0800000000000000
+      internalID: -6685120912695954054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_71
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 1041
+        width: 70
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40b077c77fa0c4990800000000000000
+      internalID: -7400528029615191292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_72
+      rect:
+        serializedVersion: 2
+        x: 1053
+        y: 1041
+        width: 68
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d70d258290796380800000000000000
+      internalID: -8977520607584516138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_73
+      rect:
+        serializedVersion: 2
+        x: 1183
+        y: 1041
+        width: 66
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 787c2538f66d6b7f0800000000000000
+      internalID: -597054126147057785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_74
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 1042
+        width: 65
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4ca67439ebf66da0800000000000000
+      internalID: -5951792878497387446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_75
+      rect:
+        serializedVersion: 2
+        x: 1442
+        y: 1042
+        width: 63
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7e073605379cab40800000000000000
+      internalID: 5452899502832160378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_76
+      rect:
+        serializedVersion: 2
+        x: 1568
+        y: 1042
+        width: 65
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 308fbdd7d81d661c0800000000000000
+      internalID: -4510687571132811261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_77
+      rect:
+        serializedVersion: 2
+        x: 1694
+        y: 1042
+        width: 68
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3a191d0d8718e810800000000000000
+      internalID: 1794710346084719164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_78
+      rect:
+        serializedVersion: 2
+        x: 1820
+        y: 1042
+        width: 70
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ff8104bc96ba1510800000000000000
+      internalID: 1520728608342118393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_79
+      rect:
+        serializedVersion: 2
+        x: 1948
+        y: 1042
+        width: 70
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9b1e4496a61a3d20800000000000000
+      internalID: 3258942185064504219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_80
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 913
+        width: 66
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de8ce1f339fdc3fd0800000000000000
+      internalID: -2360766281136813843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_81
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 913
+        width: 65
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8d5ed4624e79be90800000000000000
+      internalID: -7009432521400230516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_82
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 913
+        width: 64
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a27534cff4f0c9420800000000000000
+      internalID: 2638000317941372714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_83
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 913
+        width: 65
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d82b9f85f7b44c5b0800000000000000
+      internalID: -5349067447083617651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_84
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 913
+        width: 66
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4e685b6672aeee20800000000000000
+      internalID: 3381818999692619341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_85
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 913
+        width: 65
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c2e2cb0371016e20800000000000000
+      internalID: 3341953992115806915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_86
+      rect:
+        serializedVersion: 2
+        x: 803
+        y: 913
+        width: 66
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ec0dcd3e049bfb30800000000000000
+      internalID: 4322211056279424233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_87
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 913
+        width: 64
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93d61b3a4c9905140800000000000000
+      internalID: 4706430680441122105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_88
+      rect:
+        serializedVersion: 2
+        x: 1060
+        y: 913
+        width: 64
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da6427189fd435380800000000000000
+      internalID: -8983751097660062035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_89
+      rect:
+        serializedVersion: 2
+        x: 1189
+        y: 913
+        width: 63
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49872d0d8fd75ba80800000000000000
+      internalID: -8451710618082051948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_90
+      rect:
+        serializedVersion: 2
+        x: 1317
+        y: 913
+        width: 63
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcbbd721e2cbea240800000000000000
+      internalID: 4804984758515645389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_91
+      rect:
+        serializedVersion: 2
+        x: 1444
+        y: 913
+        width: 64
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea4027889f57b5980800000000000000
+      internalID: -8549109753036274514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_92
+      rect:
+        serializedVersion: 2
+        x: 1571
+        y: 913
+        width: 65
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82d7ca796349873c0800000000000000
+      internalID: -4361573276914516696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_93
+      rect:
+        serializedVersion: 2
+        x: 1699
+        y: 913
+        width: 66
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc5cb0aacdfb0a780800000000000000
+      internalID: -8673721927848966708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_94
+      rect:
+        serializedVersion: 2
+        x: 1827
+        y: 913
+        width: 66
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2781758388248a080800000000000000
+      internalID: -9176011087939168142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_95
+      rect:
+        serializedVersion: 2
+        x: 1955
+        y: 913
+        width: 66
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a22c0626184320f0800000000000000
+      internalID: -1142990620457164125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_96
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 785
+        width: 69
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2593417b97fd28b0800000000000000
+      internalID: -5175208149786585809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_97
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 785
+        width: 67
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8d6cccb789b2b9e0800000000000000
+      internalID: -1607018124378608241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_98
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 785
+        width: 65
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5886b75ff9486c870800000000000000
+      internalID: 8702789152493234309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_99
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 785
+        width: 63
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 910bafcf92f4ee2f0800000000000000
+      internalID: -941728230317314023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_100
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 785
+        width: 64
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e49edec01adabe710800000000000000
+      internalID: 1723662189617604942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_101
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 785
+        width: 67
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ec0cb2a7f5c96390800000000000000
+      internalID: -7824505210201699099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_102
+      rect:
+        serializedVersion: 2
+        x: 795
+        y: 787
+        width: 69
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa0281744229ef540800000000000000
+      internalID: 5043629317210775722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_103
+      rect:
+        serializedVersion: 2
+        x: 923
+        y: 785
+        width: 69
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 001e3b49fbc95b240800000000000000
+      internalID: 4806920523935375616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_104
+      rect:
+        serializedVersion: 2
+        x: 1052
+        y: 785
+        width: 68
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2fd75f58d7f06700800000000000000
+      internalID: 531697264714309418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_105
+      rect:
+        serializedVersion: 2
+        x: 1181
+        y: 785
+        width: 66
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d8685889ed3da680800000000000000
+      internalID: -8742263228432095016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_106
+      rect:
+        serializedVersion: 2
+        x: 1311
+        y: 785
+        width: 64
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b40cdb5e986db95d0800000000000000
+      internalID: -3054612034487467957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_107
+      rect:
+        serializedVersion: 2
+        x: 1441
+        y: 785
+        width: 62
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f604cd8ec2fefc50800000000000000
+      internalID: 6701060264529495795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_108
+      rect:
+        serializedVersion: 2
+        x: 1568
+        y: 785
+        width: 63
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22407111a9cce7670800000000000000
+      internalID: 8538486905624790050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_109
+      rect:
+        serializedVersion: 2
+        x: 1692
+        y: 785
+        width: 67
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b270ada0732bc9970800000000000000
+      internalID: 8763074924431148843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_110
+      rect:
+        serializedVersion: 2
+        x: 1818
+        y: 787
+        width: 70
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fe4c0c3b061baf70800000000000000
+      internalID: 9199470901342260982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_111
+      rect:
+        serializedVersion: 2
+        x: 1946
+        y: 785
+        width: 70
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9155ce97e1f1ad0d0800000000000000
+      internalID: -3397368753142606567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_112
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 657
+        width: 71
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1660963d55fb2d280800000000000000
+      internalID: -9019936728329681311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_113
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 657
+        width: 68
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ca875698d4009700800000000000000
+      internalID: 544940883193596608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_114
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 657
+        width: 65
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd207bdfb35cf8aa0800000000000000
+      internalID: -6156485304141806883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_115
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 657
+        width: 63
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74a262cbbc3548280800000000000000
+      internalID: -9042010017353029049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_116
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 657
+        width: 64
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ece6cae95f485c00800000000000000
+      internalID: 889548174015261924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_117
+      rect:
+        serializedVersion: 2
+        x: 671
+        y: 657
+        width: 67
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36ac881db6d431300800000000000000
+      internalID: 221605932143528547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_118
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 657
+        width: 70
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a2ebba887e6da410800000000000000
+      internalID: 1489968515732202152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_119
+      rect:
+        serializedVersion: 2
+        x: 923
+        y: 657
+        width: 70
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b47bce115f415fe70800000000000000
+      internalID: 9148241260873299787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_120
+      rect:
+        serializedVersion: 2
+        x: 1052
+        y: 657
+        width: 69
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5e0414016c56f2d0800000000000000
+      internalID: -3245304909723857318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_121
+      rect:
+        serializedVersion: 2
+        x: 1182
+        y: 657
+        width: 67
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cf86e62490a53fb0800000000000000
+      internalID: -4668648880531402813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_122
+      rect:
+        serializedVersion: 2
+        x: 1313
+        y: 658
+        width: 64
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 461f37b926f0b0ad0800000000000000
+      internalID: -2735075432508165788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_123
+      rect:
+        serializedVersion: 2
+        x: 1443
+        y: 658
+        width: 62
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 644966273b5b3b190800000000000000
+      internalID: -7947809135055694778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_124
+      rect:
+        serializedVersion: 2
+        x: 1569
+        y: 658
+        width: 64
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe2f59185ecf4f6b0800000000000000
+      internalID: -5263304001837468945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_125
+      rect:
+        serializedVersion: 2
+        x: 1693
+        y: 658
+        width: 69
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9bbc91b4090760b0800000000000000
+      internalID: -5735605684668679267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_126
+      rect:
+        serializedVersion: 2
+        x: 1819
+        y: 658
+        width: 71
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c2ee79c9a6a899b0800000000000000
+      internalID: -5073121732072643895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_127
+      rect:
+        serializedVersion: 2
+        x: 1947
+        y: 658
+        width: 72
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc61b633598fda8e0800000000000000
+      internalID: -1680413766242855221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_128
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 529
+        width: 66
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 315b0443415c365c0800000000000000
+      internalID: -4223315334976719597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_129
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 529
+        width: 64
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0589249424c14060800000000000000
+      internalID: 6936040562510890251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_130
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 529
+        width: 63
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72b3df32efa8d9a00800000000000000
+      internalID: 764920335852976935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_131
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 530
+        width: 64
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 530bf0f9f4c280710800000000000000
+      internalID: 1659625183168671797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_132
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 530
+        width: 66
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5edc07b85d1f9c30800000000000000
+      internalID: 4368242430438071898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_133
+      rect:
+        serializedVersion: 2
+        x: 675
+        y: 529
+        width: 66
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68cc95ab52c411560800000000000000
+      internalID: 7282685797358750854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_134
+      rect:
+        serializedVersion: 2
+        x: 803
+        y: 529
+        width: 66
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 465dc109041b89f60800000000000000
+      internalID: 8041372025523852644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_135
+      rect:
+        serializedVersion: 2
+        x: 931
+        y: 529
+        width: 65
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7b45cec9426fa330800000000000000
+      internalID: 3724303485999860605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_136
+      rect:
+        serializedVersion: 2
+        x: 1060
+        y: 529
+        width: 64
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ba96a1a7d2acc090800000000000000
+      internalID: -8012850589985236300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_137
+      rect:
+        serializedVersion: 2
+        x: 1189
+        y: 529
+        width: 62
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a91ec2e4b46b15a50800000000000000
+      internalID: 6508183371077443994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_138
+      rect:
+        serializedVersion: 2
+        x: 1317
+        y: 529
+        width: 62
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c0422749df9a2070800000000000000
+      internalID: 8082448236819923137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_139
+      rect:
+        serializedVersion: 2
+        x: 1444
+        y: 530
+        width: 64
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e150c714c938259f0800000000000000
+      internalID: -481177503038438114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_140
+      rect:
+        serializedVersion: 2
+        x: 1571
+        y: 530
+        width: 65
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1a1c6d900e186740800000000000000
+      internalID: 5145395562260732442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_141
+      rect:
+        serializedVersion: 2
+        x: 1698
+        y: 529
+        width: 67
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e08f8a623f4cb470800000000000000
+      internalID: 8411685281975992552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_142
+      rect:
+        serializedVersion: 2
+        x: 1826
+        y: 529
+        width: 67
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74f40812fdac8bab0800000000000000
+      internalID: -4992017127251620025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_143
+      rect:
+        serializedVersion: 2
+        x: 1955
+        y: 529
+        width: 67
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52151ffc99fb17ba0800000000000000
+      internalID: -6092878153515970267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_144
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 401
+        width: 70
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c53bd4ac8a1ff070800000000000000
+      internalID: 8142255842672719301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_145
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 401
+        width: 67
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc50f79b600347910800000000000000
+      internalID: 1834143753686681039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_146
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 401
+        width: 64
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04bbc603bda1df670800000000000000
+      internalID: 8574038794295884608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_147
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 401
+        width: 61
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06e5bf1b724e7eaf0800000000000000
+      internalID: -367073985466507680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_148
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 401
+        width: 63
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8bec805fb87d9860800000000000000
+      internalID: 7538314114373577614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_149
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 402
+        width: 67
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 868ef389ac86495a0800000000000000
+      internalID: -6515467541551257496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_150
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 403
+        width: 70
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b3d60d50fdcb3880800000000000000
+      internalID: -8630077828688849997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_151
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 401
+        width: 70
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2b96b04b5bf18090800000000000000
+      internalID: -8033863890905949394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_152
+      rect:
+        serializedVersion: 2
+        x: 1051
+        y: 401
+        width: 68
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ab9d8fea6b0654a0800000000000000
+      internalID: -6605079249578779739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_153
+      rect:
+        serializedVersion: 2
+        x: 1181
+        y: 401
+        width: 66
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8762c1c2ff029cd10800000000000000
+      internalID: 2146282977747543672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_154
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 401
+        width: 63
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5c5fab740a9589e0800000000000000
+      internalID: -1619719146924188581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_155
+      rect:
+        serializedVersion: 2
+        x: 1442
+        y: 401
+        width: 61
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9287b9e634ac832b0800000000000000
+      internalID: -5604507345295280087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_156
+      rect:
+        serializedVersion: 2
+        x: 1568
+        y: 401
+        width: 63
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c970e61ede9287f0800000000000000
+      internalID: -611751922665227839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_157
+      rect:
+        serializedVersion: 2
+        x: 1691
+        y: 402
+        width: 68
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f15b4f52142cc420800000000000000
+      internalID: 2651533941941162483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_158
+      rect:
+        serializedVersion: 2
+        x: 1817
+        y: 403
+        width: 71
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 249ba2d73a28cb090800000000000000
+      internalID: -8017389597935093438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_159
+      rect:
+        serializedVersion: 2
+        x: 1945
+        y: 401
+        width: 71
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8ad2d95f82c52460800000000000000
+      internalID: 7216387898874190475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_160
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 273
+        width: 72
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71ea98e257ca0b7f0800000000000000
+      internalID: -598789131148349929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_161
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 273
+        width: 70
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e11ff6f8f23e61760800000000000000
+      internalID: 7428374428803658014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_162
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 273
+        width: 66
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1742cb2956eda0e0800000000000000
+      internalID: -2256894567582120164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_163
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 273
+        width: 63
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84712943fff865960800000000000000
+      internalID: 7590412548240971592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_164
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 273
+        width: 63
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e42932b24ec5094f0800000000000000
+      internalID: -824056596762750386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_165
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 273
+        width: 68
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e8b9c40c949eb780800000000000000
+      internalID: -8665325235198117659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_166
+      rect:
+        serializedVersion: 2
+        x: 795
+        y: 273
+        width: 71
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2602f8e25ab45fc20800000000000000
+      internalID: 3239578679785758818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_167
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 273
+        width: 71
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4aa8a2d84ad3514e0800000000000000
+      internalID: -2011633881598752092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_168
+      rect:
+        serializedVersion: 2
+        x: 1051
+        y: 273
+        width: 70
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd19dad0defb4e480800000000000000
+      internalID: -8870754341155401253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_169
+      rect:
+        serializedVersion: 2
+        x: 1182
+        y: 273
+        width: 66
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 858e6c04a6aa51940800000000000000
+      internalID: 5266302712609695832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_170
+      rect:
+        serializedVersion: 2
+        x: 1313
+        y: 274
+        width: 63
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f06537dae54ca450800000000000000
+      internalID: 6101328470115442928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_171
+      rect:
+        serializedVersion: 2
+        x: 1444
+        y: 274
+        width: 60
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b99962e3556195130800000000000000
+      internalID: 3555897936156465563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_172
+      rect:
+        serializedVersion: 2
+        x: 1569
+        y: 274
+        width: 64
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2ebcef2284e36810800000000000000
+      internalID: 1757499527405551148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_173
+      rect:
+        serializedVersion: 2
+        x: 1692
+        y: 274
+        width: 70
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b9540a948ad68b70800000000000000
+      internalID: 8901041976598878646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_174
+      rect:
+        serializedVersion: 2
+        x: 1818
+        y: 274
+        width: 72
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c527648def1d7c340800000000000000
+      internalID: 4884103213386986076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_175
+      rect:
+        serializedVersion: 2
+        x: 1946
+        y: 274
+        width: 73
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33e9711886fab5740800000000000000
+      internalID: 5141896262950821427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_176
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 145
+        width: 66
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2eb5fd3d9be291450800000000000000
+      internalID: 6059926149262171106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_177
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 145
+        width: 65
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b116183608c0f1fc0800000000000000
+      internalID: -3522082638015667941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_178
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 145
+        width: 63
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70dc3b07c4a602440800000000000000
+      internalID: 4909040470374731015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_179
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 146
+        width: 65
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75b42029e829b6c20800000000000000
+      internalID: 3200813101209504599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_180
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 146
+        width: 66
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb3afe252ab2366f0800000000000000
+      internalID: -692661941508791362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_181
+      rect:
+        serializedVersion: 2
+        x: 675
+        y: 145
+        width: 67
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0eca5a27fde1113e0800000000000000
+      internalID: -2084851207445828384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_182
+      rect:
+        serializedVersion: 2
+        x: 803
+        y: 145
+        width: 66
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50a1fc59005d0e180800000000000000
+      internalID: -9088029849543566843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_183
+      rect:
+        serializedVersion: 2
+        x: 931
+        y: 145
+        width: 65
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58b6f8dc6a01e4bf0800000000000000
+      internalID: -338314613406864507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_184
+      rect:
+        serializedVersion: 2
+        x: 1060
+        y: 145
+        width: 63
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68b875d9616349a60800000000000000
+      internalID: 7679822735330478982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_185
+      rect:
+        serializedVersion: 2
+        x: 1189
+        y: 145
+        width: 62
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5c9b5b711501a8b0800000000000000
+      internalID: -5142823726838211491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_186
+      rect:
+        serializedVersion: 2
+        x: 1318
+        y: 145
+        width: 61
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 923acfe32bcb78f40800000000000000
+      internalID: 5730756524599190313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_187
+      rect:
+        serializedVersion: 2
+        x: 1444
+        y: 146
+        width: 63
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09680163984bb9b40800000000000000
+      internalID: 5448146675645318800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_188
+      rect:
+        serializedVersion: 2
+        x: 1571
+        y: 146
+        width: 65
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06a624b1546886af0800000000000000
+      internalID: -402924535281456544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_189
+      rect:
+        serializedVersion: 2
+        x: 1698
+        y: 145
+        width: 67
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d76d9413405e8a0c0800000000000000
+      internalID: -4564146416170445187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_190
+      rect:
+        serializedVersion: 2
+        x: 1826
+        y: 145
+        width: 67
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a60fee16183586530800000000000000
+      internalID: 3848417696747024490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_191
+      rect:
+        serializedVersion: 2
+        x: 1955
+        y: 145
+        width: 67
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25881a1798decb920800000000000000
+      internalID: 3007539825749362770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_192
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 17
+        width: 66
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 889a289670d8cb470800000000000000
+      internalID: 8411753266995702152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_193
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 17
+        width: 67
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ab0a7729ad89acc0800000000000000
+      internalID: -3699269861256852568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiWalk_194
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 17
+        width: 65
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8f8f270f8c90b640800000000000000
+      internalID: 5093743316670844810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      AnDuongVuongChibiWalk_0: 7388915591447885353
+      AnDuongVuongChibiWalk_1: -2976630588899130956
+      AnDuongVuongChibiWalk_10: 1612790619095316474
+      AnDuongVuongChibiWalk_100: 1723662189617604942
+      AnDuongVuongChibiWalk_101: -7824505210201699099
+      AnDuongVuongChibiWalk_102: 5043629317210775722
+      AnDuongVuongChibiWalk_103: 4806920523935375616
+      AnDuongVuongChibiWalk_104: 531697264714309418
+      AnDuongVuongChibiWalk_105: -8742263228432095016
+      AnDuongVuongChibiWalk_106: -3054612034487467957
+      AnDuongVuongChibiWalk_107: 6701060264529495795
+      AnDuongVuongChibiWalk_108: 8538486905624790050
+      AnDuongVuongChibiWalk_109: 8763074924431148843
+      AnDuongVuongChibiWalk_11: -3183734682322888111
+      AnDuongVuongChibiWalk_110: 9199470901342260982
+      AnDuongVuongChibiWalk_111: -3397368753142606567
+      AnDuongVuongChibiWalk_112: -9019936728329681311
+      AnDuongVuongChibiWalk_113: 544940883193596608
+      AnDuongVuongChibiWalk_114: -6156485304141806883
+      AnDuongVuongChibiWalk_115: -9042010017353029049
+      AnDuongVuongChibiWalk_116: 889548174015261924
+      AnDuongVuongChibiWalk_117: 221605932143528547
+      AnDuongVuongChibiWalk_118: 1489968515732202152
+      AnDuongVuongChibiWalk_119: 9148241260873299787
+      AnDuongVuongChibiWalk_12: -7368239482443980598
+      AnDuongVuongChibiWalk_120: -3245304909723857318
+      AnDuongVuongChibiWalk_121: -4668648880531402813
+      AnDuongVuongChibiWalk_122: -2735075432508165788
+      AnDuongVuongChibiWalk_123: -7947809135055694778
+      AnDuongVuongChibiWalk_124: -5263304001837468945
+      AnDuongVuongChibiWalk_125: -5735605684668679267
+      AnDuongVuongChibiWalk_126: -5073121732072643895
+      AnDuongVuongChibiWalk_127: -1680413766242855221
+      AnDuongVuongChibiWalk_128: -4223315334976719597
+      AnDuongVuongChibiWalk_129: 6936040562510890251
+      AnDuongVuongChibiWalk_13: 9162144975089008294
+      AnDuongVuongChibiWalk_130: 764920335852976935
+      AnDuongVuongChibiWalk_131: 1659625183168671797
+      AnDuongVuongChibiWalk_132: 4368242430438071898
+      AnDuongVuongChibiWalk_133: 7282685797358750854
+      AnDuongVuongChibiWalk_134: 8041372025523852644
+      AnDuongVuongChibiWalk_135: 3724303485999860605
+      AnDuongVuongChibiWalk_136: -8012850589985236300
+      AnDuongVuongChibiWalk_137: 6508183371077443994
+      AnDuongVuongChibiWalk_138: 8082448236819923137
+      AnDuongVuongChibiWalk_139: -481177503038438114
+      AnDuongVuongChibiWalk_14: -2421605949383493733
+      AnDuongVuongChibiWalk_140: 5145395562260732442
+      AnDuongVuongChibiWalk_141: 8411685281975992552
+      AnDuongVuongChibiWalk_142: -4992017127251620025
+      AnDuongVuongChibiWalk_143: -6092878153515970267
+      AnDuongVuongChibiWalk_144: 8142255842672719301
+      AnDuongVuongChibiWalk_145: 1834143753686681039
+      AnDuongVuongChibiWalk_146: 8574038794295884608
+      AnDuongVuongChibiWalk_147: -367073985466507680
+      AnDuongVuongChibiWalk_148: 7538314114373577614
+      AnDuongVuongChibiWalk_149: -6515467541551257496
+      AnDuongVuongChibiWalk_15: 1007972692865988543
+      AnDuongVuongChibiWalk_150: -8630077828688849997
+      AnDuongVuongChibiWalk_151: -8033863890905949394
+      AnDuongVuongChibiWalk_152: -6605079249578779739
+      AnDuongVuongChibiWalk_153: 2146282977747543672
+      AnDuongVuongChibiWalk_154: -1619719146924188581
+      AnDuongVuongChibiWalk_155: -5604507345295280087
+      AnDuongVuongChibiWalk_156: -611751922665227839
+      AnDuongVuongChibiWalk_157: 2651533941941162483
+      AnDuongVuongChibiWalk_158: -8017389597935093438
+      AnDuongVuongChibiWalk_159: 7216387898874190475
+      AnDuongVuongChibiWalk_16: -5271655956185740462
+      AnDuongVuongChibiWalk_160: -598789131148349929
+      AnDuongVuongChibiWalk_161: 7428374428803658014
+      AnDuongVuongChibiWalk_162: -2256894567582120164
+      AnDuongVuongChibiWalk_163: 7590412548240971592
+      AnDuongVuongChibiWalk_164: -824056596762750386
+      AnDuongVuongChibiWalk_165: -8665325235198117659
+      AnDuongVuongChibiWalk_166: 3239578679785758818
+      AnDuongVuongChibiWalk_167: -2011633881598752092
+      AnDuongVuongChibiWalk_168: -8870754341155401253
+      AnDuongVuongChibiWalk_169: 5266302712609695832
+      AnDuongVuongChibiWalk_17: -742488541257501938
+      AnDuongVuongChibiWalk_170: 6101328470115442928
+      AnDuongVuongChibiWalk_171: 3555897936156465563
+      AnDuongVuongChibiWalk_172: 1757499527405551148
+      AnDuongVuongChibiWalk_173: 8901041976598878646
+      AnDuongVuongChibiWalk_174: 4884103213386986076
+      AnDuongVuongChibiWalk_175: 5141896262950821427
+      AnDuongVuongChibiWalk_176: 6059926149262171106
+      AnDuongVuongChibiWalk_177: -3522082638015667941
+      AnDuongVuongChibiWalk_178: 4909040470374731015
+      AnDuongVuongChibiWalk_179: 3200813101209504599
+      AnDuongVuongChibiWalk_18: -3483318935947527185
+      AnDuongVuongChibiWalk_180: -692661941508791362
+      AnDuongVuongChibiWalk_181: -2084851207445828384
+      AnDuongVuongChibiWalk_182: -9088029849543566843
+      AnDuongVuongChibiWalk_183: -338314613406864507
+      AnDuongVuongChibiWalk_184: 7679822735330478982
+      AnDuongVuongChibiWalk_185: -5142823726838211491
+      AnDuongVuongChibiWalk_186: 5730756524599190313
+      AnDuongVuongChibiWalk_187: 5448146675645318800
+      AnDuongVuongChibiWalk_188: -402924535281456544
+      AnDuongVuongChibiWalk_189: -4564146416170445187
+      AnDuongVuongChibiWalk_19: -5308093432286515983
+      AnDuongVuongChibiWalk_190: 3848417696747024490
+      AnDuongVuongChibiWalk_191: 3007539825749362770
+      AnDuongVuongChibiWalk_192: 8411753266995702152
+      AnDuongVuongChibiWalk_193: -3699269861256852568
+      AnDuongVuongChibiWalk_194: 5093743316670844810
+      AnDuongVuongChibiWalk_2: -1662698178687272934
+      AnDuongVuongChibiWalk_20: 1981504497230167340
+      AnDuongVuongChibiWalk_21: 8156352838144501634
+      AnDuongVuongChibiWalk_22: 8365281175711562374
+      AnDuongVuongChibiWalk_23: -7953699704202477780
+      AnDuongVuongChibiWalk_24: -2797201566659302883
+      AnDuongVuongChibiWalk_25: 3523098800537378745
+      AnDuongVuongChibiWalk_26: 967990923260563824
+      AnDuongVuongChibiWalk_27: -7157977534636617837
+      AnDuongVuongChibiWalk_28: -2662463364761071769
+      AnDuongVuongChibiWalk_29: -6837803707533025637
+      AnDuongVuongChibiWalk_3: 5498903332873218506
+      AnDuongVuongChibiWalk_30: -8338572179416378443
+      AnDuongVuongChibiWalk_31: -3123569950869393801
+      AnDuongVuongChibiWalk_32: -814776944680959087
+      AnDuongVuongChibiWalk_33: -8624688385105144075
+      AnDuongVuongChibiWalk_34: -3144138015496455210
+      AnDuongVuongChibiWalk_35: 6360724153724271768
+      AnDuongVuongChibiWalk_36: 1772717129738942858
+      AnDuongVuongChibiWalk_37: 2945841957694161062
+      AnDuongVuongChibiWalk_38: -5945150804123576599
+      AnDuongVuongChibiWalk_39: 9012403976289497987
+      AnDuongVuongChibiWalk_4: 2637713046561524881
+      AnDuongVuongChibiWalk_40: -1574290156399003192
+      AnDuongVuongChibiWalk_41: 8600466723126312906
+      AnDuongVuongChibiWalk_42: -7716865240249556115
+      AnDuongVuongChibiWalk_43: 3760351684565794579
+      AnDuongVuongChibiWalk_44: -2537501701757015670
+      AnDuongVuongChibiWalk_45: -499240408256211544
+      AnDuongVuongChibiWalk_46: 3757713063282687653
+      AnDuongVuongChibiWalk_47: 3621172306318224983
+      AnDuongVuongChibiWalk_48: 3307570581296924506
+      AnDuongVuongChibiWalk_49: -447256488861889899
+      AnDuongVuongChibiWalk_5: 2016813946956015296
+      AnDuongVuongChibiWalk_50: -8774439796039583557
+      AnDuongVuongChibiWalk_51: 4719081728345090470
+      AnDuongVuongChibiWalk_52: 6028392405953556897
+      AnDuongVuongChibiWalk_53: -7579107447983360028
+      AnDuongVuongChibiWalk_54: -863381081107610025
+      AnDuongVuongChibiWalk_55: 2972248561523594214
+      AnDuongVuongChibiWalk_56: 755575033851093921
+      AnDuongVuongChibiWalk_57: -3234860147271739778
+      AnDuongVuongChibiWalk_58: -5417057781783337856
+      AnDuongVuongChibiWalk_59: -2093818179766250898
+      AnDuongVuongChibiWalk_6: -300039654413140512
+      AnDuongVuongChibiWalk_60: -2653977228629595867
+      AnDuongVuongChibiWalk_61: 7682032365037990128
+      AnDuongVuongChibiWalk_62: 6661410621596099437
+      AnDuongVuongChibiWalk_63: -6327803349073281365
+      AnDuongVuongChibiWalk_64: 2949771551676528829
+      AnDuongVuongChibiWalk_65: -6961151987112464679
+      AnDuongVuongChibiWalk_66: -1926700789833456789
+      AnDuongVuongChibiWalk_67: 4122580807104443286
+      AnDuongVuongChibiWalk_68: 6977065199191918042
+      AnDuongVuongChibiWalk_69: 4598098137500424031
+      AnDuongVuongChibiWalk_7: 7501854394018868468
+      AnDuongVuongChibiWalk_70: -6685120912695954054
+      AnDuongVuongChibiWalk_71: -7400528029615191292
+      AnDuongVuongChibiWalk_72: -8977520607584516138
+      AnDuongVuongChibiWalk_73: -597054126147057785
+      AnDuongVuongChibiWalk_74: -5951792878497387446
+      AnDuongVuongChibiWalk_75: 5452899502832160378
+      AnDuongVuongChibiWalk_76: -4510687571132811261
+      AnDuongVuongChibiWalk_77: 1794710346084719164
+      AnDuongVuongChibiWalk_78: 1520728608342118393
+      AnDuongVuongChibiWalk_79: 3258942185064504219
+      AnDuongVuongChibiWalk_8: 2125130768218404046
+      AnDuongVuongChibiWalk_80: -2360766281136813843
+      AnDuongVuongChibiWalk_81: -7009432521400230516
+      AnDuongVuongChibiWalk_82: 2638000317941372714
+      AnDuongVuongChibiWalk_83: -5349067447083617651
+      AnDuongVuongChibiWalk_84: 3381818999692619341
+      AnDuongVuongChibiWalk_85: 3341953992115806915
+      AnDuongVuongChibiWalk_86: 4322211056279424233
+      AnDuongVuongChibiWalk_87: 4706430680441122105
+      AnDuongVuongChibiWalk_88: -8983751097660062035
+      AnDuongVuongChibiWalk_89: -8451710618082051948
+      AnDuongVuongChibiWalk_9: -3826775598898259967
+      AnDuongVuongChibiWalk_90: 4804984758515645389
+      AnDuongVuongChibiWalk_91: -8549109753036274514
+      AnDuongVuongChibiWalk_92: -4361573276914516696
+      AnDuongVuongChibiWalk_93: -8673721927848966708
+      AnDuongVuongChibiWalk_94: -9176011087939168142
+      AnDuongVuongChibiWalk_95: -1142990620457164125
+      AnDuongVuongChibiWalk_96: -5175208149786585809
+      AnDuongVuongChibiWalk_97: -1607018124378608241
+      AnDuongVuongChibiWalk_98: 8702789152493234309
+      AnDuongVuongChibiWalk_99: -941728230317314023
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -15,6 +15,7 @@ MonoBehaviour:
   enemyId: voidreaver
   displayName: "\u0110ao Ph\u1EE7 H\u01B0 Kh\xF4ng"
   archetype: 6
+  signatureSkill: 0
   maxHealth: 420
   damage: 28
   armor: 18

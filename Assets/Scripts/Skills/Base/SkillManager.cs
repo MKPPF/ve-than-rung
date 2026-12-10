@@ -25,8 +25,7 @@ namespace TopDownGame.Skills
         private SkillCastController castController;
         public bool IsCasting => (castController != null && castController.IsCasting) ||
             (thanhGiongHero != null && thanhGiongHero.IsExecutingSkill);
-        public bool BlocksAutoCombatMovement => (castController != null && castController.IsCasting) ||
-            (thanhGiongHero != null && thanhGiongHero.IsExecutingSkill && !thanhGiongHero.AllowsAutoCombatChaseWhileCasting);
+        public bool BlocksAutoCombatMovement => IsCasting;
         public const float CastWindup = 0.12f;
 
         public SkillCooldown Cooldowns => cooldown;
@@ -120,6 +119,9 @@ namespace TopDownGame.Skills
             {
                 return false;
             }
+
+            if (isCustomHero)
+                return thanhGiongHero.TryAutoCastCombatSkill(targetPosition, targetDistance);
 
             Vector2 targetDirection = targetPosition - (Vector2)transform.position;
             if (targetDirection.sqrMagnitude > 0.001f)
@@ -252,10 +254,26 @@ namespace TopDownGame.Skills
             if (data == null || direction.sqrMagnitude <= 0.001f ||
                 TopDownGame.Core.GameplayState.ModalClosedThisFrame) return false;
             combat?.SetAimDirection(direction);
-            Vector2 target = (Vector2)transform.position + direction.normalized *
-                EffectiveRange(data, inventory.Slots[slotIndex].level);
+            float range = ResolveCastRange(data, slotIndex);
+            Vector2 target = (Vector2)transform.position + direction.normalized * range;
             return TryCastSlot(slotIndex, true, target);
         }
+
+        /// <summary>Dispatches a touch skill independently of interaction and aims within its effective range.</summary>
+        public bool TryCastFromTouch(int slotIndex)
+        {
+            SkillData data = GetSkillData(slotIndex);
+            if (data == null || TopDownGame.Core.GameplayState.ModalClosedThisFrame) return false;
+            float range = ResolveCastRange(data, slotIndex);
+            Vector2 target = combat != null ? combat.GetTouchTarget(range) :
+                (Vector2)transform.position + Vector2.down * range;
+            return TryCastSlot(slotIndex, true, target);
+        }
+
+        private float ResolveCastRange(SkillData data, int slotIndex) =>
+            thanhGiongHero?.IsCustomHeroActive == true
+                ? data.RangeAtLevel(thanhGiongHero.GetEffectiveSkillLevel(slotIndex))
+                : EffectiveRange(data, inventory.Slots[slotIndex].level);
 
         public float GetCooldownRemaining(int slotIndex)
         {
@@ -327,22 +345,19 @@ namespace TopDownGame.Skills
                 return thanhGiongHero.GetActiveHeroSkillData(slotIndex);
             }
 
-            if (inventory == null || skillDatabase == null || slotIndex < 0 ||
-                slotIndex >= inventory.Slots.Count || inventory.Slots[slotIndex].IsEmpty)
+            return GetEquippedSkillData(slotIndex);
+        }
+
+        /// <summary>Reads the Forest Warrior's equipped skill while any hero is active.</summary>
+        public SkillData GetEquippedSkillData(int slotIndex)
+        {
+            if (inventory == null || slotIndex < 0 || slotIndex >= inventory.Slots.Count)
             {
                 return null;
             }
 
-            SkillId id = ParseId(inventory.Slots[slotIndex].skillId);
-            foreach (SkillData data in skillDatabase)
-            {
-                if (data != null && data.Id == id)
-                {
-                    return data;
-                }
-            }
-
-            return null;
+            SkillSlot slot = inventory.Slots[slotIndex];
+            return slot == null || slot.IsEmpty ? null : GetSkillData(slot.skillId);
         }
 
         private void TryCast(int slotIndex, bool pressed)
@@ -380,6 +395,9 @@ namespace TopDownGame.Skills
 
             if (isCustomHero)
             {
+                Camera camera = Camera.main;
+                if (!targetPosition.HasValue && camera != null && Mouse.current != null)
+                    targetPosition = (Vector2)camera.ScreenToWorldPoint(Mouse.current.position.ReadValue());
                 return thanhGiongHero.TryCastActiveHeroSkill(slotIndex, targetPosition, ~0);
             }
 
@@ -410,7 +428,7 @@ namespace TopDownGame.Skills
                 aim = (point - (Vector2)transform.position).normalized;
             cooldown.Start(id, EffectiveCooldown(data, slot.level),
                 stats.CooldownRate);
-            castController.Begin(skill,slot.level,point,aim);
+            castController.Begin(skill, slot.level, point, aim);
             return true;
         }
 

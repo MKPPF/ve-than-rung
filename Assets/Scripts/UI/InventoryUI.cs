@@ -99,7 +99,7 @@ namespace TopDownGame.UI
         {
             bool wasOpen = IsOpen;
             if (panel != null) panel.SetActive(false);
-            if (launcherButton != null) launcherButton.gameObject.SetActive(isActiveAndEnabled);
+            if (launcherButton != null) launcherButton.gameObject.SetActive(isActiveAndEnabled && !MobileInputState.Enabled);
             if (wasOpen && movement != null) movement.enabled = movementWasEnabled;
             if (inventory != null) inventory.EquipmentChanged -= HandleEquipmentChanged;
             if (stats != null) stats.GoldChanged -= HandleGoldChanged;
@@ -107,7 +107,7 @@ namespace TopDownGame.UI
             focus.Release();
         }
 
-        private void OnEnable() { if (launcherButton != null) launcherButton.gameObject.SetActive(true); }
+        private void OnEnable() { if (launcherButton != null) launcherButton.gameObject.SetActive(!MobileInputState.Enabled); }
         private void OnDisable() => Close();
         private void OnDestroy()
         {
@@ -241,7 +241,7 @@ namespace TopDownGame.UI
         {
             1 => item.Slot == EquipmentSlot.Weapon,
             2 => item.Slot == EquipmentSlot.Helmet || item.Slot == EquipmentSlot.Armor || item.Slot == EquipmentSlot.Pants,
-            3 => item.Slot == EquipmentSlot.Necklace,
+            3 => item.Slot is EquipmentSlot.Necklace or EquipmentSlot.Spirit,
             _ => true
         };
 
@@ -302,8 +302,16 @@ namespace TopDownGame.UI
             F.Medallion(character, 55, 158, 262, F.Gold);
             avatar = F.Icon(character, "Avatar", null, 91, 133, 190, 300);
             equipmentRoot = F.Rect(character, "EquipmentSlots", 0, 0, 372, 470);
-            EquipmentSlot[] slots = { EquipmentSlot.Weapon, EquipmentSlot.Helmet, EquipmentSlot.Armor, EquipmentSlot.Pants, EquipmentSlot.Necklace };
-            Vector2[] positions = { new Vector2(18, 120), new Vector2(278, 120), new Vector2(278, 232), new Vector2(278, 344), new Vector2(18, 344) };
+            EquipmentSlot[] slots =
+            {
+                EquipmentSlot.Weapon, EquipmentSlot.Helmet, EquipmentSlot.Armor,
+                EquipmentSlot.Pants, EquipmentSlot.Necklace, EquipmentSlot.Spirit
+            };
+            Vector2[] positions =
+            {
+                new Vector2(18, 120), new Vector2(278, 120), new Vector2(278, 232),
+                new Vector2(278, 344), new Vector2(18, 344), new Vector2(18, 232)
+            };
             for (int i = 0; i < slots.Length; i++)
             {
                 EquipmentSlot slot = slots[i];

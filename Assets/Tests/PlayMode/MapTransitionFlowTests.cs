@@ -28,7 +28,7 @@ namespace TopDownGame.Tests.PlayMode
         private bool? originalAttack;
         private PlayerInteraction player;
         private GameProgressManager Progress => GameProgressManager.Instance;
-        private MapDoor Door => Object.FindAnyObjectByType<MapDoor>();
+        private MapDoor Door => GameObject.Find("MapDoor").GetComponent<MapDoor>();
         private static void Set(object target, string field, object value) => target.GetType().GetField(field, Private).SetValue(target, value);
 
         [UnitySetUp]
@@ -204,6 +204,128 @@ namespace TopDownGame.Tests.PlayMode
             }
             Assert.That(PlayerPrefs.GetString(SaveKey), Does.Contain(stored.ItemId));
             Assert.That(SceneTransition.IsLoading, Is.False);
+        }
+
+        [UnityTest]
+        public IEnumerator CampaignCompletesOnlyOnSuccessfulFinalGateArrivalAndPersistsOnce()
+        {
+            yield return SceneManager.LoadSceneAsync(CampaignSummaryUI.FinalMap);
+            yield return null; Bind();
+
+            MapDoor exit = Door;
+            Assert.That(exit.CompletesCampaign, Is.True);
+            MapDoor entrance = GameObject.Find("ReturnLobbyPortal").GetComponent<MapDoor>();
+            Assert.That(entrance.CompletesCampaign, Is.False);
+            Progress.MarkBossDefeated("forest_guardian");
+            Approach();
+            Assert.That(exit.InteractionPrompt, Does.Contain("Hoàn thành hành trình"));
+            var fade = Object.FindAnyObjectByType<FadeTransition>();
+            exit.Interact(player);
+            fade.enabled = false;
+            Assert.That(Progress.CampaignCompleted, Is.False);
+            Assert.That(SceneTransition.IsLoading, Is.False);
+            Assert.That(GameplayState.IsInputBlocked, Is.False);
+            fade.enabled = true;
+
+            exit.Interact(player);
+            Assert.That(Progress.CampaignCompleted, Is.False);
+            yield return WaitForScene("Lobby");
+            yield return null;
+            CampaignSummaryUI summary = Object.FindAnyObjectByType<CampaignSummaryUI>();
+            Assert.That(summary.IsOpen, Is.True);
+            Assert.That(GameplayState.IsInputBlocked, Is.True);
+            Assert.That(Progress.CampaignCompleted, Is.True);
+            Assert.That(ProgressSnapshot.TryDeserialize(PlayerPrefs.GetString(SaveKey), out ProgressSnapshot save), Is.True);
+            Assert.That(save.campaignCompleted, Is.True);
+            Assert.That(save.currentMap, Is.EqualTo("Lobby"));
+            if (SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null)
+                yield return CaptureVictory(summary.gameObject);
+
+            summary.GetComponent<MenuDialog>().Dismiss();
+            Assert.That(GameplayState.IsInputBlocked, Is.False);
+            yield return SceneManager.LoadSceneAsync(CampaignSummaryUI.FinalMap);
+            yield return null; Bind(); Approach();
+            Door.Interact(player);
+            yield return WaitForScene("Lobby");
+            yield return null;
+            Assert.That(Progress.CampaignCompleted, Is.True);
+            Assert.That(Object.FindAnyObjectByType<CampaignSummaryUI>().IsOpen, Is.False);
+
+            Progress.BeginNewGame();
+            Assert.That(Progress.CampaignCompleted, Is.False);
+        }
+
+        private static IEnumerator CaptureVictory(GameObject canvasObject)
+        {
+            var canvas = canvasObject.GetComponent<Canvas>();
+            Camera camera = Camera.main;
+            RenderMode originalMode = canvas.renderMode;
+            Camera originalUICamera = canvas.worldCamera;
+            float originalPlaneDistance = canvas.planeDistance;
+            int originalSortingOrder = canvas.sortingOrder;
+            RenderTexture originalTarget = camera.targetTexture;
+            RenderTexture originalActive = RenderTexture.active;
+            var target = new RenderTexture(1280, 800, 24);
+            var image = new Texture2D(target.width, target.height, TextureFormat.RGB24, false);
+            try
+            {
+                canvas.renderMode = RenderMode.ScreenSpaceCamera;
+                canvas.worldCamera = camera;
+                canvas.planeDistance = 1f;
+                canvas.sortingOrder = 30000;
+                camera.targetTexture = target;
+                yield return null;
+                yield return null;
+                Canvas.ForceUpdateCanvases();
+                camera.Render();
+                RenderTexture.active = target;
+                image.ReadPixels(new Rect(0, 0, target.width, target.height), 0, 0);
+                image.Apply();
+                Directory.CreateDirectory("Assets/Screenshots");
+                File.WriteAllBytes("Assets/Screenshots/ChienDich_HoanThanh.png", image.EncodeToPNG());
+            }
+            finally
+            {
+                camera.targetTexture = originalTarget;
+                canvas.renderMode = originalMode;
+                canvas.worldCamera = originalUICamera;
+                canvas.planeDistance = originalPlaneDistance;
+                canvas.sortingOrder = originalSortingOrder;
+                RenderTexture.active = originalActive;
+                target.Release();
+                Object.Destroy(target);
+                Object.Destroy(image);
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator EntrancePortalReturnsToLobbyWithProgressAndWithoutUnlockingNextZone()
+        {
+            var portal = GameObject.Find("ReturnLobbyPortal").GetComponent<MapDoor>();
+            string previousSave = PlayerPrefs.GetString(SaveKey);
+            portal.Interact(player);
+            AssertNoTravelOrSave(previousSave);
+
+            PlayerStats stats = player.GetComponent<PlayerStats>();
+            stats.AddGold(73);
+            stats.AddExperience(19);
+            int expectedGold = stats.Gold, expectedExperience = stats.Experience;
+            player.GetComponent<PlayerMovement>().CancelMovement();
+            player.GetComponent<Rigidbody2D>().position = portal.transform.position;
+            Physics2D.SyncTransforms();
+            Assert.That(portal.InteractionPrompt, Does.Contain(MapDoor.LobbyDisplayName));
+            portal.Interact(player);
+            Assert.That(SceneTransition.IsLoading, Is.True);
+            portal.Interact(player);
+            yield return WaitForScene("Lobby");
+            Bind();
+            Assert.That(Progress.CurrentMap, Is.EqualTo("Lobby"));
+            Assert.That(Progress.IsRegionUnlocked("Map02"), Is.False);
+            Assert.That(PlayerPrefs.GetString(SaveKey), Does.Contain("\"currentMap\":\"Lobby\""));
+            Assert.That(player.GetComponent<PlayerStats>().Gold, Is.EqualTo(expectedGold));
+            Assert.That(player.GetComponent<PlayerStats>().Experience, Is.EqualTo(expectedExperience));
+            Transform lobbySpawn = GameObject.Find("PlayerSpawnPoint").transform;
+            Assert.That(Vector2.Distance(player.transform.position, lobbySpawn.position), Is.LessThan(0.25f));
         }
 
         [UnityTest]

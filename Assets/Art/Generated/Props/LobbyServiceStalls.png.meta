@@ -1,0 +1,507 @@
+fileFormatVersion: 2
+guid: ad6840d07a7a619478bc3105851166cf
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3786815137234702371
+    second: LobbyServiceStalls_0
+  - first:
+      213: -3528578156462956094
+    second: LobbyServiceStalls_1
+  - first:
+      213: 4910018110682879458
+    second: LobbyServiceStalls_2
+  - first:
+      213: -6361687772910894852
+    second: LobbyServiceStalls_3
+  - first:
+      213: -5530652730979813840
+    second: LobbyServiceStalls_4
+  - first:
+      213: -4710310573324781317
+    second: LobbyServiceStalls_5
+  - first:
+      213: -8686590468575010480
+    second: LobbyServiceStalls_6
+  - first:
+      213: 7026157023153109291
+    second: LobbyServiceStalls_7
+  - first:
+      213: 4430183056138693794
+    second: LobbyServiceStalls_8
+  - first:
+      213: -2482626582341444054
+    second: LobbyServiceStalls_9
+  - first:
+      213: 4640651164992563950
+    second: LobbyServiceStalls_10
+  - first:
+      213: 4728893341620771025
+    second: LobbyServiceStalls_11
+  - first:
+      213: 6203605480617943830
+    second: LobbyServiceStalls_12
+  - first:
+      213: -8400607882454055035
+    second: LobbyServiceStalls_13
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 768
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: LobbyServiceStalls_0
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 13
+        width: 678
+        height: 709
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddfad0332b7827bc0800000000000000
+      internalID: -3786815137234702371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyServiceStalls_1
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 0
+        width: 631
+        height: 716
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c1a2d5acd8f70fc0800000000000000
+      internalID: -3528578156462956094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyServiceStalls_2
+      rect:
+        serializedVersion: 2
+        x: 1351
+        y: 695
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e5dcff0573e32440800000000000000
+      internalID: 4910018110682879458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyServiceStalls_3
+      rect:
+        serializedVersion: 2
+        x: 1384
+        y: 673
+        width: 23
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf043bb1daeb6b7a0800000000000000
+      internalID: -6361687772910894852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyServiceStalls_4
+      rect:
+        serializedVersion: 2
+        x: 1404
+        y: 653
+        width: 47
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03677e1d4ac2f33b0800000000000000
+      internalID: -5530652730979813840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyServiceStalls_5
+      rect:
+        serializedVersion: 2
+        x: 1430
+        y: 12
+        width: 697
+        height: 712
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf8b5376d7d91aeb0800000000000000
+      internalID: -4710310573324781317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyServiceStalls_6
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 618
+        width: 25
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 051ea4b0ef7037780800000000000000
+      internalID: -8686590468575010480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyServiceStalls_7
+      rect:
+        serializedVersion: 2
+        x: 1412
+        y: 630
+        width: 21
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b29382d169ce18160800000000000000
+      internalID: 7026157023153109291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyServiceStalls_8
+      rect:
+        serializedVersion: 2
+        x: 1349
+        y: 602
+        width: 8
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ace917740c2b7d30800000000000000
+      internalID: 4430183056138693794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyServiceStalls_9
+      rect:
+        serializedVersion: 2
+        x: 1363
+        y: 562
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2e9891e640fb8dd0800000000000000
+      internalID: -2482626582341444054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyServiceStalls_10
+      rect:
+        serializedVersion: 2
+        x: 1357
+        y: 305
+        width: 120
+        height: 192
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eea62e7b5a7e66040800000000000000
+      internalID: 4640651164992563950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyServiceStalls_11
+      rect:
+        serializedVersion: 2
+        x: 1404
+        y: 184
+        width: 55
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d81400807760a140800000000000000
+      internalID: 4728893341620771025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyServiceStalls_12
+      rect:
+        serializedVersion: 2
+        x: 1460
+        y: 132
+        width: 21
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61326e60152a71650800000000000000
+      internalID: 6203605480617943830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyServiceStalls_13
+      rect:
+        serializedVersion: 2
+        x: 1432
+        y: 114
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 587caf4a3ab0b6b80800000000000000
+      internalID: -8400607882454055035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      LobbyServiceStalls_0: -3786815137234702371
+      LobbyServiceStalls_1: -3528578156462956094
+      LobbyServiceStalls_10: 4640651164992563950
+      LobbyServiceStalls_11: 4728893341620771025
+      LobbyServiceStalls_12: 6203605480617943830
+      LobbyServiceStalls_13: -8400607882454055035
+      LobbyServiceStalls_2: 4910018110682879458
+      LobbyServiceStalls_3: -6361687772910894852
+      LobbyServiceStalls_4: -5530652730979813840
+      LobbyServiceStalls_5: -4710310573324781317
+      LobbyServiceStalls_6: -8686590468575010480
+      LobbyServiceStalls_7: 7026157023153109291
+      LobbyServiceStalls_8: 4430183056138693794
+      LobbyServiceStalls_9: -2482626582341444054
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

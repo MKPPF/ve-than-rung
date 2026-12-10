@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using TopDownGame.Core;
 using TopDownGame.Equipment;
 using TopDownGame.Player;
 using TopDownGame.Skills;
@@ -12,7 +13,7 @@ namespace TopDownGame.Save
     public sealed class GameProgressManager : MonoBehaviour
     {
         private const string SaveKey = "TopDownGame.Progress.v1";
-        private const string TestSaveKey = "TopDownGame.Tests.Progress.v1";
+        private static readonly System.Random WheelRandom = new System.Random();
 
         [SerializeField, Min(5f)] private float autosaveInterval = 20f;
         private float nextAutosaveTime;
@@ -35,9 +36,9 @@ namespace TopDownGame.Save
         public event Action<int> HunterEssenceChanged;
 
         [SerializeField] private string currentMap = "Lobby";
-        [SerializeField] private float currentHealth = 100f;
-        [SerializeField] private float maxHealth = 100f;
-        [SerializeField] private float currentMana = 100f;
+        [SerializeField] private float currentHealth = PlayerStats.DefaultMaxHealth;
+        [SerializeField] private float maxHealth = PlayerStats.DefaultMaxHealth;
+        [SerializeField] private float currentMana = PlayerStats.DefaultMaxMana;
         [SerializeField] private int gold = 2500;
         [SerializeField] private float baseDamage = 20f;
         [SerializeField] private float armor = 5f;
@@ -56,12 +57,15 @@ namespace TopDownGame.Save
         [SerializeField] private List<string> items = new List<string>();
         [SerializeField] private List<SkillProgress> ownedSkills = new List<SkillProgress>();
         [SerializeField] private string[] equippedSkills = new string[4];
+        internal const string ForestGuardianId = "forest_guardian";
         [SerializeField] private List<string> defeatedBosses = new List<string>();
+        [SerializeField] private bool campaignCompleted;
         [SerializeField] private string equippedWeaponId;
         [SerializeField] private string equippedHelmetId;
         [SerializeField] private string equippedArmorId;
         [SerializeField] private string equippedPantsId;
         [SerializeField] private string equippedNecklaceId;
+        [SerializeField] private string equippedSpiritId;
         [SerializeField] private List<string> chestItems = new List<string>();
         [SerializeField] private bool chestInitialized;
         [SerializeField] private List<string> unlockedRegions =
@@ -71,7 +75,17 @@ namespace TopDownGame.Save
         [SerializeField] private bool hasSafeRespawn;
         [SerializeField] private bool tutorialInitialized;
         [SerializeField] private bool tutorialCompleted;
+        [SerializeField, Min(0)] private int healingPotions;
+        [SerializeField, Min(0)] private int manaTonics;
+        [SerializeField, Min(0)] private int travelRations;
+        [SerializeField, Min(0)] private int wardCharms;
+        [SerializeField] private int[] lisaMaterials = new int[LobbyGoods.MaterialCount];
+        [SerializeField, Min(0f)] private float merchantWardSeconds;
+        [SerializeField] private LobbyGoodId quickLobbyGood;
+        [SerializeField] private bool ownsTravelMount;
+        private bool serviceTransactionInProgress;
         private bool playerProgressApplied;
+        [SerializeField] private HeroCharacterId legacyStarterHero;
         private ProgressLoadStatus loadStatus;
 
         public string CurrentMap => currentMap;
@@ -86,6 +100,10 @@ namespace TopDownGame.Save
         public float MaxHealth => maxHealth;
         public float CurrentMana => currentMana;
         public int Gold => gold;
+        public int HealingPotions => healingPotions;
+        public LobbyGoodId QuickLobbyGood => quickLobbyGood;
+        public bool OwnsTravelMount => ownsTravelMount;
+        internal HeroCharacterId LegacyStarterHero => legacyStarterHero;
         public IReadOnlyList<string> Items => items;
         public IReadOnlyList<SkillProgress> OwnedSkills => ownedSkills;
         public IReadOnlyList<string> EquippedSkills => equippedSkills;
@@ -97,6 +115,7 @@ namespace TopDownGame.Save
         public IReadOnlyList<string> ChestItems => chestItems;
         public ProgressLoadStatus LoadStatus => loadStatus;
         public bool NeedsSaveRecovery => loadStatus == ProgressLoadStatus.RecoveryAvailable || loadStatus == ProgressLoadStatus.Unreadable;
+        public string LocalSaveRevision => PlayerPrefs.GetString(ActiveSaveKey, string.Empty);
         public bool HasStoredProgress => PlayerPrefs.HasKey(ActiveSaveKey) || PlayerPrefs.HasKey(BackupSaveKey);
         public bool HasSavedGame => !NeedsSaveRecovery && PlayerPrefs.HasKey(ActiveSaveKey);
         public bool TutorialCompleted => tutorialCompleted;
@@ -175,14 +194,24 @@ namespace TopDownGame.Save
 #endif
         }
 
-        public void BeginNewGame()
+        public void BeginNewGame(HeroCharacterId hero = HeroCharacterId.ForestWarrior)
         {
+            if (!ThanhGiongHeroController.CanStartNewGameWith(hero)) hero = HeroCharacterId.ForestWarrior;
+            legacyStarterHero = HeroCharacterId.ForestWarrior;
             ArchiveUnreadablePrimary();
             currentMap = "Lobby";
-            currentHealth = PlayerStats.ExperimentalMaxHealth;
-            maxHealth = PlayerStats.ExperimentalMaxHealth;
-            currentMana = PlayerStats.ExperimentalMaxMana;
+            currentHealth = PlayerStats.DefaultMaxHealth;
+            maxHealth = PlayerStats.DefaultMaxHealth;
+            currentMana = PlayerStats.DefaultMaxMana;
             gold = 2500;
+            healingPotions = 0;
+            manaTonics = 0;
+            travelRations = 0;
+            wardCharms = 0;
+            lisaMaterials = new int[LobbyGoods.MaterialCount];
+            merchantWardSeconds = 0f;
+            quickLobbyGood = LobbyGoodId.HealingPotion;
+            ownsTravelMount = false;
             baseDamage = 20f;
             armor = 5f;
             cooldownRate = 1f;
@@ -204,12 +233,14 @@ namespace TopDownGame.Save
                 ownedSkills.Add(new SkillProgress { skillId = defaultHeroSkills[i], level = 1 });
             }
             defeatedBosses.Clear();
-            equippedSkills = new string[] { "Fireball", "IceDash", "SwordSpin", "LightningStrike" };
+            campaignCompleted = false;
+            equippedSkills = defaultHeroSkills;
             equippedWeaponId = string.Empty;
             equippedHelmetId = string.Empty;
             equippedArmorId = string.Empty;
             equippedPantsId = string.Empty;
             equippedNecklaceId = string.Empty;
+            equippedSpiritId = string.Empty;
             chestItems.Clear();
             chestInitialized = false;
             unlockedRegions.Clear();
@@ -221,7 +252,7 @@ namespace TopDownGame.Save
             tutorialInitialized = true;
             tutorialCompleted = false;
             playerProgressApplied = false;
-            PlayerPrefs.SetInt(TopDownGame.Core.GamePreferences.Key("TopDownGame.SelectedHero"), (int)HeroCharacterId.ForestWarrior);
+            PlayerPrefs.SetInt(TopDownGame.Core.GamePreferences.Key("TopDownGame.SelectedHero"), (int)hero);
             NormalizeCollections();
             string json = JsonUtility.ToJson(CreateSnapshot());
             // A new campaign owns its own backup; an older campaign must not
@@ -241,17 +272,26 @@ namespace TopDownGame.Save
             SaveProgress();
         }
 
-        public void CapturePlayer(PlayerStats stats, PlayerHealth health, SkillInventory inventory)
+        public void CapturePlayer(PlayerStats stats, PlayerHealth health, SkillInventory inventory, bool returningToLobby = false)
         {
-            if (UpdatePlayerSnapshot(stats, health, inventory)) SaveProgress();
+            if (!UpdatePlayerSnapshot(stats, health, inventory)) return;
+            if (returningToLobby) currentMap = "Lobby";
+            SaveProgress();
+        }
+
+        internal void RememberLobbyBeforeDuel(PlayerStats stats, PlayerHealth health, SkillInventory inventory)
+        {
+            if (SceneManager.GetActiveScene().name == "Lobby" && health != null && health.IsAlive)
+                UpdatePlayerSnapshot(stats, health, inventory);
         }
 
         /// <summary>Keeps earned progress on defeat and saves recovered vitals without reviving the current, defeated avatar.</summary>
         public void CaptureDefeatedPlayer(PlayerStats stats, PlayerHealth health, SkillInventory inventory)
         {
             if (health == null || health.IsAlive || !UpdatePlayerSnapshot(stats, health, inventory)) return;
-            currentHealth = stats.MaxHealth;
-            currentMana = stats.MaxMana;
+            currentHealth = stats.CampaignMaxHealth;
+            currentMana = stats.CampaignMaxMana;
+            merchantWardSeconds = 0f;
             SaveProgress();
         }
 
@@ -264,8 +304,9 @@ namespace TopDownGame.Save
 
             currentMap = SceneManager.GetActiveScene().name;
             maxHealth = stats.PersistentMaxHealth;
-            currentHealth = health.CurrentHealth;
-            currentMana = stats.CurrentMana;
+            currentHealth = stats.UsesExperimentalVitals ? stats.CampaignMaxHealth : health.CurrentHealth;
+            currentMana = stats.UsesExperimentalVitals ? stats.CampaignMaxMana : stats.CurrentMana;
+            merchantWardSeconds = health.MerchantWardRemaining;
             gold = stats.Gold;
             baseDamage = stats.PersistentBaseDamage;
             armor = stats.PersistentArmor;
@@ -297,6 +338,170 @@ namespace TopDownGame.Save
 
             return true;
         }
+
+        public int GetLobbyGoodCount(LobbyGoodId id) => id switch
+        {
+            LobbyGoodId.HealingPotion => healingPotions,
+            LobbyGoodId.ManaTonic => manaTonics,
+            LobbyGoodId.TravelRation => travelRations,
+            LobbyGoodId.WardCharm => wardCharms,
+            _ => LobbyGoods.TryGet(id, out var good) && good.IsMaterial
+                ? lisaMaterials[(int)id - LobbyGoods.ConsumableCount] : 0
+        };
+
+        public bool CanBuyLobbyGood(LobbyGoodId id, PlayerStats stats, PlayerHealth health)
+            => LobbyGoods.TryGet(id, out var good) && CanUseServiceContext(stats, health, requiresLobby: true) &&
+                GetLobbyGoodCount(id) < good.Capacity && stats.Gold >= good.Price;
+
+        public bool TryBuyHealingPotion(PlayerStats stats, PlayerHealth health, SkillInventory skills)
+            => TryBuyLobbyGood(LobbyGoodId.HealingPotion, stats, health, skills);
+
+        public bool TryBuyLobbyGood(LobbyGoodId id, PlayerStats stats, PlayerHealth health, SkillInventory skills)
+        {
+            if (!LobbyGoods.TryGet(id, out var good) ||
+                !CanUseService(stats, health, requiresLobby: true) ||
+                GetLobbyGoodCount(id) >= good.Capacity || stats.Gold < good.Price) return false;
+
+            serviceTransactionInProgress = true;
+            try
+            {
+                if (!stats.TrySpendGold(good.Price)) return false;
+                ChangeLobbyGoodCount(id, 1);
+                CapturePlayer(stats, health, skills);
+                return true;
+            }
+            finally { serviceTransactionInProgress = false; }
+        }
+
+        public bool CanUseLobbyGood(LobbyGoodId id, PlayerStats stats, PlayerHealth health)
+            => LobbyGoods.TryGet(id, out var good) && CanUseServiceContext(stats, health, good.IsMaterial) &&
+                GetLobbyGoodCount(id) > 0 && CanApplyLobbyGood(id, stats, health);
+
+        public bool TryUseHealingPotion(PlayerStats stats, PlayerHealth health, SkillInventory skills)
+            => TryUseLobbyGood(LobbyGoodId.HealingPotion, stats, health, skills);
+
+        public bool TryUseLobbyGood(LobbyGoodId id, PlayerStats stats, PlayerHealth health, SkillInventory skills)
+        {
+            if (!LobbyGoods.TryGet(id, out var good) || !CanUseService(stats, health, good.IsMaterial) ||
+                GetLobbyGoodCount(id) <= 0 || !CanApplyLobbyGood(id, stats, health)) return false;
+
+            serviceTransactionInProgress = true;
+            try
+            {
+                ChangeLobbyGoodCount(id, -1);
+                ApplyLobbyGood(id, stats, health);
+                CapturePlayer(stats, health, skills);
+                return true;
+            }
+            finally { serviceTransactionInProgress = false; }
+        }
+
+        public bool TrySelectQuickLobbyGood(LobbyGoodId id, PlayerStats stats, PlayerHealth health, SkillInventory skills)
+        {
+            if (!LobbyGoods.TryGet(id, out var good) || good.IsMaterial || !CanUseService(stats, health, requiresLobby: true))
+                return false;
+
+            if (quickLobbyGood == id) return true;
+            quickLobbyGood = id;
+            CapturePlayer(stats, health, skills);
+            return true;
+        }
+
+        private bool CanApplyLobbyGood(LobbyGoodId id, PlayerStats stats, PlayerHealth health) => id switch
+        {
+            LobbyGoodId.HealingPotion => health.CurrentHealth < stats.MaxHealth,
+            LobbyGoodId.ManaTonic => stats.CurrentMana < stats.MaxMana,
+            LobbyGoodId.TravelRation => health.CurrentHealth < stats.MaxHealth || stats.CurrentMana < stats.MaxMana,
+            LobbyGoodId.WardCharm => health.MerchantWardRemaining <= 0f,
+            _ => LobbyGoods.TryGet(id, out var material) && material.IsMaterial &&
+                hunterEssence <= int.MaxValue - material.EssenceYield
+        };
+
+        private void ApplyLobbyGood(LobbyGoodId id, PlayerStats stats, PlayerHealth health)
+        {
+            switch (id)
+            {
+                case LobbyGoodId.HealingPotion:
+                    health.Heal(stats.MaxHealth * LobbyServiceRules.PotionHealFraction);
+                    break;
+                case LobbyGoodId.ManaTonic:
+                    stats.RestoreMana(stats.MaxMana * LobbyGoods.ManaTonicFraction);
+                    break;
+                case LobbyGoodId.TravelRation:
+                    health.Heal(stats.MaxHealth * LobbyGoods.TravelRationFraction);
+                    stats.RestoreMana(stats.MaxMana * LobbyGoods.TravelRationFraction);
+                    break;
+                case LobbyGoodId.WardCharm:
+                    health.SetMerchantWard(LobbyGoods.WardSeconds);
+                    break;
+                default:
+                    if (LobbyGoods.TryGet(id, out var material)) AddHunterEssence(material.EssenceYield);
+                    break;
+            }
+        }
+
+        private void ChangeLobbyGoodCount(LobbyGoodId id, int change)
+        {
+            switch (id)
+            {
+                case LobbyGoodId.HealingPotion: healingPotions += change; break;
+                case LobbyGoodId.ManaTonic: manaTonics += change; break;
+                case LobbyGoodId.TravelRation: travelRations += change; break;
+                case LobbyGoodId.WardCharm: wardCharms += change; break;
+                default: lisaMaterials[(int)id - LobbyGoods.ConsumableCount] += change; break;
+            }
+        }
+
+        public bool TryBuyTravelMount(PlayerStats stats, PlayerHealth health, SkillInventory skills)
+        {
+            if (ownsTravelMount || !CanUseService(stats, health, requiresLobby: true) ||
+                stats.Gold < LobbyServiceRules.MountPrice) return false;
+
+            serviceTransactionInProgress = true;
+            try
+            {
+                if (!stats.TrySpendGold(LobbyServiceRules.MountPrice)) return false;
+                ownsTravelMount = true;
+                CapturePlayer(stats, health, skills);
+                return true;
+            }
+            finally { serviceTransactionInProgress = false; }
+        }
+
+        public int TrySpinRewardWheel(PlayerStats stats, PlayerHealth health, SkillInventory skills)
+        {
+            if (!CanUseService(stats, health, requiresLobby: true) ||
+                stats.Gold < LobbyServiceRules.WheelPrice) return -1;
+
+            serviceTransactionInProgress = true;
+            try
+            {
+                if (!stats.TrySpendGold(LobbyServiceRules.WheelPrice)) return -1;
+                int index = LobbyServiceRules.ResolveWheelPrize(WheelRandom.Next(100));
+                LobbyServiceRules.WheelPrize prize = LobbyServiceRules.WheelPrizes[index];
+                if (prize.GivesPotion && healingPotions < LobbyServiceRules.PotionCapacity)
+                    healingPotions++;
+                else
+                    stats.AddGold(Math.Min(prize.GivesPotion ? LobbyServiceRules.PotionPrice : prize.Gold,
+                        int.MaxValue - stats.Gold));
+                CapturePlayer(stats, health, skills);
+                return index;
+            }
+            finally { serviceTransactionInProgress = false; }
+        }
+
+        private bool CanUseService(PlayerStats stats, PlayerHealth health, bool requiresLobby)
+        {
+            if (serviceTransactionInProgress || !CanUseServiceContext(stats, health, requiresLobby)) return false;
+            if (ProgressSnapshot.TryDeserialize(LocalSaveRevision, out _)) return true;
+            RefreshRecoveryStatus();
+            return false;
+        }
+
+        private bool CanUseServiceContext(PlayerStats stats, PlayerHealth health, bool requiresLobby) =>
+            HasSavedGame && stats != null && health != null && health.IsAlive &&
+            health.gameObject == stats.gameObject && stats.gameObject.scene == SceneManager.GetActiveScene() &&
+            (!requiresLobby || stats.gameObject.scene.name == "Lobby");
 
         public void CaptureActivePlayer()
         {
@@ -391,6 +596,32 @@ namespace TopDownGame.Save
             return true;
         }
 
+        /// <summary>Restores a validated remote snapshot while preserving the previous local progress.</summary>
+        public bool TryRestoreCloudSave(string snapshotJson, string expectedLocalRevision)
+        {
+            string previous = LocalSaveRevision;
+            if (SceneManager.GetActiveScene().name != "MainMenu" ||
+                !string.Equals(previous, expectedLocalRevision, StringComparison.Ordinal) ||
+                !ProgressSnapshot.TryDeserialize(snapshotJson, out ProgressSnapshot snapshot))
+            {
+                return false;
+            }
+
+            string restored = JsonUtility.ToJson(snapshot);
+            ArchiveUnreadablePrimary();
+            if (ProgressSnapshot.TryDeserialize(previous, out _))
+                PlayerPrefs.SetString(BackupSaveKey, previous);
+            else if (!ProgressSnapshot.TryDeserialize(PlayerPrefs.GetString(BackupSaveKey, string.Empty), out _))
+                PlayerPrefs.SetString(BackupSaveKey, restored);
+
+            PlayerPrefs.SetString(ActiveSaveKey, restored);
+            ApplySnapshot(snapshot);
+            PlayerPrefs.Save();
+            playerProgressApplied = false;
+            loadStatus = ProgressLoadStatus.Recovered;
+            return true;
+        }
+
         private void RefreshRecoveryStatus()
         {
             loadStatus = !HasStoredProgress ? ProgressLoadStatus.Missing
@@ -407,46 +638,59 @@ namespace TopDownGame.Save
         private ProgressSnapshot CreateSnapshot() => new ProgressSnapshot
         {
             currentMap = currentMap, currentHealth = currentHealth, maxHealth = maxHealth, currentMana = currentMana,
+            campaignVitalsInitialized = true,
+            healingPotions = healingPotions, manaTonics = manaTonics, travelRations = travelRations,
+            wardCharms = wardCharms, lisaMaterials = lisaMaterials, merchantWardSeconds = merchantWardSeconds, quickLobbyGood = quickLobbyGood,
+            ownsTravelMount = ownsTravelMount,
             gold = gold, baseDamage = baseDamage, armor = armor, cooldownRate = cooldownRate,
             playerLevel = playerLevel, experience = experience, potentialPoints = potentialPoints,
             vitalityPoints = vitalityPoints, powerPoints = powerPoints, guardPoints = guardPoints, hastePoints = hastePoints,
             potentialInitialized = potentialInitialized, hunterEssence = hunterEssence, equipmentEnhancements = equipmentEnhancements,
             items = items, ownedSkills = ownedSkills, equippedSkills = equippedSkills, defeatedBosses = defeatedBosses,
+            campaignCompleted = campaignCompleted,
             equippedWeaponId = equippedWeaponId, equippedHelmetId = equippedHelmetId, equippedArmorId = equippedArmorId,
-            equippedPantsId = equippedPantsId, equippedNecklaceId = equippedNecklaceId, chestItems = chestItems,
+            equippedPantsId = equippedPantsId, equippedNecklaceId = equippedNecklaceId,
+            equippedSpiritId = equippedSpiritId, chestItems = chestItems,
             chestInitialized = chestInitialized, unlockedRegions = unlockedRegions, safeRespawnScene = safeRespawnScene,
             safeRespawnPosition = safeRespawnPosition, hasSafeRespawn = hasSafeRespawn,
             tutorialInitialized = tutorialInitialized, tutorialCompleted = tutorialCompleted,
-            selectedHero = PlayerPrefs.GetInt(TopDownGame.Core.GamePreferences.Key("TopDownGame.SelectedHero"), (int)HeroCharacterId.ForestWarrior)
+            selectedHero = PlayerPrefs.GetInt(TopDownGame.Core.GamePreferences.Key("TopDownGame.SelectedHero"), (int)HeroCharacterId.ForestWarrior),
+            legacyStarterHero = (int)legacyStarterHero
         };
 
         private void ApplySnapshot(ProgressSnapshot snapshot)
         {
             currentMap = snapshot.currentMap; currentHealth = snapshot.currentHealth; maxHealth = snapshot.maxHealth; currentMana = snapshot.currentMana;
+            healingPotions = snapshot.healingPotions; manaTonics = snapshot.manaTonics;
+            travelRations = snapshot.travelRations; wardCharms = snapshot.wardCharms;
+            lisaMaterials = snapshot.lisaMaterials;
+            merchantWardSeconds = snapshot.merchantWardSeconds; quickLobbyGood = snapshot.quickLobbyGood;
+            ownsTravelMount = snapshot.ownsTravelMount;
             gold = snapshot.gold; baseDamage = snapshot.baseDamage; armor = snapshot.armor; cooldownRate = snapshot.cooldownRate;
             playerLevel = snapshot.playerLevel; experience = snapshot.experience; potentialPoints = snapshot.potentialPoints;
             vitalityPoints = snapshot.vitalityPoints; powerPoints = snapshot.powerPoints; guardPoints = snapshot.guardPoints; hastePoints = snapshot.hastePoints;
             potentialInitialized = snapshot.potentialInitialized; hunterEssence = snapshot.hunterEssence; equipmentEnhancements = snapshot.equipmentEnhancements;
             items = snapshot.items; ownedSkills = snapshot.ownedSkills; equippedSkills = snapshot.equippedSkills; defeatedBosses = snapshot.defeatedBosses;
+            campaignCompleted = snapshot.campaignCompleted;
             equippedWeaponId = snapshot.equippedWeaponId; equippedHelmetId = snapshot.equippedHelmetId; equippedArmorId = snapshot.equippedArmorId;
-            equippedPantsId = snapshot.equippedPantsId; equippedNecklaceId = snapshot.equippedNecklaceId; chestItems = snapshot.chestItems;
+            equippedPantsId = snapshot.equippedPantsId; equippedNecklaceId = snapshot.equippedNecklaceId;
+            equippedSpiritId = snapshot.equippedSpiritId ?? string.Empty; chestItems = snapshot.chestItems;
             chestInitialized = snapshot.chestInitialized; unlockedRegions = snapshot.unlockedRegions; safeRespawnScene = snapshot.safeRespawnScene;
             safeRespawnPosition = snapshot.safeRespawnPosition; hasSafeRespawn = snapshot.hasSafeRespawn;
             tutorialInitialized = snapshot.tutorialInitialized; tutorialCompleted = snapshot.tutorialCompleted;
-            int heroVal = snapshot.selectedHero >= 0 ? snapshot.selectedHero : (int)HeroCharacterId.ForestWarrior;
-            if (!ThanhGiongHeroController.IsHeroUnlocked((HeroCharacterId)heroVal))
-            {
-                heroVal = (int)HeroCharacterId.ForestWarrior;
-            }
-            PlayerPrefs.SetInt(TopDownGame.Core.GamePreferences.Key("TopDownGame.SelectedHero"), heroVal);
+            legacyStarterHero = (HeroCharacterId)snapshot.legacyStarterHero;
+            HeroCharacterId selected = (HeroCharacterId)snapshot.selectedHero;
+            if (!ThanhGiongHeroController.IsHeroUnlocked(selected))
+                selected = HeroCharacterId.ForestWarrior;
+            PlayerPrefs.SetInt(TopDownGame.Core.GamePreferences.Key("TopDownGame.SelectedHero"), (int)selected);
             PlayerPrefs.Save();
         }
 
         public void PrepareRetry()
         {
-            maxHealth = Mathf.Max(maxHealth, PlayerStats.ExperimentalMaxHealth);
-            currentHealth = maxHealth;
-            currentMana = PlayerStats.ExperimentalMaxMana;
+            currentHealth = Mathf.Max(currentHealth, maxHealth + vitalityPoints * PlayerStats.VitalityHealthPerPoint);
+            currentMana = PlayerStats.DefaultMaxMana;
+            merchantWardSeconds = 0f;
             SaveProgress();
         }
 
@@ -464,6 +708,7 @@ namespace TopDownGame.Save
             health.LoadProgress(stats.UsesExperimentalVitals
                 ? stats.MaxHealth
                 : currentHealth);
+            health.SetMerchantWard(merchantWardSeconds);
             if (hasSafeRespawn && string.Equals(safeRespawnScene,
                 SceneManager.GetActiveScene().name, StringComparison.OrdinalIgnoreCase))
             {
@@ -499,14 +744,12 @@ namespace TopDownGame.Save
 
         public static void ResetAllGameProgress()
         {
-            PlayerPrefs.DeleteKey(TopDownGame.Core.GamePreferences.Key("TopDownGame.Progress.v1"));
-            PlayerPrefs.DeleteKey(TopDownGame.Core.GamePreferences.Key("TopDownGame.Progress.v1.backup"));
-            PlayerPrefs.DeleteKey(TopDownGame.Core.GamePreferences.Key("TopDownGame.Progress.v1.unreadable"));
-            PlayerPrefs.DeleteKey(TopDownGame.Core.GamePreferences.Key("TopDownGame.SelectedHero"));
-            PlayerPrefs.DeleteKey("TopDownGame.Progress.v1");
-            PlayerPrefs.DeleteKey("TopDownGame.Progress.v1.backup");
-            PlayerPrefs.DeleteKey("TopDownGame.Progress.v1.unreadable");
-            PlayerPrefs.DeleteKey("TopDownGame.SelectedHero");
+            PlayerPrefs.DeleteKey(ActiveSaveKey);
+            PlayerPrefs.DeleteKey(BackupSaveKey);
+            PlayerPrefs.DeleteKey(UnreadableSaveKey);
+            PlayerPrefs.DeleteKey(GamePreferences.Key(SaveKey + ".backup"));
+            PlayerPrefs.DeleteKey(GamePreferences.Key(SaveKey + ".unreadable"));
+            PlayerPrefs.DeleteKey(GamePreferences.Key("TopDownGame.SelectedHero"));
             PlayerPrefs.Save();
 
             if (Instance != null)
@@ -641,6 +884,7 @@ namespace TopDownGame.Save
                 EquipmentSlot.Armor => equippedArmorId,
                 EquipmentSlot.Pants => equippedPantsId,
                 EquipmentSlot.Necklace => equippedNecklaceId,
+                EquipmentSlot.Spirit => equippedSpiritId,
                 _ => equippedWeaponId
             };
         }
@@ -666,6 +910,9 @@ namespace TopDownGame.Save
                     break;
                 case EquipmentSlot.Necklace:
                     equippedNecklaceId = itemId;
+                    break;
+                case EquipmentSlot.Spirit:
+                    equippedSpiritId = itemId;
                     break;
                 default:
                     equippedWeaponId = itemId;
@@ -732,6 +979,18 @@ namespace TopDownGame.Save
             }
         }
 
+        public bool CampaignCompleted => campaignCompleted;
+        internal bool HasDefeatedForestGuardian => IsBossDefeated(ForestGuardianId) || IsBossDefeated("ForestGuardian");
+        internal bool CanCompleteCampaign => !campaignCompleted && !NeedsSaveRecovery && HasDefeatedForestGuardian;
+
+        internal bool CompleteCampaign()
+        {
+            if (!CanCompleteCampaign) return false;
+            campaignCompleted = true;
+            SaveProgress();
+            return true;
+        }
+
         public bool IsBossDefeated(string bossId)
         {
             return defeatedBosses.Contains(bossId);
@@ -761,48 +1020,18 @@ namespace TopDownGame.Save
                 Array.Resize(ref equippedSkills, 4);
             }
 
-            string[] defaultHeroSkills = { "Fireball", "IceDash", "SwordSpin", "LightningStrike" };
-            for (int i = 0; i < 4; i++)
+            for (int i = 0; i < equippedSkills.Length; i++)
             {
                 if (string.IsNullOrWhiteSpace(equippedSkills[i]))
                 {
-                    equippedSkills[i] = defaultHeroSkills[i];
+                    equippedSkills[i] = string.Empty;
                 }
             }
         }
 
-        private static string ActiveSaveKey => IsAutomatedTestRun ? TestSaveKey : SaveKey;
+        private static string ActiveSaveKey => GamePreferences.Key(SaveKey);
         private static string BackupSaveKey => ActiveSaveKey + ".Backup";
         private static string UnreadableSaveKey => ActiveSaveKey + ".Unreadable";
 
-        private static bool IsAutomatedTestRun
-        {
-            get
-            {
-#if UNITY_EDITOR
-                foreach (string argument in System.Environment.GetCommandLineArgs())
-                {
-                    if (string.Equals(argument, "-runTests", StringComparison.OrdinalIgnoreCase))
-                    {
-                        return true;
-                    }
-                }
-
-                // Interactive Test Runner sessions do not include -runTests. Use
-                // reflection so the player assembly stays free of an UnityEditor
-                // reference while still isolating the real save in that workflow.
-                Type runnerApi = Type.GetType(
-                    "UnityEditor.TestTools.TestRunner.Api.TestRunnerApi, UnityEditor.TestRunner");
-                System.Reflection.MethodInfo isRunActive = runnerApi?.GetMethod(
-                    "IsRunActive", System.Reflection.BindingFlags.Static |
-                    System.Reflection.BindingFlags.NonPublic);
-                if (isRunActive?.Invoke(null, null) is bool running && running)
-                {
-                    return true;
-                }
-#endif
-                return false;
-            }
-        }
     }
 }

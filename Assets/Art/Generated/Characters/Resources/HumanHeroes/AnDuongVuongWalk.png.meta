@@ -1,0 +1,3965 @@
+fileFormatVersion: 2
+guid: 076b626a8680eae47a65c93be4ef3e06
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 599273511465071633
+    second: AnDuongVuongWalk_0
+  - first:
+      213: -2868822507954802988
+    second: AnDuongVuongWalk_1
+  - first:
+      213: -2960934532982389181
+    second: AnDuongVuongWalk_2
+  - first:
+      213: -7711431818569712110
+    second: AnDuongVuongWalk_3
+  - first:
+      213: -5402979454188484052
+    second: AnDuongVuongWalk_4
+  - first:
+      213: -6971424798529975817
+    second: AnDuongVuongWalk_5
+  - first:
+      213: -5657125021717618970
+    second: AnDuongVuongWalk_6
+  - first:
+      213: -665134715608407356
+    second: AnDuongVuongWalk_7
+  - first:
+      213: -1494730023126376288
+    second: AnDuongVuongWalk_8
+  - first:
+      213: -6636986456932474771
+    second: AnDuongVuongWalk_9
+  - first:
+      213: -8643263288824552916
+    second: AnDuongVuongWalk_10
+  - first:
+      213: -6413440403580553630
+    second: AnDuongVuongWalk_11
+  - first:
+      213: 3671772176924161035
+    second: AnDuongVuongWalk_12
+  - first:
+      213: -816510704790586152
+    second: AnDuongVuongWalk_13
+  - first:
+      213: -26595926192293648
+    second: AnDuongVuongWalk_14
+  - first:
+      213: -3814565143432992453
+    second: AnDuongVuongWalk_15
+  - first:
+      213: 1215654593110117311
+    second: AnDuongVuongWalk_16
+  - first:
+      213: -9181034653496343951
+    second: AnDuongVuongWalk_17
+  - first:
+      213: -720781186440973536
+    second: AnDuongVuongWalk_18
+  - first:
+      213: 8992922966711346731
+    second: AnDuongVuongWalk_19
+  - first:
+      213: 6176379725264023108
+    second: AnDuongVuongWalk_20
+  - first:
+      213: 8063483893021489281
+    second: AnDuongVuongWalk_21
+  - first:
+      213: -4144339555293215819
+    second: AnDuongVuongWalk_22
+  - first:
+      213: 5461655273985930351
+    second: AnDuongVuongWalk_23
+  - first:
+      213: -235556070854981325
+    second: AnDuongVuongWalk_24
+  - first:
+      213: -5001952750805685603
+    second: AnDuongVuongWalk_25
+  - first:
+      213: 784557170827729891
+    second: AnDuongVuongWalk_26
+  - first:
+      213: -2085799496712729835
+    second: AnDuongVuongWalk_27
+  - first:
+      213: -4353341916259425370
+    second: AnDuongVuongWalk_28
+  - first:
+      213: 5906647518781886859
+    second: AnDuongVuongWalk_29
+  - first:
+      213: -7025679850077369663
+    second: AnDuongVuongWalk_30
+  - first:
+      213: 4752488733712419572
+    second: AnDuongVuongWalk_31
+  - first:
+      213: -2835140554777559252
+    second: AnDuongVuongWalk_32
+  - first:
+      213: 4700505411262333233
+    second: AnDuongVuongWalk_33
+  - first:
+      213: 8077988689421247011
+    second: AnDuongVuongWalk_34
+  - first:
+      213: -4454616522436157297
+    second: AnDuongVuongWalk_35
+  - first:
+      213: -1624324544694093686
+    second: AnDuongVuongWalk_36
+  - first:
+      213: 5920263467458760707
+    second: AnDuongVuongWalk_37
+  - first:
+      213: 3905564574180062794
+    second: AnDuongVuongWalk_38
+  - first:
+      213: 2773610074227538967
+    second: AnDuongVuongWalk_39
+  - first:
+      213: 5490082367762146475
+    second: AnDuongVuongWalk_40
+  - first:
+      213: 8287153351690184898
+    second: AnDuongVuongWalk_41
+  - first:
+      213: -1885962205349135196
+    second: AnDuongVuongWalk_42
+  - first:
+      213: -2344313505576997782
+    second: AnDuongVuongWalk_43
+  - first:
+      213: 5369019503101750746
+    second: AnDuongVuongWalk_44
+  - first:
+      213: -9041654103720195725
+    second: AnDuongVuongWalk_45
+  - first:
+      213: 5692678297653707634
+    second: AnDuongVuongWalk_46
+  - first:
+      213: 1109594875472256550
+    second: AnDuongVuongWalk_47
+  - first:
+      213: 8937575973505499658
+    second: AnDuongVuongWalk_48
+  - first:
+      213: -60550234640124673
+    second: AnDuongVuongWalk_49
+  - first:
+      213: -5697942032842664392
+    second: AnDuongVuongWalk_50
+  - first:
+      213: 646268172810814043
+    second: AnDuongVuongWalk_51
+  - first:
+      213: 6365787253416966082
+    second: AnDuongVuongWalk_52
+  - first:
+      213: -4502299822215279399
+    second: AnDuongVuongWalk_53
+  - first:
+      213: 6416251128849366815
+    second: AnDuongVuongWalk_54
+  - first:
+      213: -2444818870419452000
+    second: AnDuongVuongWalk_55
+  - first:
+      213: -6101311828531066268
+    second: AnDuongVuongWalk_56
+  - first:
+      213: 378249678832079169
+    second: AnDuongVuongWalk_57
+  - first:
+      213: -2965976349367642701
+    second: AnDuongVuongWalk_58
+  - first:
+      213: -7939326077583012186
+    second: AnDuongVuongWalk_59
+  - first:
+      213: -7145500388878344686
+    second: AnDuongVuongWalk_60
+  - first:
+      213: 1037044169770639574
+    second: AnDuongVuongWalk_61
+  - first:
+      213: 1944690229840409374
+    second: AnDuongVuongWalk_62
+  - first:
+      213: 7115689405766468800
+    second: AnDuongVuongWalk_63
+  - first:
+      213: -3924739018294042893
+    second: AnDuongVuongWalk_64
+  - first:
+      213: -463864062355588383
+    second: AnDuongVuongWalk_65
+  - first:
+      213: 3072102978279407643
+    second: AnDuongVuongWalk_66
+  - first:
+      213: 1953686410203619618
+    second: AnDuongVuongWalk_67
+  - first:
+      213: -3969981086306003223
+    second: AnDuongVuongWalk_68
+  - first:
+      213: 9023735352564119479
+    second: AnDuongVuongWalk_69
+  - first:
+      213: -4670583005146755955
+    second: AnDuongVuongWalk_70
+  - first:
+      213: 412381125814132534
+    second: AnDuongVuongWalk_71
+  - first:
+      213: -1121981824129523414
+    second: AnDuongVuongWalk_72
+  - first:
+      213: -5382299859332540552
+    second: AnDuongVuongWalk_73
+  - first:
+      213: -7036109843689171686
+    second: AnDuongVuongWalk_74
+  - first:
+      213: -9152942902916919376
+    second: AnDuongVuongWalk_75
+  - first:
+      213: 6703094610429125337
+    second: AnDuongVuongWalk_76
+  - first:
+      213: 488630765337873772
+    second: AnDuongVuongWalk_77
+  - first:
+      213: 6072023674705961893
+    second: AnDuongVuongWalk_78
+  - first:
+      213: -1465070290859280142
+    second: AnDuongVuongWalk_79
+  - first:
+      213: -2431745723787192561
+    second: AnDuongVuongWalk_80
+  - first:
+      213: 170683437560955749
+    second: AnDuongVuongWalk_81
+  - first:
+      213: 5313275654372876153
+    second: AnDuongVuongWalk_82
+  - first:
+      213: -9055246036076553654
+    second: AnDuongVuongWalk_83
+  - first:
+      213: -3369646656772250583
+    second: AnDuongVuongWalk_84
+  - first:
+      213: -9139385771985859920
+    second: AnDuongVuongWalk_85
+  - first:
+      213: 4697513927357821685
+    second: AnDuongVuongWalk_86
+  - first:
+      213: 4296428540020733875
+    second: AnDuongVuongWalk_87
+  - first:
+      213: -5468029089495854888
+    second: AnDuongVuongWalk_88
+  - first:
+      213: 4490409441898961426
+    second: AnDuongVuongWalk_89
+  - first:
+      213: 5795463592074627339
+    second: AnDuongVuongWalk_90
+  - first:
+      213: 1418582368888352620
+    second: AnDuongVuongWalk_91
+  - first:
+      213: 8535078731327871992
+    second: AnDuongVuongWalk_92
+  - first:
+      213: 1092292990999303043
+    second: AnDuongVuongWalk_93
+  - first:
+      213: -7311969270691900699
+    second: AnDuongVuongWalk_94
+  - first:
+      213: -9134145152822500277
+    second: AnDuongVuongWalk_95
+  - first:
+      213: 2398637494051309055
+    second: AnDuongVuongWalk_96
+  - first:
+      213: 953971667036668804
+    second: AnDuongVuongWalk_97
+  - first:
+      213: -3748220428601871535
+    second: AnDuongVuongWalk_98
+  - first:
+      213: 3630906977664792286
+    second: AnDuongVuongWalk_99
+  - first:
+      213: -4834483399956156206
+    second: AnDuongVuongWalk_100
+  - first:
+      213: 4746727928431146534
+    second: AnDuongVuongWalk_101
+  - first:
+      213: -2660815092519060455
+    second: AnDuongVuongWalk_102
+  - first:
+      213: 6537045250672963320
+    second: AnDuongVuongWalk_103
+  - first:
+      213: 6887934752697713449
+    second: AnDuongVuongWalk_104
+  - first:
+      213: -7333873255247640310
+    second: AnDuongVuongWalk_105
+  - first:
+      213: 8937466617727446041
+    second: AnDuongVuongWalk_106
+  - first:
+      213: -1005265807580362284
+    second: AnDuongVuongWalk_107
+  - first:
+      213: 437036622209412686
+    second: AnDuongVuongWalk_108
+  - first:
+      213: 677422189708042638
+    second: AnDuongVuongWalk_109
+  - first:
+      213: 5554485432771138116
+    second: AnDuongVuongWalk_110
+  - first:
+      213: -3558021693341692113
+    second: AnDuongVuongWalk_111
+  - first:
+      213: 3489359525862537468
+    second: AnDuongVuongWalk_112
+  - first:
+      213: -4414610647609210787
+    second: AnDuongVuongWalk_113
+  - first:
+      213: -6458627591575649030
+    second: AnDuongVuongWalk_114
+  - first:
+      213: -9057959211707515186
+    second: AnDuongVuongWalk_115
+  - first:
+      213: -2191381633821580583
+    second: AnDuongVuongWalk_116
+  - first:
+      213: -2133894129944921259
+    second: AnDuongVuongWalk_117
+  - first:
+      213: -3955736632345950144
+    second: AnDuongVuongWalk_118
+  - first:
+      213: 1331161608433505431
+    second: AnDuongVuongWalk_119
+  - first:
+      213: -5884493892970331957
+    second: AnDuongVuongWalk_120
+  - first:
+      213: 414273586294569111
+    second: AnDuongVuongWalk_121
+  - first:
+      213: 6902910246411046153
+    second: AnDuongVuongWalk_122
+  - first:
+      213: 4252329791487672245
+    second: AnDuongVuongWalk_123
+  - first:
+      213: 6529326027082719961
+    second: AnDuongVuongWalk_124
+  - first:
+      213: -3592651571774977776
+    second: AnDuongVuongWalk_125
+  - first:
+      213: 7162371427615001445
+    second: AnDuongVuongWalk_126
+  - first:
+      213: -7017123829088500536
+    second: AnDuongVuongWalk_127
+  - first:
+      213: 3592658468577075173
+    second: AnDuongVuongWalk_128
+  - first:
+      213: -6514236644544970040
+    second: AnDuongVuongWalk_129
+  - first:
+      213: 2774072248898032978
+    second: AnDuongVuongWalk_130
+  - first:
+      213: -1358185058386717515
+    second: AnDuongVuongWalk_131
+  - first:
+      213: -7055897634892081172
+    second: AnDuongVuongWalk_132
+  - first:
+      213: -8142225033329997680
+    second: AnDuongVuongWalk_133
+  - first:
+      213: -2854014066816773321
+    second: AnDuongVuongWalk_134
+  - first:
+      213: -3888653500065142525
+    second: AnDuongVuongWalk_135
+  - first:
+      213: 2154096618742717761
+    second: AnDuongVuongWalk_136
+  - first:
+      213: 3861938308213788786
+    second: AnDuongVuongWalk_137
+  - first:
+      213: -3416138686152314635
+    second: AnDuongVuongWalk_138
+  - first:
+      213: -1037916627691917349
+    second: AnDuongVuongWalk_139
+  - first:
+      213: -8468928973915659391
+    second: AnDuongVuongWalk_140
+  - first:
+      213: -4891031474784770494
+    second: AnDuongVuongWalk_141
+  - first:
+      213: -3687520463407706951
+    second: AnDuongVuongWalk_142
+  - first:
+      213: -3933764785171357192
+    second: AnDuongVuongWalk_143
+  - first:
+      213: -7632927676882638285
+    second: AnDuongVuongWalk_144
+  - first:
+      213: 1410107143263312816
+    second: AnDuongVuongWalk_145
+  - first:
+      213: 776731333988987193
+    second: AnDuongVuongWalk_146
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_0
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 882
+        width: 47
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1143d26651c015800800000000000000
+      internalID: 599273511465071633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_1
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 882
+        width: 48
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4de65b1f025ef28d0800000000000000
+      internalID: -2868822507954802988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_2
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 882
+        width: 48
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 346c56edab5a8e6d0800000000000000
+      internalID: -2960934532982389181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_3
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 882
+        width: 48
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21ef1803e9d7bf490800000000000000
+      internalID: -7711431818569712110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_4
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 882
+        width: 48
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2a8c5800d2c405b0800000000000000
+      internalID: -5402979454188484052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_5
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 883
+        width: 48
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f98549f416804f90800000000000000
+      internalID: -6971424798529975817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_6
+      rect:
+        serializedVersion: 2
+        x: 601
+        y: 883
+        width: 48
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ee1c86f3cadd71b0800000000000000
+      internalID: -5657125021717618970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_7
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 883
+        width: 48
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c2616c0087f4c6f0800000000000000
+      internalID: -665134715608407356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_8
+      rect:
+        serializedVersion: 2
+        x: 793
+        y: 883
+        width: 47
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a0e070a6f6a14be0800000000000000
+      internalID: -1494730023126376288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_9
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 883
+        width: 48
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d60267f4bffa4e3a0800000000000000
+      internalID: -6636986456932474771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_10
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 883
+        width: 48
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c22207135d5fc0880800000000000000
+      internalID: -8643263288824552916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_11
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 883
+        width: 48
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 266717ccee1eef6a0800000000000000
+      internalID: -6413440403580553630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_12
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 883
+        width: 48
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b043abd4751c4f230800000000000000
+      internalID: 3671772176924161035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_13
+      rect:
+        serializedVersion: 2
+        x: 1272
+        y: 884
+        width: 48
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dc37ad07db2ba4f0800000000000000
+      internalID: -816510704790586152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_14
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 883
+        width: 48
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f8f5d2652381aff0800000000000000
+      internalID: -26595926192293648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_15
+      rect:
+        serializedVersion: 2
+        x: 1464
+        y: 882
+        width: 48
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b39e6156631ff0bc0800000000000000
+      internalID: -3814565143432992453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_16
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 786
+        width: 51
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbb86ef596fded010800000000000000
+      internalID: 1215654593110117311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_17
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 786
+        width: 52
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1728cc730a9669080800000000000000
+      internalID: -9181034653496343951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_18
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 786
+        width: 52
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 023b66d64554ff5f0800000000000000
+      internalID: -720781186440973536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_19
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 786
+        width: 52
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b26284baac74dcc70800000000000000
+      internalID: 8992922966711346731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_20
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 786
+        width: 52
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44e6942e2a8e6b550800000000000000
+      internalID: 6176379725264023108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_21
+      rect:
+        serializedVersion: 2
+        x: 509
+        y: 786
+        width: 52
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18831a7e0ef37ef60800000000000000
+      internalID: 8063483893021489281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_22
+      rect:
+        serializedVersion: 2
+        x: 605
+        y: 786
+        width: 52
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b3c522d1295c76c0800000000000000
+      internalID: -4144339555293215819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_23
+      rect:
+        serializedVersion: 2
+        x: 701
+        y: 786
+        width: 52
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f64f19bd882bbcb40800000000000000
+      internalID: 5461655273985930351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_24
+      rect:
+        serializedVersion: 2
+        x: 797
+        y: 786
+        width: 51
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 339800860032bbcf0800000000000000
+      internalID: -235556070854981325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_25
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 786
+        width: 52
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9a60f0897e759ab0800000000000000
+      internalID: -5001952750805685603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_26
+      rect:
+        serializedVersion: 2
+        x: 988
+        y: 786
+        width: 52
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3eb1c21179e43ea00800000000000000
+      internalID: 784557170827729891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_27
+      rect:
+        serializedVersion: 2
+        x: 1084
+        y: 786
+        width: 52
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51bcfb5a860cd03e0800000000000000
+      internalID: -2085799496712729835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_28
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 787
+        width: 52
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a3e9879792d593c0800000000000000
+      internalID: -4353341916259425370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_29
+      rect:
+        serializedVersion: 2
+        x: 1276
+        y: 787
+        width: 52
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b81df62af90a8f150800000000000000
+      internalID: 5906647518781886859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_30
+      rect:
+        serializedVersion: 2
+        x: 1372
+        y: 787
+        width: 52
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cac4866665cf7e90800000000000000
+      internalID: -7025679850077369663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_31
+      rect:
+        serializedVersion: 2
+        x: 1468
+        y: 786
+        width: 52
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fa89f3d25b34f140800000000000000
+      internalID: 4752488733712419572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_32
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 692
+        width: 47
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2ffd28cfae87a8d0800000000000000
+      internalID: -2835140554777559252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_33
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 692
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 131c71764cc8b3140800000000000000
+      internalID: 4700505411262333233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_34
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 692
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 322a39cf9e7ca1070800000000000000
+      internalID: 8077988689421247011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_35
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 692
+        width: 48
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f806b99dfd50e22c0800000000000000
+      internalID: -4454616522436157297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_36
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 692
+        width: 48
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a887f81ce6d3579e0800000000000000
+      internalID: -1624324544694093686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_37
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 693
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3001a9ab140092250800000000000000
+      internalID: 5920263467458760707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_38
+      rect:
+        serializedVersion: 2
+        x: 601
+        y: 692
+        width: 48
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a463a53a94a533630800000000000000
+      internalID: 3905564574180062794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_39
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 691
+        width: 48
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71cf6c3daa7dd7620800000000000000
+      internalID: 2773610074227538967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_40
+      rect:
+        serializedVersion: 2
+        x: 793
+        y: 691
+        width: 47
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba4291663d0b03c40800000000000000
+      internalID: 5490082367762146475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_41
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 691
+        width: 48
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c86eaee012e10370800000000000000
+      internalID: 8287153351690184898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_42
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 691
+        width: 48
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ac3a52dd57b3d5e0800000000000000
+      internalID: -1885962205349135196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_43
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 691
+        width: 48
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6caee19943577fd0800000000000000
+      internalID: -2344313505576997782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_44
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 691
+        width: 48
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: add2682bac6928a40800000000000000
+      internalID: 5369019503101750746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_45
+      rect:
+        serializedVersion: 2
+        x: 1272
+        y: 692
+        width: 48
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3790ec55f77958280800000000000000
+      internalID: -9041654103720195725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_46
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 692
+        width: 48
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 273893820c4700f40800000000000000
+      internalID: 5692678297653707634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_47
+      rect:
+        serializedVersion: 2
+        x: 1464
+        y: 692
+        width: 48
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62e1e1d09a2166f00800000000000000
+      internalID: 1109594875472256550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_48
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 594
+        width: 47
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a028cdd9ef5a80c70800000000000000
+      internalID: 8937575973505499658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_49
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 594
+        width: 48
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff47535e1e1e82ff0800000000000000
+      internalID: -60550234640124673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_50
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 594
+        width: 48
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83655adf8e7dce0b0800000000000000
+      internalID: -5697942032842664392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_51
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 595
+        width: 48
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b528706aa7108f800800000000000000
+      internalID: 646268172810814043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_52
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 595
+        width: 48
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c7b0a397c1d75850800000000000000
+      internalID: 6365787253416966082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_53
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 596
+        width: 48
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dccd887a2e9481c0800000000000000
+      internalID: -4502299822215279399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_54
+      rect:
+        serializedVersion: 2
+        x: 601
+        y: 596
+        width: 48
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1ff3cc286a1b0950800000000000000
+      internalID: 6416251128849366815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_55
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 596
+        width: 48
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0af0a78c032421ed0800000000000000
+      internalID: -2444818870419452000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_56
+      rect:
+        serializedVersion: 2
+        x: 793
+        y: 595
+        width: 47
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46a4484d739c35ba0800000000000000
+      internalID: -6101311828531066268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_57
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 595
+        width: 48
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 141113f2410df3500800000000000000
+      internalID: 378249678832079169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_58
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 595
+        width: 48
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b55bb3893cb6d6d0800000000000000
+      internalID: -2965976349367642701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_59
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 596
+        width: 48
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ae4bad2ff8d1d190800000000000000
+      internalID: -7939326077583012186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_60
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 596
+        width: 48
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21e9d7a314516dc90800000000000000
+      internalID: -7145500388878344686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_61
+      rect:
+        serializedVersion: 2
+        x: 1272
+        y: 597
+        width: 48
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d0a19b8d22546e00800000000000000
+      internalID: 1037044169770639574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_62
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 596
+        width: 48
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e137fcbe57decfa10800000000000000
+      internalID: 1944690229840409374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_63
+      rect:
+        serializedVersion: 2
+        x: 1464
+        y: 595
+        width: 48
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c488b260d100c260800000000000000
+      internalID: 7115689405766468800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_64
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 498
+        width: 51
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fed77238a68889c0800000000000000
+      internalID: -3924739018294042893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_65
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 498
+        width: 52
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1eab93bc7160099f0800000000000000
+      internalID: -463864062355588383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_66
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 498
+        width: 52
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1083cdc16d42aa20800000000000000
+      internalID: 3072102978279407643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_67
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 498
+        width: 52
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 221e1b26073ec1b10800000000000000
+      internalID: 1953686410203619618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_68
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 498
+        width: 52
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e616b16c3bc7e8c0800000000000000
+      internalID: -3969981086306003223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_69
+      rect:
+        serializedVersion: 2
+        x: 509
+        y: 498
+        width: 52
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b7f7bc4e7fba3d70800000000000000
+      internalID: 9023735352564119479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_70
+      rect:
+        serializedVersion: 2
+        x: 605
+        y: 498
+        width: 52
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8c404ca081ce2fb0800000000000000
+      internalID: -4670583005146755955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_71
+      rect:
+        serializedVersion: 2
+        x: 701
+        y: 498
+        width: 52
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63f1a34f27219b500800000000000000
+      internalID: 412381125814132534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_72
+      rect:
+        serializedVersion: 2
+        x: 797
+        y: 498
+        width: 51
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a21a058b97bed60f0800000000000000
+      internalID: -1121981824129523414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_73
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 498
+        width: 52
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87759d96bca3e45b0800000000000000
+      internalID: -5382299859332540552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_74
+      rect:
+        serializedVersion: 2
+        x: 988
+        y: 498
+        width: 52
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1517464067ba5e90800000000000000
+      internalID: -7036109843689171686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_75
+      rect:
+        serializedVersion: 2
+        x: 1084
+        y: 499
+        width: 52
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bf44369ce63af080800000000000000
+      internalID: -9152942902916919376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_76
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 499
+        width: 52
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d2a67e980d260d50800000000000000
+      internalID: 6703094610429125337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_77
+      rect:
+        serializedVersion: 2
+        x: 1276
+        y: 499
+        width: 52
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6d8a4a9717f7c600800000000000000
+      internalID: 488630765337873772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_78
+      rect:
+        serializedVersion: 2
+        x: 1372
+        y: 499
+        width: 52
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a36c967c59244450800000000000000
+      internalID: 6072023674705961893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_79
+      rect:
+        serializedVersion: 2
+        x: 1468
+        y: 499
+        width: 52
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f8ba5e25560babe0800000000000000
+      internalID: -1465070290859280142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_80
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 404
+        width: 47
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f07d69de524b04ed0800000000000000
+      internalID: -2431745723787192561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_81
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 404
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5630dd0aea36e5200800000000000000
+      internalID: 170683437560955749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_82
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 404
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97f50a48e0c8cb940800000000000000
+      internalID: 5313275654372876153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_83
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 405
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4a94e9f4bd455280800000000000000
+      internalID: -9055246036076553654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_84
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 405
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 924e184083c9c31d0800000000000000
+      internalID: -3369646656772250583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_85
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 406
+        width: 48
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ba068b10116a2180800000000000000
+      internalID: -9139385771985859920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_86
+      rect:
+        serializedVersion: 2
+        x: 601
+        y: 405
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f2fc97470ce03140800000000000000
+      internalID: 4697513927357821685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_87
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 404
+        width: 48
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b739c26efaff9b30800000000000000
+      internalID: 4296428540020733875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_88
+      rect:
+        serializedVersion: 2
+        x: 793
+        y: 403
+        width: 47
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d0d8139388ad14b0800000000000000
+      internalID: -5468029089495854888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_89
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 403
+        width: 48
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21a9270a893215e30800000000000000
+      internalID: 4490409441898961426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_90
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 403
+        width: 48
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b09415a6e6f9d6050800000000000000
+      internalID: 5795463592074627339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_91
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 404
+        width: 48
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6fe8360621dfa310800000000000000
+      internalID: 1418582368888352620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_92
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 404
+        width: 48
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fb1ac6a2e0b27670800000000000000
+      internalID: 8535078731327871992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_93
+      rect:
+        serializedVersion: 2
+        x: 1272
+        y: 405
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 383992720ba982f00800000000000000
+      internalID: 1092292990999303043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_94
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 405
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e256d350baa68a90800000000000000
+      internalID: -7311969270691900699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_95
+      rect:
+        serializedVersion: 2
+        x: 1464
+        y: 405
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b44a827d06ffc3180800000000000000
+      internalID: -9134145152822500277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_96
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 306
+        width: 47
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff58cd1a71ca94120800000000000000
+      internalID: 2398637494051309055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_97
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 306
+        width: 48
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48302834d203d3d00800000000000000
+      internalID: 953971667036668804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_98
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 307
+        width: 48
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 153b25d0165abfbc0800000000000000
+      internalID: -3748220428601871535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_99
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 308
+        width: 48
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed67238a8a2936230800000000000000
+      internalID: 3630906977664792286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_100
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 308
+        width: 48
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d0371146f678ecb0800000000000000
+      internalID: -4834483399956156206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_101
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 309
+        width: 48
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6267093d6e3cfd140800000000000000
+      internalID: 4746727928431146534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_102
+      rect:
+        serializedVersion: 2
+        x: 601
+        y: 310
+        width: 48
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91c376d55c2e21bd0800000000000000
+      internalID: -2660815092519060455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_103
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 308
+        width: 48
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fe240f450048ba50800000000000000
+      internalID: 6537045250672963320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_104
+      rect:
+        serializedVersion: 2
+        x: 793
+        y: 307
+        width: 47
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9238d9ae92cd69f50800000000000000
+      internalID: 6887934752697713449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_105
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 307
+        width: 48
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a090a318129d83a90800000000000000
+      internalID: -7333873255247640310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_106
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 308
+        width: 48
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91c6e8d3982480c70800000000000000
+      internalID: 8937466617727446041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_107
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 309
+        width: 48
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d9835af2149c02f0800000000000000
+      internalID: -1005265807580362284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_108
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 309
+        width: 48
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4ee0ac0e7aa01600800000000000000
+      internalID: 437036622209412686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_109
+      rect:
+        serializedVersion: 2
+        x: 1272
+        y: 310
+        width: 48
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e81e38474efa66900800000000000000
+      internalID: 677422189708042638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_110
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 310
+        width: 48
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 442d76a721f751d40800000000000000
+      internalID: 5554485432771138116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_111
+      rect:
+        serializedVersion: 2
+        x: 1464
+        y: 307
+        width: 48
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2f0c310f1e5f9ec0800000000000000
+      internalID: -3558021693341692113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_112
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 210
+        width: 51
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf879a85002bc6030800000000000000
+      internalID: 3489359525862537468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_113
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 210
+        width: 52
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d58889f61072cb2c0800000000000000
+      internalID: -4414610647609210787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_114
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 210
+        width: 52
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af4c89bbc685e56a0800000000000000
+      internalID: -6458627591575649030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_115
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 210
+        width: 52
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ece323c861aab4280800000000000000
+      internalID: -9057959211707515186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_116
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 210
+        width: 52
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d2efb4b306a691e0800000000000000
+      internalID: -2191381633821580583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_117
+      rect:
+        serializedVersion: 2
+        x: 509
+        y: 210
+        width: 52
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55b775c3892e262e0800000000000000
+      internalID: -2133894129944921259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_118
+      rect:
+        serializedVersion: 2
+        x: 605
+        y: 210
+        width: 52
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0480504cd766a19c0800000000000000
+      internalID: -3955736632345950144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_119
+      rect:
+        serializedVersion: 2
+        x: 701
+        y: 210
+        width: 52
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79411591e6c397210800000000000000
+      internalID: 1331161608433505431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_120
+      rect:
+        serializedVersion: 2
+        x: 797
+        y: 210
+        width: 51
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc04c825bf3165ea0800000000000000
+      internalID: -5884493892970331957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_121
+      rect:
+        serializedVersion: 2
+        x: 891
+        y: 210
+        width: 53
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7983aeeb1abcfb500800000000000000
+      internalID: 414273586294569111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_122
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 210
+        width: 56
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90d0cb1cb401ccf50800000000000000
+      internalID: 6902910246411046153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_123
+      rect:
+        serializedVersion: 2
+        x: 1083
+        y: 211
+        width: 53
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bffe616a6f430b30800000000000000
+      internalID: 4252329791487672245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_124
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 211
+        width: 52
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d26af28d63dc9a50800000000000000
+      internalID: 6529326027082719961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_125
+      rect:
+        serializedVersion: 2
+        x: 1276
+        y: 211
+        width: 52
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0198a9e1e66542ec0800000000000000
+      internalID: -3592651571774977776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_126
+      rect:
+        serializedVersion: 2
+        x: 1372
+        y: 211
+        width: 52
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56b46649ddad56360800000000000000
+      internalID: 7162371427615001445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_127
+      rect:
+        serializedVersion: 2
+        x: 1468
+        y: 211
+        width: 52
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c440464e0b2e9e90800000000000000
+      internalID: -7017123829088500536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_128
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 116
+        width: 47
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5efd5daa7dfabd130800000000000000
+      internalID: 3592658468577075173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_129
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 116
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c280132948c895a0800000000000000
+      internalID: -6514236644544970040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_130
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 117
+        width: 48
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25516d0430c7f7620800000000000000
+      internalID: 2774072248898032978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_131
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 118
+        width: 48
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b4dd97a2e1c62de0800000000000000
+      internalID: -1358185058386717515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_132
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 118
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce71dbc1c7a641e90800000000000000
+      internalID: -7055897634892081172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_133
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 119
+        width: 48
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0988217b871010f80800000000000000
+      internalID: -8142225033329997680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_134
+      rect:
+        serializedVersion: 2
+        x: 601
+        y: 119
+        width: 48
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7331b63d3518468d0800000000000000
+      internalID: -2854014066816773321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_135
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 116
+        width: 48
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 309a902ae3ab80ac0800000000000000
+      internalID: -3888653500065142525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_136
+      rect:
+        serializedVersion: 2
+        x: 793
+        y: 115
+        width: 47
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14d970c3673e4ed10800000000000000
+      internalID: 2154096618742717761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_137
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 115
+        width: 48
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2705e8d0e6c589530800000000000000
+      internalID: 3861938308213788786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_138
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 116
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f0fb64e6ff6790d0800000000000000
+      internalID: -3416138686152314635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_139
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 117
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdfa3f383549891f0800000000000000
+      internalID: -1037916627691917349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_140
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 117
+        width: 48
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1836eb1f7f1587a80800000000000000
+      internalID: -8468928973915659391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_141
+      rect:
+        serializedVersion: 2
+        x: 1272
+        y: 118
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 246e23899c09f1cb0800000000000000
+      internalID: -4891031474784770494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_142
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 119
+        width: 48
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bc89940dab43dcc0800000000000000
+      internalID: -3687520463407706951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_143
+      rect:
+        serializedVersion: 2
+        x: 1464
+        y: 117
+        width: 48
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f1abe515c57869c0800000000000000
+      internalID: -3933764785171357192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_144
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 18
+        width: 47
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33aa92708b4621690800000000000000
+      internalID: -7632927676882638285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_145
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 18
+        width: 51
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bb5379c9f4b19310800000000000000
+      internalID: 1410107143263312816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongWalk_146
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 19
+        width: 47
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9313450780187ca00800000000000000
+      internalID: 776731333988987193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      AnDuongVuongWalk_0: 599273511465071633
+      AnDuongVuongWalk_1: -2868822507954802988
+      AnDuongVuongWalk_10: -8643263288824552916
+      AnDuongVuongWalk_100: -4834483399956156206
+      AnDuongVuongWalk_101: 4746727928431146534
+      AnDuongVuongWalk_102: -2660815092519060455
+      AnDuongVuongWalk_103: 6537045250672963320
+      AnDuongVuongWalk_104: 6887934752697713449
+      AnDuongVuongWalk_105: -7333873255247640310
+      AnDuongVuongWalk_106: 8937466617727446041
+      AnDuongVuongWalk_107: -1005265807580362284
+      AnDuongVuongWalk_108: 437036622209412686
+      AnDuongVuongWalk_109: 677422189708042638
+      AnDuongVuongWalk_11: -6413440403580553630
+      AnDuongVuongWalk_110: 5554485432771138116
+      AnDuongVuongWalk_111: -3558021693341692113
+      AnDuongVuongWalk_112: 3489359525862537468
+      AnDuongVuongWalk_113: -4414610647609210787
+      AnDuongVuongWalk_114: -6458627591575649030
+      AnDuongVuongWalk_115: -9057959211707515186
+      AnDuongVuongWalk_116: -2191381633821580583
+      AnDuongVuongWalk_117: -2133894129944921259
+      AnDuongVuongWalk_118: -3955736632345950144
+      AnDuongVuongWalk_119: 1331161608433505431
+      AnDuongVuongWalk_12: 3671772176924161035
+      AnDuongVuongWalk_120: -5884493892970331957
+      AnDuongVuongWalk_121: 414273586294569111
+      AnDuongVuongWalk_122: 6902910246411046153
+      AnDuongVuongWalk_123: 4252329791487672245
+      AnDuongVuongWalk_124: 6529326027082719961
+      AnDuongVuongWalk_125: -3592651571774977776
+      AnDuongVuongWalk_126: 7162371427615001445
+      AnDuongVuongWalk_127: -7017123829088500536
+      AnDuongVuongWalk_128: 3592658468577075173
+      AnDuongVuongWalk_129: -6514236644544970040
+      AnDuongVuongWalk_13: -816510704790586152
+      AnDuongVuongWalk_130: 2774072248898032978
+      AnDuongVuongWalk_131: -1358185058386717515
+      AnDuongVuongWalk_132: -7055897634892081172
+      AnDuongVuongWalk_133: -8142225033329997680
+      AnDuongVuongWalk_134: -2854014066816773321
+      AnDuongVuongWalk_135: -3888653500065142525
+      AnDuongVuongWalk_136: 2154096618742717761
+      AnDuongVuongWalk_137: 3861938308213788786
+      AnDuongVuongWalk_138: -3416138686152314635
+      AnDuongVuongWalk_139: -1037916627691917349
+      AnDuongVuongWalk_14: -26595926192293648
+      AnDuongVuongWalk_140: -8468928973915659391
+      AnDuongVuongWalk_141: -4891031474784770494
+      AnDuongVuongWalk_142: -3687520463407706951
+      AnDuongVuongWalk_143: -3933764785171357192
+      AnDuongVuongWalk_144: -7632927676882638285
+      AnDuongVuongWalk_145: 1410107143263312816
+      AnDuongVuongWalk_146: 776731333988987193
+      AnDuongVuongWalk_15: -3814565143432992453
+      AnDuongVuongWalk_16: 1215654593110117311
+      AnDuongVuongWalk_17: -9181034653496343951
+      AnDuongVuongWalk_18: -720781186440973536
+      AnDuongVuongWalk_19: 8992922966711346731
+      AnDuongVuongWalk_2: -2960934532982389181
+      AnDuongVuongWalk_20: 6176379725264023108
+      AnDuongVuongWalk_21: 8063483893021489281
+      AnDuongVuongWalk_22: -4144339555293215819
+      AnDuongVuongWalk_23: 5461655273985930351
+      AnDuongVuongWalk_24: -235556070854981325
+      AnDuongVuongWalk_25: -5001952750805685603
+      AnDuongVuongWalk_26: 784557170827729891
+      AnDuongVuongWalk_27: -2085799496712729835
+      AnDuongVuongWalk_28: -4353341916259425370
+      AnDuongVuongWalk_29: 5906647518781886859
+      AnDuongVuongWalk_3: -7711431818569712110
+      AnDuongVuongWalk_30: -7025679850077369663
+      AnDuongVuongWalk_31: 4752488733712419572
+      AnDuongVuongWalk_32: -2835140554777559252
+      AnDuongVuongWalk_33: 4700505411262333233
+      AnDuongVuongWalk_34: 8077988689421247011
+      AnDuongVuongWalk_35: -4454616522436157297
+      AnDuongVuongWalk_36: -1624324544694093686
+      AnDuongVuongWalk_37: 5920263467458760707
+      AnDuongVuongWalk_38: 3905564574180062794
+      AnDuongVuongWalk_39: 2773610074227538967
+      AnDuongVuongWalk_4: -5402979454188484052
+      AnDuongVuongWalk_40: 5490082367762146475
+      AnDuongVuongWalk_41: 8287153351690184898
+      AnDuongVuongWalk_42: -1885962205349135196
+      AnDuongVuongWalk_43: -2344313505576997782
+      AnDuongVuongWalk_44: 5369019503101750746
+      AnDuongVuongWalk_45: -9041654103720195725
+      AnDuongVuongWalk_46: 5692678297653707634
+      AnDuongVuongWalk_47: 1109594875472256550
+      AnDuongVuongWalk_48: 8937575973505499658
+      AnDuongVuongWalk_49: -60550234640124673
+      AnDuongVuongWalk_5: -6971424798529975817
+      AnDuongVuongWalk_50: -5697942032842664392
+      AnDuongVuongWalk_51: 646268172810814043
+      AnDuongVuongWalk_52: 6365787253416966082
+      AnDuongVuongWalk_53: -4502299822215279399
+      AnDuongVuongWalk_54: 6416251128849366815
+      AnDuongVuongWalk_55: -2444818870419452000
+      AnDuongVuongWalk_56: -6101311828531066268
+      AnDuongVuongWalk_57: 378249678832079169
+      AnDuongVuongWalk_58: -2965976349367642701
+      AnDuongVuongWalk_59: -7939326077583012186
+      AnDuongVuongWalk_6: -5657125021717618970
+      AnDuongVuongWalk_60: -7145500388878344686
+      AnDuongVuongWalk_61: 1037044169770639574
+      AnDuongVuongWalk_62: 1944690229840409374
+      AnDuongVuongWalk_63: 7115689405766468800
+      AnDuongVuongWalk_64: -3924739018294042893
+      AnDuongVuongWalk_65: -463864062355588383
+      AnDuongVuongWalk_66: 3072102978279407643
+      AnDuongVuongWalk_67: 1953686410203619618
+      AnDuongVuongWalk_68: -3969981086306003223
+      AnDuongVuongWalk_69: 9023735352564119479
+      AnDuongVuongWalk_7: -665134715608407356
+      AnDuongVuongWalk_70: -4670583005146755955
+      AnDuongVuongWalk_71: 412381125814132534
+      AnDuongVuongWalk_72: -1121981824129523414
+      AnDuongVuongWalk_73: -5382299859332540552
+      AnDuongVuongWalk_74: -7036109843689171686
+      AnDuongVuongWalk_75: -9152942902916919376
+      AnDuongVuongWalk_76: 6703094610429125337
+      AnDuongVuongWalk_77: 488630765337873772
+      AnDuongVuongWalk_78: 6072023674705961893
+      AnDuongVuongWalk_79: -1465070290859280142
+      AnDuongVuongWalk_8: -1494730023126376288
+      AnDuongVuongWalk_80: -2431745723787192561
+      AnDuongVuongWalk_81: 170683437560955749
+      AnDuongVuongWalk_82: 5313275654372876153
+      AnDuongVuongWalk_83: -9055246036076553654
+      AnDuongVuongWalk_84: -3369646656772250583
+      AnDuongVuongWalk_85: -9139385771985859920
+      AnDuongVuongWalk_86: 4697513927357821685
+      AnDuongVuongWalk_87: 4296428540020733875
+      AnDuongVuongWalk_88: -5468029089495854888
+      AnDuongVuongWalk_89: 4490409441898961426
+      AnDuongVuongWalk_9: -6636986456932474771
+      AnDuongVuongWalk_90: 5795463592074627339
+      AnDuongVuongWalk_91: 1418582368888352620
+      AnDuongVuongWalk_92: 8535078731327871992
+      AnDuongVuongWalk_93: 1092292990999303043
+      AnDuongVuongWalk_94: -7311969270691900699
+      AnDuongVuongWalk_95: -9134145152822500277
+      AnDuongVuongWalk_96: 2398637494051309055
+      AnDuongVuongWalk_97: 953971667036668804
+      AnDuongVuongWalk_98: -3748220428601871535
+      AnDuongVuongWalk_99: 3630906977664792286
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

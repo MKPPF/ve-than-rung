@@ -86,6 +86,7 @@ namespace TopDownGame.Enemies
                 basicAttackWindup, basicAttackActive, basicAttackRecovery);
             yield return new WaitForSeconds(basicAttackWindup);
 
+            PlayAttackCue();
             if (Target != null &&
                 Vector2.Distance(transform.position, Target.position) <= AttackRange + 0.25f)
             {
@@ -138,6 +139,7 @@ namespace TopDownGame.Enemies
             yield return new WaitForSeconds(launchWindup);
             Movement.AddImpulse(direction * Mathf.Max(5f, MoveSpeed * 2.2f));
             yield return new WaitForSeconds(flightDuration);
+            PlayAttackCue(position: landingPoint);
             EnemyCombatVfx.Burst(landingPoint, radius,
                 new Color(0.32f, 1f, 0.28f, 0.8f));
             DamagePlayerInRadius(landingPoint, radius, Damage * 1.35f, 2.8f);
@@ -153,6 +155,7 @@ namespace TopDownGame.Enemies
             yield return new WaitForSeconds(windup);
             Movement.AddImpulse(direction * 8f);
             yield return new WaitForSeconds(0.16f);
+            PlayAttackCue();
             EnemyCombatVfx.Burst(transform.position, 0.95f,
                 new Color(1f, 0.66f, 0.16f, 0.75f), 0.22f);
             DamagePlayerInRadius(transform.position, 1.05f,
@@ -168,6 +171,7 @@ namespace TopDownGame.Enemies
             CharacterAnimator?.PlaySkillPhased(direction, windup,
                 0.12f, 0.22f, new Color(1f, 0.22f, 0.08f));
             yield return new WaitForSeconds(windup);
+            PlayAttackCue();
             EnemyCombatVfx.Burst(transform.position, radius,
                 new Color(1f, 0.24f, 0.06f, 0.86f), 0.38f);
             DamagePlayerInRadius(transform.position, radius,
@@ -182,6 +186,7 @@ namespace TopDownGame.Enemies
             CharacterAnimator?.PlaySkillPhased(direction, windup,
                 0.1f, 0.18f, new Color(1f, 0.3f, 0.1f));
             yield return new WaitForSeconds(windup);
+            PlayAttackCue();
             EnemyCombatVfx.Burst(transform.position, 1.35f,
                 new Color(1f, 0.28f, 0.08f, 0.8f));
             DamagePlayerInRadius(transform.position, 1.35f,

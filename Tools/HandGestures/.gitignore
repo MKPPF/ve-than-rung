@@ -1,6 +1,7 @@
 .venv/
 __pycache__/
 data/
-models/
+models/*
+!models/gesture_mlp.npz
 reports/
 *.pyc

@@ -12,11 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9dbfe5dca56f89e4aa59194f4303fa7c, type: 3}
   m_Name: Enemy_Elite
   m_EditorClassIdentifier: TopDownGame.Runtime::TopDownGame.Audio.AudioCue
-  clips: []
+  clips:
+  - {fileID: 8300000, guid: 33ce427add9e9b1cab84049f73fdd4be, type: 3}
   bus: 2
-  volume: 1
-  pitchRange: {x: 0.96, y: 1.04}
-  maxConcurrent: 3
+  volume: 0.3
+  pitchRange: {x: 0.95, y: 1.05}
+  maxConcurrent: 1
   spatial: 1
-  minimumDistance: 1.5
-  maximumDistance: 14
+  minimumDistance: 3
+  maximumDistance: 13

@@ -9,6 +9,8 @@ namespace TopDownGame.Enemies
     /// </summary>
     public sealed class ForestAttackVisual : MonoBehaviour
     {
+        internal const float RainFallStart = 0.64f;
+
         private LineRenderer outline;
         private Material material;
         private Transform[] arrows;
@@ -101,10 +103,10 @@ namespace TopDownGame.Enemies
             UpdateColors(progress);
             if (rain)
             {
-                float fall = Mathf.Clamp01((progress - 0.64f) / 0.36f);
+                float fall = Mathf.Clamp01((progress - RainFallStart) / (1f - RainFallStart));
                 for (int i = 0; i < arrows.Length; i++)
                 {
-                    arrows[i].gameObject.SetActive(progress > 0.64f);
+                    arrows[i].gameObject.SetActive(progress >= RainFallStart);
                     arrows[i].localPosition = landings[i] + new Vector2((1 - fall) * 0.5f, (1 - fall) * 3f);
                 }
             }

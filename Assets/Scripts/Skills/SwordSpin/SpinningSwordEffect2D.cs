@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TopDownGame.Audio;
 using TopDownGame.Combat;
 using TopDownGame.Core;
 using UnityEngine;
@@ -84,7 +85,10 @@ namespace TopDownGame.Skills
             while (elapsed >= nextDamageTime && nextDamageTime < duration-0.0001f)
             {
                 var combat=skillCenter.GetComponent<TopDownGame.Player.PlayerCombat>();
-                combo?.Pulse(beatIndex,damageInterval,combat!=null ? combat.AimDirection : Vector2.right);
+                if (combo != null)
+                    combo.Pulse(beatIndex, damageInterval, combat != null ? combat.AimDirection : Vector2.right);
+                else
+                    GameAudioManager.PlayCue("Player_SwordSwing", CenterPosition);
                 DealAreaDamage();
                 beatIndex++;
                 nextDamageTime += damageInterval;
@@ -185,6 +189,7 @@ namespace TopDownGame.Skills
             Collider2D[] hits = Physics2D.OverlapCircleAll(
                 transform.position, attackRadius, enemyLayers);
             hitThisTick.Clear();
+            bool firstContact = true;
 
             foreach (Collider2D hit in hits)
             {
@@ -212,8 +217,15 @@ namespace TopDownGame.Skills
                 target.TakeDamage(new DamageInfo(damagePerHit, damageSource,
                     hit.ClosestPoint(transform.position), direction, 1.2f,
                     false, true));
-                if(combo!=null) combo.Contact(hit.ClosestPoint(transform.position));
-                else SkillEffect.SpawnBurst(hit.transform.position, effectColor, 0.42f, 0.12f);
+                Vector2 contact = hit.ClosestPoint(transform.position);
+                if (combo != null)
+                    combo.Contact(contact);
+                else
+                {
+                    if (firstContact) GameAudioManager.PlayCue("Player_MeleeImpact", contact);
+                    SkillEffect.SpawnBurst(hit.transform.position, effectColor, 0.42f, 0.12f);
+                }
+                firstContact = false;
             }
         }
 

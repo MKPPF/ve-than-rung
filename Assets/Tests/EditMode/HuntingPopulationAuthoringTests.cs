@@ -32,7 +32,8 @@ namespace TopDownGame.Tests.EditMode
                 Assert.That(new SerializedObject(manager.GetComponent<EnemySpawnManager>()).FindProperty("expandSpawnAnchors").boolValue, Is.False);
                 Assert.That(manager.Data.OpensSkillSelection, Is.True);
                 Assert.That(roots.SelectMany(r => r.GetComponentsInChildren<RewardChest>(true)).Count(), Is.EqualTo(1));
-                Assert.That(roots.SelectMany(r => r.GetComponentsInChildren<MapDoor>(true)).Single().DestinationScene, Is.EqualTo("BossMap01"));
+                Assert.That(roots.SelectMany(r => r.GetComponentsInChildren<MapDoor>(true))
+                    .Any(door => door.DestinationScene == "BossMap01"), Is.True);
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }

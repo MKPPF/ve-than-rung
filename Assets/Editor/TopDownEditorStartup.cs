@@ -1,3 +1,4 @@
+using TopDownGame.Core;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -17,20 +18,67 @@ namespace TopDownGame.EditorTools
         private const string MainMenuScenePath = "Assets/Scenes/MainMenu.unity";
         private const string SessionCheckKey =
             "TopDownGame.Editor.StartupSceneChecked.v1";
+        private const string TestOverrideSuspendedKey = "TopDownGame.Editor.TestOverrideSuspended";
 
         static TopDownEditorStartup()
         {
             ConfigurePlayModeStartScene();
+            EditorSceneManager.newSceneCreated += OnSceneCreated;
+            EditorApplication.playModeStateChanged += OnPlayModeChanged;
             EditorApplication.delayCall += EnsureProjectSceneIsOpen;
         }
 
         public static void ConfigurePlayModeStartScene()
         {
+            if (Application.isBatchMode || GamePreferences.IsAutomatedTestRun)
+            {
+                SuspendMainMenuOverride();
+                return;
+            }
+
             SceneAsset mainScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(MainMenuScenePath);
             if (mainScene != null && EditorSceneManager.playModeStartScene != mainScene)
             {
                 EditorSceneManager.playModeStartScene = mainScene;
             }
+        }
+
+        private static void OnSceneCreated(Scene scene, NewSceneSetup setup, NewSceneMode mode)
+        {
+            if (GamePreferences.IsAutomatedTestRun)
+                SuspendMainMenuOverride();
+        }
+
+        private static void OnPlayModeChanged(PlayModeStateChange change)
+        {
+            if (change == PlayModeStateChange.ExitingEditMode && GamePreferences.IsAutomatedTestRun)
+                SuspendMainMenuOverride();
+
+            if (change == PlayModeStateChange.EnteredEditMode &&
+                SessionState.GetBool(TestOverrideSuspendedKey, false))
+                EditorApplication.update += RestoreAfterTests;
+        }
+
+        private static void SuspendMainMenuOverride()
+        {
+            SceneAsset startScene = EditorSceneManager.playModeStartScene;
+            if (startScene == null || AssetDatabase.GetAssetPath(startScene) != MainMenuScenePath)
+                return;
+
+            // A MainMenu override would replace the Test Runner's bootstrap scene.
+            EditorSceneManager.playModeStartScene = null;
+            SessionState.SetBool(TestOverrideSuspendedKey, true);
+        }
+
+        private static void RestoreAfterTests()
+        {
+            if (GamePreferences.IsAutomatedTestRun)
+                return;
+
+            EditorApplication.update -= RestoreAfterTests;
+            SessionState.EraseBool(TestOverrideSuspendedKey);
+            if (EditorSceneManager.playModeStartScene == null)
+                ConfigurePlayModeStartScene();
         }
 
         private static void EnsureProjectSceneIsOpen()

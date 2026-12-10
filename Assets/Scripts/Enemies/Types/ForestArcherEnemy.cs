@@ -156,6 +156,7 @@ namespace TopDownGame.Enemies
                 yield break;
             }
 
+            PlayAttackCue("Enemy_ArrowRelease");
             if (volley)
             {
                 LeafVolleyCasts++;
@@ -233,6 +234,7 @@ namespace TopDownGame.Enemies
             rainWarning = ForestAttackVisual.ShowRain(LockedRainCenter, arrowRainRadius, arrowRainWindup);
             CharacterAnimator?.PlaySkillPhased(DirectionToTarget(), arrowRainWindup, 0.18f, 0.4f, new Color(1f, 0.66f, 0.16f));
             float elapsed = 0;
+            float releaseTime = arrowRainWindup * ForestAttackVisual.RainFallStart;
             while (elapsed < arrowRainWindup)
             {
                 if (!CanContinueAction())
@@ -241,7 +243,10 @@ namespace TopDownGame.Enemies
                     IsAttacking = false;
                     yield break;
                 }
-                elapsed += Time.deltaTime;
+                float nextElapsed = elapsed + Time.deltaTime;
+                if (elapsed < releaseTime && nextElapsed >= releaseTime)
+                    PlayAttackCue("Enemy_ArrowRelease");
+                elapsed = nextElapsed;
                 yield return null;
             }
             if (CanContinueAction())

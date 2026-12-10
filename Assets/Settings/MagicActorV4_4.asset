@@ -14,10 +14,10 @@ Sprite:
     y: 0
     width: 512
     height: 512
-  m_Offset: {x: -40.960022, y: -3.0400085}
+  m_Offset: {x: -40.960022, y: 59.982483}
   m_Border: {x: 0, y: 0, z: 0, w: 0}
   m_PixelsToUnits: 260
-  m_Pivot: {x: 0.42, y: 0.49406248}
+  m_Pivot: {x: 0.42, y: 0.6171533}
   m_Extrude: 0
   m_PackingTag: 
   m_RenderDataKey:
@@ -102,7 +102,7 @@ Sprite:
         format: 0
         dimension: 0
       m_DataSize: 80
-      _typelessdata: 4fbb53bf060e7f3f000000001a32923f060e7f3f000000004fbb53bf7c1179bf000000001a32923f7c1179bf000000000000000000000000000000000000000000000000000000000000000000000000
+      _typelessdata: 4fbb53bf7a00413f000000001a32923f7a00413f000000004fbb53bf848f9bbf000000001a32923f848f9bbf000000000000000000000000000000000000000000000000000000000000000000000000
     m_Bindpose: []
     m_BlendShapes:
       vertices: []
@@ -118,7 +118,7 @@ Sprite:
     textureRectOffset: {x: 0, y: 0}
     atlasRectOffset: {x: -1, y: -1}
     settingsRaw: 3072
-    uvTransform: {x: 260, y: 727.04, z: 260, w: 252.95999}
+    uvTransform: {x: 260, y: 727.04, z: 260, w: 315.98248}
     downscaleMultiplier: 1
   m_AtlasRD:
     serializedVersion: 4
@@ -198,7 +198,7 @@ Sprite:
         format: 0
         dimension: 0
       m_DataSize: 80
-      _typelessdata: 4fbb53bf060e7f3f000000001a32923f060e7f3f000000004fbb53bf7c1179bf000000001a32923f7c1179bf000000000000000000000000000000000000000000000000000000000000000000000000
+      _typelessdata: 4fbb53bf7a00413f000000001a32923f7a00413f000000004fbb53bf848f9bbf000000001a32923f848f9bbf000000000000000000000000000000000000000000000000000000000000000000000000
     m_Bindpose: []
     m_BlendShapes:
       vertices: []
@@ -214,7 +214,7 @@ Sprite:
     textureRectOffset: {x: 0, y: 0}
     atlasRectOffset: {x: -1, y: -1}
     settingsRaw: 3072
-    uvTransform: {x: 260, y: 727.04, z: 260, w: 252.95999}
+    uvTransform: {x: 260, y: 727.04, z: 260, w: 315.98248}
     downscaleMultiplier: 1
   m_PhysicsShape: []
   m_Bones: []

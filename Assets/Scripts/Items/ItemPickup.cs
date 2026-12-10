@@ -1,6 +1,8 @@
+using TopDownGame.Audio;
 using TopDownGame.Core;
 using TopDownGame.Player;
 using TopDownGame.Save;
+using TopDownGame.UI;
 using UnityEngine;
 
 namespace TopDownGame.Items
@@ -15,8 +17,11 @@ namespace TopDownGame.Items
 
         public void Interact(PlayerInteraction collector)
         {
-            if (CanInteract && collector != null &&
-                Vector2.Distance(transform.position, collector.transform.position) <= 1.5f)
+            if (!CanInteract || collector == null) return;
+            Collider2D area = GetComponent<Collider2D>();
+            Rigidbody2D body = collector.GetComponent<Rigidbody2D>();
+            Vector2 position = body != null ? body.position : (Vector2)collector.transform.position;
+            if (area.enabled && Vector2.Distance(area.ClosestPoint(position), position) <= collector.InteractionRadius)
                 Collect(collector.gameObject);
         }
 
@@ -43,11 +48,14 @@ namespace TopDownGame.Items
 
         private void Collect(GameObject collector)
         {
-            if (collected || item == null || !PlayerAutomationState.CanCollect(collector) ||
-                GameProgressManager.Instance == null) return;
+            GameProgressManager progress = GameProgressManager.Instance;
+            if (collected || item == null || !PlayerAutomationState.CanCollect(collector) || progress == null) return;
 
             collected = true;
-            GameProgressManager.Instance?.AddItem(item.ItemId);
+            GameAudioManager.PlayCue("Pickup_Equipment", transform.position);
+            progress.AddItem(item.ItemId);
+            progress.CaptureActivePlayer();
+            GameplayHUD.ShowNotice("Đã nhặt " + item.DisplayName, FantasyEquipmentUI.Gold);
             Destroy(gameObject);
         }
     }

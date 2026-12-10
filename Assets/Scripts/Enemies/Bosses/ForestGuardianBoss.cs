@@ -22,7 +22,7 @@ namespace TopDownGame.Enemies.Bosses
     /// <summary>Commits each attack to its warning and cancels pending work when the boss dies, leaves play, or returns to the pool.</summary>
     public sealed class ForestGuardianBoss : EnemyBase
     {
-        [SerializeField] private string bossId = "forest_guardian";
+        [SerializeField] private string bossId = GameProgressManager.ForestGuardianId;
         [SerializeField] private GameObject minionPrefab;
         [SerializeField] private Transform[] summonPoints;
         [SerializeField] private LayerMask playerLayers = ~0;
@@ -113,6 +113,7 @@ namespace TopDownGame.Enemies.Bosses
                 new Color(0.35f, 1f, 0.2f));
             yield return new WaitForSeconds(windup);
             if (!Health.IsAlive) yield break;
+            PlayAttackCue("Enemy_Boss", lockedPosition);
             EnemyCombatVfx.Burst(lockedPosition, slamRadius,
                 new Color(0.28f, 1f, 0.18f, 0.9f), 0.45f);
             TopDownGame.Core.CombatFeedback.WorldImpact(lockedPosition,0.14f);
@@ -132,6 +133,7 @@ namespace TopDownGame.Enemies.Bosses
                 new Color(0.72f, 0.24f, 1f));
             yield return new WaitForSeconds(windup);
             if (!Health.IsAlive) yield break;
+            PlayAttackCue("Enemy_MagicRelease", lockedPosition);
             EnemyCombatVfx.Burst(lockedPosition, 1.4f,
                 new Color(0.7f, 0.2f, 1f, 0.86f), 0.3f);
             const int projectileCount = 10;
@@ -174,6 +176,7 @@ namespace TopDownGame.Enemies.Bosses
             if (!Health.IsAlive) yield break;
             if (arrived)
             {
+                PlayAttackCue("Enemy_Boss", landing);
                 EnemyCombatVfx.Burst(landing, AttackRange,
                     new Color(1f, 0.3f, 0.08f, 0.8f), 0.28f);
                 TopDownGame.Core.CombatFeedback.WorldImpact(landing, 0.1f);
@@ -195,6 +198,7 @@ namespace TopDownGame.Enemies.Bosses
                 new Color(0.22f, 0.95f, 0.35f));
             yield return new WaitForSeconds(windup);
             if (!Health.IsAlive) yield break;
+            PlayAttackCue("Enemy_MagicRelease", lockedPosition);
             EnemyCombatVfx.Burst(lockedPosition, 2.2f,
                 new Color(0.2f, 0.95f, 0.34f, 0.82f), 0.45f);
             if (minionPrefab != null && summonPoints != null && summonPoints.Length > 0)
@@ -243,6 +247,7 @@ namespace TopDownGame.Enemies.Bosses
                 new Color(1f, 0.18f, 0.08f));
             yield return new WaitForSeconds(1f);
             if (!Health.IsAlive) yield break;
+            PlayAttackCue("Enemy_Boss", lockedPosition);
             EnemyCombatVfx.Burst(lockedPosition, 3f,
                 new Color(1f, 0.18f, 0.06f, 0.9f), 0.5f);
             yield return new WaitForSeconds(ActivePoseSeconds + RecoverySeconds);

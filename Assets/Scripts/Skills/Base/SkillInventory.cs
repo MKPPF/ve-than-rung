@@ -66,53 +66,6 @@ namespace TopDownGame.Skills
             }
         }
 
-        private bool isEnsuringDefaults;
-
-        public void EnsureDefaultSlots()
-        {
-            if (isEnsuringDefaults) return;
-            isEnsuringDefaults = true;
-            try
-            {
-                string[] defaultSkills = { "Fireball", "IceDash", "SwordSpin", "LightningStrike" };
-                string[] defaultKeys = { "Q", "E", "R", "F" };
-                bool changed = false;
-                for (int i = 0; i < 4; i++)
-                {
-                    if (i < slots.Length)
-                    {
-                        if (string.IsNullOrWhiteSpace(slots[i].key))
-                        {
-                            slots[i].key = defaultKeys[i];
-                            changed = true;
-                        }
-
-                        if (slots[i].IsEmpty)
-                        {
-                            slots[i].skillId = defaultSkills[i];
-                            slots[i].level = Mathf.Max(1, GetLevel(defaultSkills[i]));
-                            changed = true;
-                        }
-
-                        if (!levels.ContainsKey(slots[i].skillId))
-                        {
-                            levels[slots[i].skillId] = Mathf.Max(1, slots[i].level);
-                            changed = true;
-                        }
-                    }
-                }
-
-                if (changed)
-                {
-                    Changed?.Invoke();
-                }
-            }
-            finally
-            {
-                isEnsuringDefaults = false;
-            }
-        }
-
         public int GetLevel(string skillId)
         {
             return !string.IsNullOrWhiteSpace(skillId) && levels.TryGetValue(skillId, out int value)

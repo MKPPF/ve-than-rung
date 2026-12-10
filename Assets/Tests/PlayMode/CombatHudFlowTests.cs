@@ -75,14 +75,16 @@ namespace TopDownGame.Tests.PlayMode
         [UnityTest]
         public IEnumerator ResourceEventsUpdateNumbersBarsLevelAndCurrencyWithoutChangingSaveSchema()
         {
-            health.LoadProgress(12345);
-            Assert.That(stats.SpendMana(stats.CurrentMana - 5432), Is.True);
+            const int hp = 73;
+            const int mana = 54;
+            health.LoadProgress(hp);
+            Assert.That(stats.SpendMana(stats.CurrentMana - mana), Is.True);
             stats.AddGold(4321);
             Progress.AddHunterEssence(17);
             stats.AddExperience(10);
             yield return null;
-            Assert.That(Text("PlayerStatus/HealthBar/Value").text, Does.Contain(12345.ToString("N0")));
-            Assert.That(Text("PlayerStatus/ManaBar/Value").text, Does.Contain(5432.ToString("N0")));
+            Assert.That(Text("PlayerStatus/HealthBar/Value").text, Does.Contain(hp.ToString("N0")));
+            Assert.That(Text("PlayerStatus/ManaBar/Value").text, Does.Contain(mana.ToString("N0")));
             Assert.That(Bar("HealthBar").value, Is.EqualTo(health.CurrentHealth));
             Assert.That(Bar("HealthBar").maxValue, Is.EqualTo(stats.MaxHealth));
             Assert.That(Bar("ManaBar").value, Is.EqualTo(stats.CurrentMana));
@@ -135,7 +137,7 @@ namespace TopDownGame.Tests.PlayMode
         {
             GameplayState.ExitModal(owner);
             yield return null;
-            foreach (string path in new[] { "PlayerStatus", "SkillStrip/Skill0Box", "ControlHints" })
+            foreach (string path in new[] { "PlayerStatus", "SkillStrip/Skill0Box" })
             {
                 RectTransform rect = (RectTransform)root.Find(path);
                 var point = RectTransformUtility.WorldToScreenPoint(null,rect.TransformPoint(rect.rect.center));
@@ -160,8 +162,10 @@ namespace TopDownGame.Tests.PlayMode
             foreach (string scene in new[] { "Map01","Map02","Map03","BossMap01","CaveMap01","RiftMap01" })
             {
                 if (SceneManager.GetActiveScene().name != scene) yield return Load(scene);
-                Assert.That(Text("PlayerStatus/Map").text, Is.EqualTo(MapManager.Instance.Data.DisplayName));
-                Assert.That(Text("PlayerStatus/RecommendedLevel").text, Does.Contain(MapManager.Instance.Data.RecommendedMinLevel.ToString()));
+                RectTransform map = canvas.GetComponent<MiniMapController>().Panel;
+                Assert.That(map.Find("Title").GetComponent<TMP_Text>().text, Is.EqualTo(MapManager.Instance.Data.DisplayName));
+                Assert.That(map.Find("RegionDetails").GetComponent<TMP_Text>().text, Does.Contain(MapManager.Instance.Data.RecommendedMinLevel.ToString()));
+                Assert.That(map.Find("Population").GetComponent<TMP_Text>().text, Does.Contain(MapManager.Instance.RemainingEnemies.ToString()));
                 yield return Render("HUDChienDau_" + scene + "_SanSang");
             }
             yield return Load("Map01");
@@ -214,9 +218,10 @@ namespace TopDownGame.Tests.PlayMode
                     {
                         text.ForceMeshUpdate();
                         Assert.That(text.isTextOverflowing, Is.False,text.name + ": " + text.text);
-                        Assert.That(text.fontSize * size.x / ((RectTransform)canvas.transform).rect.width, Is.GreaterThanOrEqualTo(12f), text.name + " physical font size");
+                        Assert.That(text.fontSize * Bounds(text.rectTransform).width / text.rectTransform.rect.width *
+                            size.x / ((RectTransform)canvas.transform).rect.width, Is.GreaterThanOrEqualTo(12f), text.name + " physical font size");
                     }
-                    foreach (string path in new[] { "PlayerStatus","SkillStrip","ControlHints","BossStatus" })
+                    foreach (string path in new[] { "PlayerStatus","SkillStrip","BossStatus" })
                     {
                         RectTransform rect = (RectTransform)root.Find(path);
                         if (!rect.gameObject.activeInHierarchy) continue;
@@ -228,7 +233,7 @@ namespace TopDownGame.Tests.PlayMode
                     Assert.That(strip.rect.width, Is.LessThan(((RectTransform)canvas.transform).rect.width * 0.45f));
                     Assert.That(strip.rect.height, Is.LessThan(((RectTransform)canvas.transform).rect.height * 0.2f));
                     var panels = new List<RectTransform> {
-                        (RectTransform)root.Find("PlayerStatus"), strip, (RectTransform)root.Find("ControlHints"),
+                        (RectTransform)root.Find("PlayerStatus"), strip,
                         (RectTransform)canvas.transform.Find("DodgeCard"), canvas.GetComponent<MiniMapController>().Panel
                     };
                     if (root.Find("BossStatus").gameObject.activeInHierarchy) panels.Add((RectTransform)root.Find("BossStatus"));

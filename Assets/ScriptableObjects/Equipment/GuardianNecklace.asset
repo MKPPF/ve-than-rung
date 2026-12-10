@@ -20,6 +20,7 @@ MonoBehaviour:
     k\u1EF9 n\u0103ng."
   icon: {fileID: 21300000, guid: 021b926cb929f8e4cbb3eeea8ecb5a54, type: 3}
   price: 380
+  spiritElement: 0
   bonusDamage: 0
   bonusArmor: 3
   bonusMaxHealth: 20

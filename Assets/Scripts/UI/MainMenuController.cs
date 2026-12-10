@@ -1,5 +1,7 @@
 using TMPro;
 using TopDownGame.Core;
+using TopDownGame.Online;
+using TopDownGame.Player;
 using TopDownGame.Save;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -11,11 +13,14 @@ namespace TopDownGame.UI
     /// <summary>Composes a readable entry screen and protects progress before starting over.</summary>
     public sealed class MainMenuController : MonoBehaviour
     {
+        [SerializeField] private Sprite forestWarriorPortrait;
+
         private MenuDialog dialog;
         private Button firstButton;
         private Button continueButton;
         private Button startButton;
         private TMP_Text saveSummary;
+        private TMP_Text onlineLabel;
         private bool leaving;
         private bool recoveryPromptPending;
 
@@ -26,12 +31,14 @@ namespace TopDownGame.UI
         public const string ContinuePromptText = "Nhấn phím hay chuột bất kì để tiếp tục";
 
         public static bool SkipSplashOnce { get; set; } = false;
+        internal static bool OpenOnlineOnNextMenu { get; set; }
         private static bool hasShownInitialSplash = false;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStaticState()
         {
             SkipSplashOnce = false;
+            OpenOnlineOnNextMenu = false;
             hasShownInitialSplash = false;
         }
 
@@ -57,6 +64,7 @@ namespace TopDownGame.UI
         {
             dialog = gameObject.AddComponent<MenuDialog>();
             SettingsPanel settings = gameObject.AddComponent<SettingsPanel>();
+            CloudSavePanel cloud = gameObject.AddComponent<CloudSavePanel>();
             Transform menu = transform.Find("MenuPanel");
             if (menu == null) return;
             FantasyEquipmentUI.Clear(menu);
@@ -64,8 +72,9 @@ namespace TopDownGame.UI
             rect.anchorMin = Vector2.zero;
             rect.anchorMax = Vector2.one;
             rect.offsetMin = rect.offsetMax = Vector2.zero;
+            MainMenuArtwork.SetBackground(transform.Find("Background"));
             menuSurface = EquipmentPanelLayout.CreateSurface(menu.gameObject, new Vector2(900, 1080));
-            menu.GetComponent<Image>().color = new Color(0.012f, 0.016f, 0.027f, 0.55f);
+            menu.GetComponent<Image>().color = new Color(0.012f, 0.016f, 0.027f, 0.36f);
             Transform frame = FantasyEquipmentUI.Frame(menuSurface, "MainMenuWindow", 590, 80, 740, 920, FantasyEquipmentUI.Ink);
             FantasyEquipmentUI.Text(frame, "Eyebrow", GameHeaderTitle, 55, 30, 630, 32, 22,
                 FantasyEquipmentUI.Green, TextAlignmentOptions.Center);
@@ -84,12 +93,35 @@ namespace TopDownGame.UI
             continueButton.interactable = hasSave;
             Button start = FantasyEquipmentUI.Button(frame, "StartButton", "CHƠI MỚI", 70, 422, 600, 72, StartNewGame, !hasSave);
             startButton = start;
-            FantasyEquipmentUI.Button(frame, "SettingsButton", "CÀI ĐẶT", 70, 518, 290, 62, () => settings.Open(dialog));
-            FantasyEquipmentUI.Button(frame, "HelpButton", "HƯỚNG DẪN", 380, 518, 290, 62, dialog.ShowHelp);
-            FantasyEquipmentUI.Button(frame, "QuitButton", "THOÁT GAME", 70, 598, 600, 62, QuitGame);
-            FantasyEquipmentUI.Line(frame, 70, 686, 600);
-            FantasyEquipmentUI.Text(frame, "Controls", "WASD / Chuột trái: di chuyển  •  J / Chuột phải: đánh\nI: hành trang  •  P: tiềm năng  •  K: kỹ năng\nE ưu tiên tương tác khi ở gần đối tượng",
-                55, 712, 630, 110, 20, FantasyEquipmentUI.Muted, TextAlignmentOptions.Center);
+            bool phone = MobileInputState.Enabled;
+            float settingsY = phone ? 598f : 518f;
+            float otherY = phone ? 678f : 598f;
+            FantasyEquipmentUI.Button(frame, "SettingsButton", "CÀI ĐẶT", 70, settingsY, 290, 62, () => settings.Open(dialog));
+            FantasyEquipmentUI.Button(frame, "HelpButton", "HƯỚNG DẪN", 380, settingsY, 290, 62, dialog.ShowHelp);
+            FantasyEquipmentUI.Button(frame, "CloudSaveButton", "ĐÁM MÂY", 70, otherY, 290, 62,
+                () => cloud.Open(dialog, RefreshProgressView));
+            FantasyEquipmentUI.Button(frame, "QuitButton", "THOÁT GAME", 380, otherY, 290, 62, QuitGame);
+            var online = GetComponent<OnlineLobbyUI>();
+            if (online != null)
+            {
+                Button onlineButton = FantasyEquipmentUI.Button(frame, "OnlineButton", OnlineButtonLabel(phone),
+                    70, phone ? 518 : 682, 600, 62, () =>
+                {
+                    if (!inSplash && !leaving) online.Open();
+                });
+                onlineLabel = onlineButton.GetComponentInChildren<TMP_Text>();
+            }
+            if (GestureCameraSession.IsSupported)
+                MainMenuArtwork.Action(frame, "GestureCameraButton", "ĐIỀU KHIỂN TAY",
+                    MainMenuArtwork.Icon.Hand, 70, 762, 600, 62, OpenGestureCamera, compact: true);
+            string controls = phone
+                ? "Kéo cần trái để di chuyển  •  Giữ ĐÁNH để đánh\nChạm ô kỹ năng để sử dụng\nĐến gần NPC, cửa hoặc rương rồi chạm TƯƠNG TÁC"
+                : "WASD / Chuột trái: di chuyển  •  J / Chuột phải: đánh\nI: hành trang  •  P: tiềm năng  •  K: kỹ năng\nE ưu tiên tương tác khi ở gần đối tượng";
+            FantasyEquipmentUI.Text(frame, "Controls", controls,
+                55, GestureCameraSession.IsSupported ? 824 : 755, 630, 85, 20, FantasyEquipmentUI.Muted, TextAlignmentOptions.Center);
+            if (phone)
+                FantasyEquipmentUI.Text(frame, "Version", "Phiên bản " + Application.version, 55, 854, 630, 28,
+                    18, FantasyEquipmentUI.Muted, TextAlignmentOptions.Center);
             firstButton = hasSave ? continueButton : start;
             foreach (Button button in frame.GetComponentsInChildren<Button>())
             {
@@ -116,6 +148,13 @@ namespace TopDownGame.UI
                     menuSurface.gameObject.SetActive(true);
                 }
             }
+        }
+
+        private void OpenGestureCamera()
+        {
+            if (inSplash || leaving || GameplayState.IsInputBlocked) return;
+            var receiver = GestureInputReceiver.GetOrCreate();
+            GestureCameraPanel.Show(dialog, receiver.GetComponent<GestureCameraSession>());
         }
 
         /// <summary>
@@ -190,7 +229,8 @@ namespace TopDownGame.UI
                 460, 694, 1000, 36, 20, FantasyEquipmentUI.Muted, TextAlignmentOptions.Center);
 
             // Press Any Key / Mouse Prompt (hidden until 5s loading completes at 100%)
-            splashPromptText = FantasyEquipmentUI.Text(surface, "PressPrompt", ContinuePromptText,
+            string prompt = MobileInputState.Enabled ? "Chạm màn hình để tiếp tục" : ContinuePromptText;
+            splashPromptText = FantasyEquipmentUI.Text(surface, "PressPrompt", prompt,
                 460, 746, 1000, 52, 26, FantasyEquipmentUI.Gold, TextAlignmentOptions.Center);
             splashPromptText.fontStyle = FontStyles.Bold;
             splashPromptText.gameObject.SetActive(false);
@@ -226,6 +266,24 @@ namespace TopDownGame.UI
             }
 
             TryShowPendingRecovery();
+            if (OpenOnlineOnNextMenu && !GameplayState.IsInputBlocked && !GameplayState.ModalClosedThisFrame)
+            {
+                OpenOnlineOnNextMenu = false;
+                GetComponent<OnlineLobbyUI>()?.Open();
+            }
+            if (onlineLabel != null)
+            {
+                string label = OnlineButtonLabel(MobileInputState.Enabled);
+                if (onlineLabel.text != label) onlineLabel.text = label;
+            }
+        }
+
+        private static string OnlineButtonLabel(bool phone)
+        {
+            OnlineSession session = OnlineSession.Instance;
+            int invites = session?.State.incoming.Length ?? 0;
+            if (invites > 0) return $"CHƠI TRỰC TUYẾN  ({invites})";
+            return phone && session?.IsAuthenticated != true ? "ĐĂNG NHẬP / TẠO TÀI KHOẢN ONLINE" : "CHƠI TRỰC TUYẾN";
         }
 
         private void UpdateSplashScreen()
@@ -386,7 +444,7 @@ namespace TopDownGame.UI
             bool hasSave = progress != null && progress.HasSavedGame;
             saveSummary.text = needsRecovery
                 ? "Tiến trình hiện tại chưa đọc được.\nKiểm tra phương án khôi phục trước khi tiếp tục."
-                : hasSave ? (progress.LoadStatus == ProgressLoadStatus.Recovered ? "Đã khôi phục bản dự phòng" : "Đã có tiến trình") +
+                : hasSave ? (progress.LoadStatus == ProgressLoadStatus.Recovered ? "Đã khôi phục tiến trình" : "Đã có tiến trình") +
                     "  •  Cấp " + progress.PlayerLevel + "\nTiếp tục từ sảnh để chuẩn bị chuyến đi."
                 : "Hành trình mới đang chờ bạn.\nBắt đầu ở sảnh, chuẩn bị trang bị rồi khám phá khu rừng.";
             saveSummary.color = needsRecovery ? FantasyEquipmentUI.Gold : FantasyEquipmentUI.Muted;
@@ -420,16 +478,84 @@ namespace TopDownGame.UI
                     ? "Tiến trình hiện tại chưa đọc được. Bạn có thể hủy và kiểm tra phương án khôi phục.\n\nChơi mới bắt đầu lại từ cấp 1 với 2.500 vàng; bản dự phòng cũng sẽ bắt đầu theo hành trình mới.\n\nBản dữ liệu lỗi gần nhất được giữ riêng để kiểm tra, nhưng game không đảm bảo đọc lại được. Chọn Hủy hoặc nhấn Esc để giữ nguyên mọi dữ liệu."
                     : "Bạn đang có tiến trình đã lưu.\n\nChơi mới sẽ thay thế cấp độ, vàng, trang bị, kỹ năng và các vùng đã mở khóa.\n\nKhông thể hoàn tác trong game. Chọn Hủy hoặc nhấn Esc để giữ nguyên tiến trình.";
                 dialog.Show("BẮT ĐẦU LẠI?", body,
-                    "XÁC NHẬN CHƠI MỚI", ConfirmNewGame);
+                    "CHỌN NHÂN VẬT", ShowNewGameHeroPicker);
                 return;
             }
-            ConfirmNewGame();
+            ShowNewGameHeroPicker();
         }
 
-        private void ConfirmNewGame()
+        private void ShowNewGameHeroPicker()
         {
             if (!isActiveAndEnabled || leaving || GameplayState.IsInputBlocked) return;
-            GameProgressManager.Instance?.BeginNewGame();
+            HeroCharacterId? selectedHero = null;
+            Button firstCard = null;
+            dialog.ShowContent("CHỌN NHÂN VẬT", frame =>
+            {
+                FantasyEquipmentUI.Text(frame, "HeroPickerGuide",
+                    "Chọn nhân vật khởi đầu và xem phong cách chiến đấu của họ.",
+                    55, 120, 950, 50, 23, FantasyEquipmentUI.Muted, TextAlignmentOptions.Center);
+                TMP_Text selection = FantasyEquipmentUI.Text(frame, "HeroPickerSelection",
+                    "Chạm hoặc nhấp vào một chân dung để chọn.",
+                    55, 645, 950, 46, 23, FantasyEquipmentUI.Gold, TextAlignmentOptions.Center);
+                Button begin = FantasyEquipmentUI.Button(frame, "BeginHeroAdventure", "VÀO HÀNH TRÌNH",
+                    545, 750, 460, 60, () =>
+                    {
+                        if (!frame.gameObject.activeInHierarchy || !selectedHero.HasValue ||
+                            !ThanhGiongHeroController.CanStartNewGameWith(selectedHero.Value) || GameplayState.IsBlockedByOther(dialog)) return;
+                        dialog.Close();
+                        ConfirmNewGame(selectedHero.Value);
+                    }, true);
+                begin.interactable = false;
+
+                Image activeBorder = null;
+                Button AddHeroCard(HeroCharacterId hero, string name, string style, Sprite sprite, float left)
+                {
+                    Image border = null;
+                    bool available = ThanhGiongHeroController.CanStartNewGameWith(hero);
+                    Button card = FantasyEquipmentUI.Button(frame, "Pick" + hero, name,
+                        left, 202, 182, 402, () =>
+                        {
+                            if (!frame.gameObject.activeInHierarchy || GameplayState.IsBlockedByOther(dialog)) return;
+                            if (activeBorder != null) activeBorder.color = FantasyEquipmentUI.Edge;
+                            activeBorder = border;
+                            activeBorder.color = FantasyEquipmentUI.Gold;
+                            selectedHero = available ? hero : null;
+                            selection.text = available ? "Đã chọn " + name :
+                                "Mở khóa " + name + " · " + ThanhGiongHeroController.UnlockHint(hero);
+                            begin.interactable = available;
+                        });
+                    border = card.transform.Find("Brass").GetComponent<Image>();
+                    var label = card.GetComponentInChildren<TMP_Text>();
+                    label.rectTransform.anchoredPosition = new Vector2(8f, -257f);
+                    label.rectTransform.sizeDelta = new Vector2(166f, 68f);
+                    Image portrait = FantasyEquipmentUI.Icon(card.transform, "Portrait", sprite, 8, 12, 166, 238);
+                    if (!available)
+                        portrait.color = FantasyEquipmentUI.Muted;
+                    FantasyEquipmentUI.Text(card.transform, "CombatStyle", available ? style : "Chưa mở khóa",
+                        8, 331, 166, 59, 19, FantasyEquipmentUI.Muted, TextAlignmentOptions.Center);
+                    return card;
+                }
+
+                firstCard = AddHeroCard(HeroCharacterId.ForestWarrior, "Chiến Binh Rừng",
+                    "Kiếm thuật linh hoạt", forestWarriorPortrait != null
+                        ? forestWarriorPortrait
+                        : ForestWarriorVisualFactory.GetHeroPortraitSprite(), 146);
+                AddHeroCard(HeroCharacterId.ThanhGiong, "Thánh Gióng",
+                    "Kiếm sắt và xung phong", ThanhGiongVisualFactory.GetHeroPortraitSprite(), 338);
+                AddHeroCard(HeroCharacterId.SonTinh, "Sơn Tinh",
+                    "Quyền đá và địa chấn", SonTinhVisualFactory.GetHeroPortraitSprite(), 530);
+                AddHeroCard(HeroCharacterId.AnDuongVuong, "An Dương Vương",
+                    "Nỏ thần tầm xa", AnDuongVuongVisualFactory.GetHeroPortraitSprite(), 722);
+            }, "HỦY", hasConfirmation: true);
+            firstCard?.Select();
+        }
+
+        private void ConfirmNewGame(HeroCharacterId hero)
+        {
+            GameProgressManager progress = GameProgressManager.Instance;
+            if (!isActiveAndEnabled || leaving || GameplayState.IsInputBlocked || progress == null ||
+                !ThanhGiongHeroController.CanStartNewGameWith(hero)) return;
+            progress.BeginNewGame(hero);
             leaving = true;
             SceneManager.LoadScene("Lobby");
         }

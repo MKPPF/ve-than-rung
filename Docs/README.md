@@ -8,6 +8,10 @@
 - [Lộ trình phát triển](ROADMAP.md).
 - [Đánh giá nền tảng ban đầu](BASELINE_AUDIT.md).
 - [Hướng dẫn bản Windows](PLAY-WINDOWS.txt).
+- [Hướng dẫn xuất và chơi bản Android](PLAY-ANDROID.md).
+- [Trình diễn Android và Windows qua Docker](DEMO-ANDROID-WINDOWS.md).
+- [Hướng dẫn sao lưu qua Docker và Adafruit IO](CLOUD_SAVE.md).
+- [Chơi trực tuyến, trò chuyện và thách đấu](ONLINE_PLAY.md).
 
 ## Thiết kế và yêu cầu
 
@@ -24,8 +28,15 @@
 Các báo cáo giữ kết quả tại thời điểm thực hiện, gồm cả giới hạn và lỗi còn mở.
 Kết quả của bản cũ không tự xác nhận bản hiện tại đã đạt mọi điều kiện phát hành.
 
+- [Mở rộng Trạm nghỉ Tán Rừng — Lisa, thuốc HP, vòng quay và ngựa](Verification/LOBBY_SERVICES_VERIFICATION.md).
+- [Tàn Tích Nhật Thực — hồ sơ kiểm tra bản đồ án](Verification/SUBMISSION_VERIFICATION.md).
+- [Đối chiếu mức sẵn sàng phát hành](Verification/RELEASE_READINESS_AUDIT.md).
+- [Nguồn nhạc và hiệu ứng âm thanh](../Tools/GameAudio/README.md).
+- [Kiểm tra nhạc hành động và đồng bộ tiếng ra chiêu](Verification/ACTION_AUDIO_VERIFICATION.md).
+- [Kiểm tra bộ nhạc và hiệu ứng từ thư viện CC0](Verification/COMMUNITY_AUDIO_VERIFICATION.md).
 - [Rà soát UI và luồng trải nghiệm — 22/10/2026](Verification/UI_FLOW_REVIEW_2026-10-22.md).
 - [Né đòn — G1, luồng input/va chạm/miễn đòn/HUD](Verification/DODGE_FLOW_VERIFICATION.md).
+- [Bốn nhân vật Đài Anh Hùng — sprite, chuyển động và chiêu thức](Verification/HUMAN_HEROES_VERIFICATION.md).
 - [HUD chiến đấu — tài nguyên, trạng thái kỹ năng và bố cục ba tỷ lệ](Verification/COMBAT_HUD_VERIFICATION.md).
 - [Phản hồi combat — rung camera, hitstop, pause và cài đặt](Verification/COMBAT_FEEDBACK_VERIFICATION.md).
 - [HUD tiện ích — launcher, navigation, Lobby và minimap ba tỷ lệ](Verification/HUD_UTILITY_VERIFICATION.md).

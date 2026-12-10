@@ -19,6 +19,7 @@ MonoBehaviour:
   description: "C\xE2n b\u1EB1ng ph\xF2ng th\u1EE7 v\xE0 t\u1ED1c \u0111\u1ED9."
   icon: {fileID: 21300000, guid: 46aa561b30de40047b6800764ea0382f, type: 3}
   price: 260
+  spiritElement: 0
   bonusDamage: 0
   bonusArmor: 3
   bonusMaxHealth: 15

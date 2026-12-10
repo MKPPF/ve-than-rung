@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
+using TopDownGame.Core;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace TopDownGame.Player
 {
@@ -26,6 +28,42 @@ namespace TopDownGame.Player
             host.transform.position = owner.position;
             SonTinhVfx vfx = host.AddComponent<SonTinhVfx>();
             vfx.StartCoroutine(vfx.AnimateNormalRockStrike(owner, dir, range));
+        }
+
+        internal static void SpawnBoulderLift(Transform owner, Vector2 direction, float duration)
+        {
+            if (owner == null)
+                return;
+
+            var host = new GameObject("SonTinh_BoulderLift");
+            SceneManager.MoveGameObjectToScene(host, owner.gameObject.scene);
+            var effect = host.AddComponent<SonTinhVfx>();
+            effect.StartCoroutine(effect.AnimateBoulderLift(owner, direction, duration));
+        }
+
+        private IEnumerator AnimateBoulderLift(Transform owner, Vector2 direction, float duration)
+        {
+            var hero = owner.GetComponent<ThanhGiongHeroController>();
+            var health = owner.GetComponent<PlayerHealth>();
+            var boulder = CreateRenderer("HeldGiantBoulder", SonTinhVisualFactory.GetGiantBoulderSprite(), 22, Color.white);
+            SpriteRenderer halo = CreateRenderer("BoulderJadeGather", RuntimeSpriteFactory.SoftGlowSprite, 21, Color.clear);
+            float elapsed = 0f;
+            while (elapsed < duration && owner != null && hero != null && hero.IsSonTinhActive &&
+                (health == null || health.IsAlive))
+            {
+                float t = Mathf.SmoothStep(0f, 1f, elapsed / duration);
+                boulder.transform.position = (Vector2)owner.position + Vector2.up * Mathf.Lerp(0.30f, 1.13f, t) +
+                    direction * Mathf.Lerp(0.18f, 0f, t);
+                boulder.transform.localScale = Vector3.one * Mathf.Lerp(0.56f, 1.18f, t);
+                boulder.color = new Color(0.89f, 1f, 0.91f, Mathf.Lerp(0.42f, 1f, t));
+                halo.transform.position = boulder.transform.position - Vector3.up * 0.12f;
+                halo.transform.localScale = new Vector3(1.7f, 1.48f, 1f) * Mathf.Lerp(0.56f, 1f, t);
+                halo.color = new Color(0.27f, 0.98f, 0.62f, Mathf.Lerp(0.04f, 0.76f, t));
+                elapsed += Time.deltaTime;
+                yield return null;
+            }
+
+            Destroy(gameObject);
         }
 
         public static void SpawnSkill1BoulderThrow(Vector3 origin, Vector2 targetPoint, float flightDuration, float impactRadius)
@@ -60,7 +98,7 @@ namespace TopDownGame.Player
             vfx.StartCoroutine(vfx.AnimateSkill3MountainRidgeWave(ridgeCenter, forwardDir, ridgeWidth, waveIndex));
         }
 
-        public static void SpawnSkill4SurroundingMountains(Transform owner, float radius, float duration)
+        internal static void SpawnSkill4SurroundingMountains(Transform owner, Vector2 center, float radius, float duration, float pulseInterval)
         {
             if (owner == null)
             {
@@ -68,9 +106,10 @@ namespace TopDownGame.Player
             }
 
             GameObject host = new GameObject("SonTinh_Skill4_SurroundingMountains");
-            host.transform.position = owner.position;
+            SceneManager.MoveGameObjectToScene(host, owner.gameObject.scene);
+            host.transform.position = center;
             SonTinhVfx vfx = host.AddComponent<SonTinhVfx>();
-            vfx.StartCoroutine(vfx.AnimateSkill4SurroundingMountains(owner, radius, duration));
+            vfx.StartCoroutine(vfx.AnimateSkill4SurroundingMountains(center, radius, duration, pulseInterval));
         }
 
         private IEnumerator AnimateNormalRockStrike(Transform owner, Vector2 dir, float range)
@@ -130,13 +169,17 @@ namespace TopDownGame.Player
         private IEnumerator AnimateSkill1BoulderThrow(Vector3 origin, Vector2 targetPoint, float flightDuration, float impactRadius)
         {
             Vector2 startGround = origin;
-            Vector2 startAirOffset = new Vector2(0f, 0.92f);
 
             SpriteRenderer shadow = CreateRenderer("BoulderShadow", SonTinhVisualFactory.GetEarthFissureSprite(), 6, new Color(0f, 0f, 0f, 0.45f));
             shadow.transform.localScale = new Vector3(0.95f, 0.55f, 1f);
 
             SpriteRenderer boulder = CreateRenderer("FlyingGiantBoulder", SonTinhVisualFactory.GetGiantBoulderSprite(), 22, Color.white);
-            boulder.transform.localScale = Vector3.one * 1.38f;
+            boulder.transform.localScale = Vector3.one * Mathf.Clamp(impactRadius * 0.55f, 0.85f, 1.4f);
+            SpriteRenderer halo = CreateRenderer("BoulderJadeWake", RuntimeSpriteFactory.SoftGlowSprite, 21, Color.clear);
+            Sprite shardSprite = SonTinhVisualFactory.GetRockShardSprite();
+            var shards = new SpriteRenderer[5];
+            for (int i = 0; i < shards.Length; i++)
+                shards[i] = CreateRenderer("BoulderVeinChip" + i, shardSprite, 21, Color.clear);
 
             float safeFlight = Mathf.Max(0.08f, flightDuration);
             float elapsed = 0f;
@@ -144,69 +187,46 @@ namespace TopDownGame.Player
             {
                 float t = Mathf.Clamp01(elapsed / safeFlight);
                 Vector2 groundPos = Vector2.Lerp(startGround, targetPoint, t);
-                float arcHeight = Mathf.Lerp(startAirOffset.y, 0f, t) + Mathf.Sin(t * Mathf.PI) * 1.45f;
 
                 shadow.transform.position = groundPos;
                 float shadowScale = Mathf.Lerp(0.85f, 1.25f, t);
                 shadow.transform.localScale = new Vector3(shadowScale, shadowScale * 0.55f, 1f);
 
-                boulder.transform.position = groundPos + new Vector2(0f, arcHeight);
+                Vector2 tip = BoulderFlightPoint(startGround, targetPoint, t);
+                boulder.transform.position = tip;
                 boulder.transform.rotation = Quaternion.Euler(0f, 0f, -t * 280f);
 
-                elapsed += Time.deltaTime;
-                yield return null;
-            }
-
-            // Heavy Impact Shatter!
-            shadow.color = Color.clear;
-            boulder.transform.position = targetPoint;
-            boulder.transform.localScale = new Vector3(1.55f, 1.15f, 1f);
-
-            SpriteRenderer crater = CreateRenderer("ImpactCrater", SonTinhVisualFactory.GetEarthFissureSprite(), 7, Color.white);
-            crater.transform.position = targetPoint;
-            crater.transform.localScale = Vector3.one * (impactRadius * 0.92f);
-
-            SpriteRenderer shockwave = CreateRenderer("ImpactShockwave", SonTinhVisualFactory.GetShockwaveRingSprite(), 20, new Color(1f, 0.84f, 0.28f, 0.95f));
-            shockwave.transform.position = targetPoint;
-
-            const int shardCount = 9;
-            SpriteRenderer[] shards = new SpriteRenderer[shardCount];
-            Vector2[] shardVel = new Vector2[shardCount];
-            for (int i = 0; i < shardCount; i++)
-            {
-                shards[i] = CreateRenderer("BoulderDebris_" + i, SonTinhVisualFactory.GetRockShardSprite(), 23, Color.white);
-                float ang = (i * 360f / shardCount + 15f) * Mathf.Deg2Rad;
-                shardVel[i] = new Vector2(Mathf.Cos(ang), Mathf.Sin(ang)) * (impactRadius * (1.7f + (i % 3) * 0.45f));
-                shards[i].transform.position = targetPoint;
-                shards[i].transform.localScale = Vector3.one * (0.95f + (i % 2) * 0.35f);
-            }
-
-            const float impactFadeDuration = 0.42f;
-            elapsed = 0f;
-            while (elapsed < impactFadeDuration)
-            {
-                float t = Mathf.Clamp01(elapsed / impactFadeDuration);
-                boulder.color = new Color(1f, 1f, 1f, Mathf.Clamp01(1f - t * 2.2f));
-                boulder.transform.localScale = Vector3.Lerp(new Vector3(1.55f, 1.15f, 1f), new Vector3(1.8f, 0.7f, 1f), t);
-
-                float ringScale = Mathf.Lerp(0.35f, impactRadius * 0.95f, Mathf.SmoothStep(0f, 1f, t));
-                shockwave.transform.localScale = Vector3.one * ringScale;
-                shockwave.color = new Color(1f, 0.80f, 0.25f, (1f - t) * 0.95f);
-
-                crater.color = new Color(1f, 1f, 1f, 1f - t * 0.85f);
-
-                for (int i = 0; i < shardCount; i++)
+                Vector2 last = BoulderFlightPoint(startGround, targetPoint, Mathf.Max(0f, t - 0.17f));
+                Vector2 tail = tip - last;
+                halo.transform.position = Vector2.Lerp(last, tip, 0.72f);
+                halo.transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(tail.y, tail.x) * Mathf.Rad2Deg);
+                halo.transform.localScale = new Vector3(1.75f + tail.magnitude, 1.32f, 1f);
+                halo.color = new Color(0.27f, 0.99f, 0.64f, 0.66f);
+                for (int i = 0; i < shards.Length; i++)
                 {
-                    shards[i].transform.position += (Vector3)(shardVel[i] * Time.deltaTime);
-                    shards[i].transform.Rotate(0f, 0f, 420f * Time.deltaTime);
-                    shards[i].color = new Color(1f, 1f, 1f, 1f - t);
+                    float lag = 0.10f + i * 0.073f;
+                    float birth = Mathf.InverseLerp(lag, lag + 0.12f, t);
+                    Vector2 sample = BoulderFlightPoint(startGround, targetPoint, Mathf.Max(0f, t - lag));
+                    float spread = (i - 2) * (0.055f + 0.10f * t);
+                    Transform chip = shards[i].transform;
+                    chip.position = sample + new Vector2(spread, 0.11f + 0.46f * spread);
+                    chip.rotation = Quaternion.Euler(0f, 0f, i * 53f - t * 175f);
+                    chip.localScale = Vector3.one * Mathf.Lerp(0.72f, 0.38f, i / 4f);
+                    shards[i].color = new Color(0.43f, 1f, 0.69f, birth * (0.84f - i * 0.11f));
                 }
 
                 elapsed += Time.deltaTime;
                 yield return null;
             }
 
+            // The painted shatter takes over as the thrown rock reaches the target.
             Destroy(gameObject);
+        }
+
+        private static Vector2 BoulderFlightPoint(Vector2 start, Vector2 target, float phase)
+        {
+            float height = Mathf.Lerp(1.13f, 0f, phase) + Mathf.Sin(phase * Mathf.PI) * 1.45f;
+            return Vector2.Lerp(start, target, phase) + Vector2.up * height;
         }
 
         private IEnumerator AnimateSkill2RaiseMountain(Transform owner, Vector2 targetCenter, float radius, float preTremorDuration)
@@ -255,8 +275,8 @@ namespace TopDownGame.Player
             rightPeak.transform.position = rightPos;
             centerPeak.transform.position = mainPos;
 
-            float mainTargetScale = Mathf.Max(1.25f, radius * 0.56f);
-            float sideTargetScale = mainTargetScale * 0.80f;
+            float mainTargetScale = Mathf.Clamp(radius * 0.34f, 0.75f, 1.05f);
+            float sideTargetScale = mainTargetScale * 0.70f;
 
             const int debrisCount = 8;
             SpriteRenderer[] debris = new SpriteRenderer[debrisCount];
@@ -301,9 +321,9 @@ namespace TopDownGame.Player
                 rightPeak.color = peakColor;
                 fissure.color = new Color(1f, 1f, 1f, alpha * 0.9f);
 
-                casterAura.color = new Color(1f, 0.88f, 0.32f, Mathf.Clamp01(1f - t * 2f));
+                casterAura.color = new Color(0.60f, 0.81f, 0.45f, Mathf.Clamp01(1f - t * 2f) * 0.22f);
                 tremorRing.transform.localScale = Vector3.one * Mathf.Lerp(0.35f, radius * 0.95f, Mathf.Clamp01(t * 1.8f));
-                tremorRing.color = new Color(1f, 0.78f, 0.24f, Mathf.Clamp01(1f - t * 1.6f));
+                tremorRing.color = new Color(0.64f, 0.82f, 0.48f, Mathf.Clamp01(1f - t * 1.6f) * 0.29f);
 
                 for (int i = 0; i < debrisCount; i++)
                 {
@@ -327,16 +347,11 @@ namespace TopDownGame.Player
             crack.transform.rotation = Quaternion.Euler(0f, 0f, angleDeg);
             crack.transform.localScale = new Vector3(1.3f, 1.1f, 1f);
 
-            SpriteRenderer ring = CreateRenderer("SlamOriginRing", SonTinhVisualFactory.GetShockwaveRingSprite(), 18, new Color(1f, 0.72f, 0.18f, 0.95f));
-            ring.transform.position = origin + dir * 0.35f;
-
             const float duration = 0.38f;
             float elapsed = 0f;
             while (elapsed < duration)
             {
                 float t = Mathf.Clamp01(elapsed / duration);
-                ring.transform.localScale = Vector3.one * Mathf.Lerp(0.3f, 1.45f, t);
-                ring.color = new Color(1f, 0.76f, 0.22f, 1f - t);
                 crack.color = new Color(1f, 1f, 1f, 1f - t);
                 elapsed += Time.deltaTime;
                 yield return null;
@@ -356,23 +371,20 @@ namespace TopDownGame.Player
             fissure.transform.rotation = Quaternion.Euler(0f, 0f, angleDeg + 90f);
             fissure.transform.localScale = new Vector3(ridgeWidth * 0.65f, 0.95f, 1f);
 
-            SpriteRenderer shock = CreateRenderer("RidgeShock", SonTinhVisualFactory.GetShockwaveRingSprite(), 14, new Color(1f, 0.76f, 0.22f, 0.85f));
-            shock.transform.position = ridgeCenter;
-
-            // 3 peaks across the ridge width, growing taller with each advancing wave!
-            float waveGrowth = 1f + waveIndex * 0.08f;
-            float baseScale = Mathf.Max(0.95f, ridgeWidth * 0.42f) * waveGrowth;
+            float waveGrowth = 1f + waveIndex * 0.045f;
+            float baseScale = Mathf.Clamp(ridgeWidth * 0.29f, 0.58f, 0.80f) * waveGrowth;
 
             SpriteRenderer[] peaks = new SpriteRenderer[3];
             float[] peakScales = { baseScale * 0.82f, baseScale * 1.08f, baseScale * 0.82f };
             for (int i = 0; i < 3; i++)
             {
                 peaks[i] = CreateRenderer("RidgePeak_" + i, SonTinhVisualFactory.GetMountainPeakSprite((waveIndex + i) % 3), 16 + (i == 1 ? 1 : 0), Color.white);
-                Vector2 offset = perp * ((i - 1) * (ridgeWidth * 0.34f));
+                float stagger = (i == 1 ? 0.25f : -0.04f) * (waveIndex % 2 == 0 ? 1f : -1f);
+                Vector2 offset = perp * ((i - 1) * (ridgeWidth * 0.31f)) + dir * stagger;
                 peaks[i].transform.position = ridgeCenter + offset;
             }
 
-            const float duration = 0.88f;
+            const float duration = 0.48f;
             float elapsed = 0f;
             while (elapsed < duration)
             {
@@ -389,8 +401,6 @@ namespace TopDownGame.Player
                 }
 
                 fissure.color = new Color(1f, 1f, 1f, alpha * 0.9f);
-                shock.transform.localScale = Vector3.one * Mathf.Lerp(0.3f, ridgeWidth * 0.62f, Mathf.Clamp01(t * 2f));
-                shock.color = new Color(1f, 0.76f, 0.22f, Mathf.Clamp01(1f - t * 1.8f));
 
                 elapsed += Time.deltaTime;
                 yield return null;
@@ -399,69 +409,35 @@ namespace TopDownGame.Player
             Destroy(gameObject);
         }
 
-        private IEnumerator AnimateSkill4SurroundingMountains(Transform owner, float radius, float duration)
+        private IEnumerator AnimateSkill4SurroundingMountains(Vector2 center, float radius, float duration, float pulseInterval)
         {
-            Vector3 center = owner.position;
-
-            SpriteRenderer innerRing = CreateRenderer("FortressInnerShock", SonTinhVisualFactory.GetShockwaveRingSprite(), 12, new Color(1f, 0.85f, 0.28f, 0.85f));
-            SpriteRenderer outerRing = CreateRenderer("FortressOuterShock", SonTinhVisualFactory.GetShockwaveRingSprite(), 12, new Color(1f, 0.68f, 0.18f, 0.85f));
-            innerRing.transform.position = center;
-            outerRing.transform.position = center;
-
-            // Inner ring (6 mountain peaks) + Outer ring (10 mountain peaks) encircling Son Tinh 360°!
-            const int innerCount = 6;
-            const int outerCount = 10;
-            int totalPeaks = innerCount + outerCount;
-            SpriteRenderer[] peaks = new SpriteRenderer[totalPeaks];
-            float[] peakDelays = new float[totalPeaks];
-            float[] peakTargetScales = new float[totalPeaks];
-
-            for (int i = 0; i < innerCount; i++)
+            int[] peakCounts = { 4, 6, 8 };
+            var peaks = new List<(SpriteRenderer renderer, float delay, float scale)>();
+            for (int wave = 0; wave < peakCounts.Length; wave++)
             {
-                float ang = (i * 360f / innerCount) * Mathf.Deg2Rad;
-                Vector3 pos = center + new Vector3(Mathf.Cos(ang), Mathf.Sin(ang), 0f) * (radius * 0.50f);
-                int order = pos.y < center.y ? 19 : 15;
-                peaks[i] = CreateRenderer("SurroundingInnerPeak_" + i, SonTinhVisualFactory.GetMountainPeakSprite(i % 3), order, Color.white);
-                peaks[i].transform.position = pos;
-                peakDelays[i] = 0.02f * (i % 3);
-                peakTargetScales[i] = 0.92f;
-            }
-
-            for (int j = 0; j < outerCount; j++)
-            {
-                int idx = innerCount + j;
-                float ang = ((j + 0.5f) * 360f / outerCount) * Mathf.Deg2Rad;
-                Vector3 pos = center + new Vector3(Mathf.Cos(ang), Mathf.Sin(ang), 0f) * (radius * 0.86f);
-                int order = pos.y < center.y ? 20 : 14;
-                peaks[idx] = CreateRenderer("SurroundingOuterPeak_" + j, SonTinhVisualFactory.GetMountainPeakSprite((j + 1) % 3), order, Color.white);
-                peaks[idx].transform.position = pos;
-                peakDelays[idx] = 0.08f + 0.015f * (j % 4);
-                peakTargetScales[idx] = 1.16f;
-            }
-
-            float safeDuration = Mathf.Max(1.35f, duration);
-            float elapsed = 0f;
-            while (elapsed < safeDuration)
-            {
-                float globalT = Mathf.Clamp01(elapsed / safeDuration);
-                float pulse = 1f + Mathf.Sin(elapsed * 16f) * 0.07f;
-                float fade = globalT > 0.80f ? Mathf.Clamp01((1f - globalT) / 0.20f) : 1f;
-
-                innerRing.transform.localScale = Vector3.one * (radius * 0.52f * pulse);
-                innerRing.color = new Color(1f, 0.86f, 0.30f, 0.70f * fade);
-
-                outerRing.transform.localScale = Vector3.one * (radius * 0.90f * (2f - pulse));
-                outerRing.color = new Color(1f, 0.66f, 0.16f, 0.72f * fade);
-
-                for (int i = 0; i < totalPeaks; i++)
+                float edge = Mathf.Lerp(0.52f, 0.90f, wave / (peakCounts.Length - 1f));
+                for (int i = 0; i < peakCounts[wave]; i++)
                 {
-                    float localElapsed = Mathf.Max(0f, elapsed - peakDelays[i]);
-                    float rise = localElapsed < 0.14f
-                        ? Mathf.SmoothStep(0.20f, 1.08f, localElapsed / 0.14f)
-                        : (globalT > 0.80f ? Mathf.Lerp(1.0f, 0.08f, (globalT - 0.80f) / 0.20f) : 1.0f);
-                    float sc = peakTargetScales[i];
-                    peaks[i].transform.localScale = new Vector3(sc, sc * rise, 1f);
-                    peaks[i].color = new Color(1f, 1f, 1f, fade);
+                    float angle = (i + wave * 0.38f) * Mathf.PI * 2f / peakCounts[wave];
+                    Vector2 position = center + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * (radius * edge);
+                    int order = position.y < center.y ? 19 : 9;
+                    var peak = CreateRenderer("SurroundingPeak", SonTinhVisualFactory.GetMountainPeakSprite((i + wave) % 3),
+                        order, Color.clear);
+                    peak.transform.position = position;
+                    peaks.Add((peak, wave * pulseInterval + (i % 3) * 0.013f, 0.44f + wave * 0.13f));
+                }
+            }
+
+            const float fallDuration = 0.28f;
+            float elapsed = 0f;
+            while (elapsed < duration + fallDuration)
+            {
+                float fade = 1f - Mathf.InverseLerp(duration, duration + fallDuration, elapsed);
+                foreach (var peak in peaks)
+                {
+                    float rise = Mathf.SmoothStep(0f, 1f, (elapsed - peak.delay) / 0.12f);
+                    peak.renderer.transform.localScale = new Vector3(peak.scale, peak.scale * rise * fade, 1f);
+                    peak.renderer.color = new Color(0.85f, 1f, 0.82f, Mathf.Clamp01(rise * 3f) * fade);
                 }
 
                 elapsed += Time.deltaTime;

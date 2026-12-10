@@ -1,0 +1,663 @@
+fileFormatVersion: 2
+guid: 323275503cefe60489b6e900612159de
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2767864029745345165
+    second: SonTinhChibiVertical_0
+  - first:
+      213: 8544371878694846635
+    second: SonTinhChibiVertical_1
+  - first:
+      213: 6595899050849533299
+    second: SonTinhChibiVertical_2
+  - first:
+      213: -4035277540595479357
+    second: SonTinhChibiVertical_3
+  - first:
+      213: -2317050763462964384
+    second: SonTinhChibiVertical_4
+  - first:
+      213: 4075285987609370745
+    second: SonTinhChibiVertical_5
+  - first:
+      213: 3266998263451803988
+    second: SonTinhChibiVertical_6
+  - first:
+      213: -4568371037905330849
+    second: SonTinhChibiVertical_7
+  - first:
+      213: -7229287849479713601
+    second: SonTinhChibiVertical_8
+  - first:
+      213: -6101067794376439764
+    second: SonTinhChibiVertical_9
+  - first:
+      213: 6904891558557816054
+    second: SonTinhChibiVertical_10
+  - first:
+      213: 6201696837217375129
+    second: SonTinhChibiVertical_11
+  - first:
+      213: 3056216444430459900
+    second: SonTinhChibiVertical_12
+  - first:
+      213: 5805083971502398911
+    second: SonTinhChibiVertical_13
+  - first:
+      213: -1780873832419601001
+    second: SonTinhChibiVertical_14
+  - first:
+      213: 5430333589905458625
+    second: SonTinhChibiVertical_15
+  - first:
+      213: -7901474563699461495
+    second: SonTinhChibiVertical_16
+  - first:
+      213: -6251480395512397958
+    second: SonTinhChibiVertical_17
+  - first:
+      213: -6405100159744704864
+    second: SonTinhChibiVertical_18
+  - first:
+      213: -7817539850879722162
+    second: SonTinhChibiVertical_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SonTinhChibiVertical_0
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 529
+        width: 63
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37d827864529699d0800000000000000
+      internalID: -2767864029745345165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinhChibiVertical_1
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 529
+        width: 66
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba0817224f4b39670800000000000000
+      internalID: 8544371878694846635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinhChibiVertical_2
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 529
+        width: 59
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37df83c7d37598b50800000000000000
+      internalID: 6595899050849533299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinhChibiVertical_3
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 529
+        width: 61
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ccc1b6e470dff7c0800000000000000
+      internalID: -4035277540595479357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinhChibiVertical_4
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 401
+        width: 63
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06b0e3d5b9e28dfd0800000000000000
+      internalID: -2317050763462964384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinhChibiVertical_5
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 401
+        width: 66
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 970659193035e8830800000000000000
+      internalID: 4075285987609370745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinhChibiVertical_6
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 401
+        width: 59
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 451ecde7c95b65d20800000000000000
+      internalID: 3266998263451803988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinhChibiVertical_7
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 401
+        width: 62
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5d587bceb2e990c0800000000000000
+      internalID: -4568371037905330849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinhChibiVertical_8
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 273
+        width: 63
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbcc6b8d0096cab90800000000000000
+      internalID: -7229287849479713601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinhChibiVertical_9
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 273
+        width: 65
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c28cd957a27a45ba0800000000000000
+      internalID: -6101067794376439764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinhChibiVertical_10
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 273
+        width: 59
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f49e60f94a13df50800000000000000
+      internalID: 6904891558557816054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinhChibiVertical_11
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 273
+        width: 61
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 993510b5a6ad01650800000000000000
+      internalID: 6201696837217375129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinhChibiVertical_12
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 145
+        width: 63
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf32cf6e9acd96a20800000000000000
+      internalID: 3056216444430459900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinhChibiVertical_13
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 145
+        width: 63
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbdd6bc8d1dcf8050800000000000000
+      internalID: 5805083971502398911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinhChibiVertical_14
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 145
+        width: 59
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79557d45fa01947e0800000000000000
+      internalID: -1780873832419601001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinhChibiVertical_15
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 145
+        width: 59
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c5cf2ef0ab6c5b40800000000000000
+      internalID: 5430333589905458625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinhChibiVertical_16
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 17
+        width: 63
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 982b8e48fb2585290800000000000000
+      internalID: -7901474563699461495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinhChibiVertical_17
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 17
+        width: 66
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7f3a29b3b74e39a0800000000000000
+      internalID: -6251480395512397958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinhChibiVertical_18
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 17
+        width: 59
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ae7e9327538c17a0800000000000000
+      internalID: -6405100159744704864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinhChibiVertical_19
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 17
+        width: 61
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4d9adabce4828390800000000000000
+      internalID: -7817539850879722162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SonTinhChibiVertical_0: -2767864029745345165
+      SonTinhChibiVertical_1: 8544371878694846635
+      SonTinhChibiVertical_10: 6904891558557816054
+      SonTinhChibiVertical_11: 6201696837217375129
+      SonTinhChibiVertical_12: 3056216444430459900
+      SonTinhChibiVertical_13: 5805083971502398911
+      SonTinhChibiVertical_14: -1780873832419601001
+      SonTinhChibiVertical_15: 5430333589905458625
+      SonTinhChibiVertical_16: -7901474563699461495
+      SonTinhChibiVertical_17: -6251480395512397958
+      SonTinhChibiVertical_18: -6405100159744704864
+      SonTinhChibiVertical_19: -7817539850879722162
+      SonTinhChibiVertical_2: 6595899050849533299
+      SonTinhChibiVertical_3: -4035277540595479357
+      SonTinhChibiVertical_4: -2317050763462964384
+      SonTinhChibiVertical_5: 4075285987609370745
+      SonTinhChibiVertical_6: 3266998263451803988
+      SonTinhChibiVertical_7: -4568371037905330849
+      SonTinhChibiVertical_8: -7229287849479713601
+      SonTinhChibiVertical_9: -6101067794376439764
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

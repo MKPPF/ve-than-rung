@@ -1,3 +1,4 @@
+using TopDownGame.Audio;
 using TopDownGame.Player;
 using UnityEngine;
 
@@ -10,7 +11,9 @@ namespace TopDownGame.Skills
         public override void Cast()
         {
             PlayerHealth health = GetComponent<PlayerHealth>();
-            health?.Heal(healAmount * (1f + (Level - 1) * 0.2f));
+            float amount = healAmount * (1f + (Level - 1) * 0.2f);
+            health?.Heal(amount);
+            GameAudioManager.PlayCue("Skill_Heal", transform.position);
             SpellVfx.Spawn(Data.Presentation,SpellVfxStage.Aura,transform.position,2.5f,0.95f,transform);
         }
     }

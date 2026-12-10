@@ -144,6 +144,7 @@ namespace TopDownGame.Enemies
                 yield break;
             }
 
+            PlayAttackCue(position: lockedPosition);
             EnemyCombatVfx.Burst(lockedPosition, pincerRadius,
                 new Color(1f, 0.38f, 0.12f, 0.88f), 0.26f);
             DamagePlayerNear(lockedPosition, pincerRadius, 0.9f,
@@ -182,6 +183,7 @@ namespace TopDownGame.Enemies
             }
 
             Vector2 impactPosition = transform.position;
+            PlayAttackCue(position: impactPosition);
             EnemyCombatVfx.Burst(impactPosition, impactRadius,
                 new Color(0.08f, 0.84f, 1f, 0.9f), 0.34f);
             DamagePlayerNear(impactPosition, impactRadius, 1.25f,
@@ -211,6 +213,7 @@ namespace TopDownGame.Enemies
                 yield break;
             }
 
+            PlayAttackCue("Enemy_MagicRelease", lockedPosition);
             EnemyCombatVfx.Burst(lockedPosition, spikeRadius,
                 new Color(0.18f, 0.78f, 1f, 0.92f), 0.38f);
             DamagePlayerNear(lockedPosition, spikeRadius, 1.05f,

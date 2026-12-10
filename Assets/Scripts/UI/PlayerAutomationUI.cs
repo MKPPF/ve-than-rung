@@ -20,9 +20,13 @@ namespace TopDownGame.UI
         private TMP_Text attackLabel, pickupLabel, gestureStatus;
         private bool? displayedAttack, displayedPickup, displayedGesture;
         private GestureInputReceiver gestureReceiver;
+        private GestureCameraSession cameraSession;
+        private GestureCameraPreview cameraPreview;
+        private MenuDialog cameraDialog;
 
         public static void Ensure(GameObject owner)
         {
+            if (MobileInputState.Enabled) return;
             if (owner.GetComponent<HudUtilityLayout>() == null)
                 owner.AddComponent<HudUtilityLayout>();
             if (owner.GetComponent<PlayerAutomationUI>() == null)
@@ -54,8 +58,19 @@ namespace TopDownGame.UI
             FantasyEquipmentUI.Box(rect, "NavigationHintBacking", 0, 218, 250, 64, FantasyEquipmentUI.Ink);
             FantasyEquipmentUI.Text(rect, "NavigationHint", "ESC / B: gọn · TAB: rời HUD\nMũi tên / D-pad: chọn nút\nENTER / A: xác nhận",
                 0, 218, 250, 56, 21, FantasyEquipmentUI.TextColor);
-            gestureReceiver = FindAnyObjectByType<GestureInputReceiver>();
+            gestureReceiver = GestureCameraSession.IsSupported
+                ? GestureInputReceiver.GetOrCreate() : FindAnyObjectByType<GestureInputReceiver>();
             gestureReceiver?.RegisterStatusDisplay(gestureStatus.gameObject);
+            cameraSession = gestureReceiver != null ? gestureReceiver.GetComponent<GestureCameraSession>() : null;
+            if (cameraSession != null)
+            {
+                cameraDialog = gameObject.AddComponent<MenuDialog>();
+                cameraPreview = GestureCameraPreview.Create(canvas.transform, 0, 0, 308, 190);
+                var corner = (RectTransform)cameraPreview.Root.transform;
+                corner.anchorMin = corner.anchorMax = corner.pivot = Vector2.zero;
+                corner.anchoredPosition = new Vector2(22, GetComponent<LobbyHUD>() != null ? 178 : 24);
+                cameraPreview.Root.SetActive(false);
+            }
             attackLabel = attackButton.GetComponentInChildren<TMP_Text>();
             pickupLabel = pickupButton.GetComponentInChildren<TMP_Text>();
             Refresh();
@@ -81,7 +96,8 @@ namespace TopDownGame.UI
         private void ToggleGestures()
         {
             if (!CanToggle || gestureReceiver == null) return;
-            gestureReceiver.SetControlEnabled(!gestureReceiver.ControlEnabled);
+            if (cameraSession != null) GestureCameraPanel.Show(cameraDialog, cameraSession);
+            else gestureReceiver.SetControlEnabled(!gestureReceiver.ControlEnabled);
             Refresh();
         }
 
@@ -109,10 +125,19 @@ namespace TopDownGame.UI
             if (displayedGesture != gestures)
             {
                 displayedGesture = gestures;
-                SetState(gestureButton, gestureButton.GetComponentInChildren<TMP_Text>(), "CỬ CHỈ [F8]", gestures);
+                SetState(gestureButton, gestureButton.GetComponentInChildren<TMP_Text>(),
+                    cameraSession != null ? "ĐIỀU KHIỂN TAY" : "CỬ CHỈ [F8]", gestures);
             }
-            string connection = gestureReceiver != null ? gestureReceiver.StatusText : "Chưa có bộ nhận điều khiển tay.";
+            string connection = gestureReceiver == null ? "Chưa có bộ nhận điều khiển tay." :
+                cameraSession != null && (cameraSession.IsRunning || (!gestures && cameraSession.HasError))
+                    ? cameraSession.StatusText : gestureReceiver.StatusText;
             if (gestureStatus.text != connection) gestureStatus.text = connection;
+            if (cameraPreview != null)
+            {
+                Texture texture = cameraSession.ShowInGame && !GameplayState.IsInputBlocked ? cameraSession.Preview : null;
+                cameraPreview.Root.SetActive(texture != null);
+                cameraPreview.Show(texture);
+            }
         }
 
         private static void SetState(Button button, TMP_Text label, string title, bool enabled)
@@ -126,6 +151,7 @@ namespace TopDownGame.UI
         private void OnDestroy()
         {
             if (root != null) Destroy(root);
+            if (cameraPreview != null && cameraPreview.Root != null) Destroy(cameraPreview.Root);
         }
     }
 }

@@ -1,4 +1,5 @@
 using TMPro;
+using TopDownGame.Audio;
 using TopDownGame.Equipment;
 using UnityEngine;
 using UnityEngine.Events;
@@ -85,6 +86,7 @@ namespace TopDownGame.UI
             frame.GetComponent<Image>().raycastTarget = true;
             button.targetGraphic = face;
             EquipmentPanelLayout.StyleButton(button);
+            button.onClick.AddListener(PlayClick);
             if (action != null) button.onClick.AddListener(action);
             TMP_Text text = Text(frame, "Label", label, 8, 4, w - 16, h - 8, 18,
                 primary ? Hex("FFF0CB") : TextColor, TextAlignmentOptions.Center);
@@ -137,6 +139,7 @@ namespace TopDownGame.UI
             button.targetGraphic = face;
             frame.GetComponent<Image>().raycastTarget = true;
             EquipmentPanelLayout.StyleButton(button);
+            button.onClick.AddListener(PlayClick);
             if (select != null) button.onClick.AddListener(select);
             button.interactable = item != null;
             Icon(frame, "Icon", item != null ? item.Icon : null, 12, 10, size - 24, size - 24);
@@ -148,6 +151,8 @@ namespace TopDownGame.UI
             RefreshItemSlot(button, item, selected, equipped, badge);
             return button;
         }
+
+        private static void PlayClick() => GameAudioManager.PlayCue("UI_Click", Vector3.zero);
 
         public static void RefreshItemSlot(Button button, EquipmentData item, bool selected, bool equipped, string badge = null)
         {
@@ -210,7 +215,8 @@ namespace TopDownGame.UI
         public static string SlotLabel(EquipmentSlot slot) => slot switch
         {
             EquipmentSlot.Weapon => "Vũ khí", EquipmentSlot.Helmet => "Mũ",
-            EquipmentSlot.Armor => "Giáp", EquipmentSlot.Pants => "Quần", _ => "Dây chuyền"
+            EquipmentSlot.Armor => "Giáp", EquipmentSlot.Pants => "Quần",
+            EquipmentSlot.Spirit => "Linh thể", _ => "Dây chuyền"
         };
     }
 
@@ -284,16 +290,19 @@ namespace TopDownGame.UI
                 rarity.color = item.RarityColor;
             }
             if (description != null) description.text = item.Description ?? string.Empty;
-            if (state != null) state.text = equipped ? "ĐANG TRANG BỊ" : "SỨC MẠNH  " + power;
-            if (stats != null) stats.text = inventory != null ? BuildStatRows(item, current, inventory) : string.Empty;
+            if (state != null)
+                state.text = equipped ? "ĐANG TRANG BỊ" : item.IsCosmetic ? "NGOẠI HÌNH" : "SỨC MẠNH  " + power;
+            if (stats != null)
+                stats.text = item.IsCosmetic ? "Hiệu ứng đi theo nhân vật khi trang bị." :
+                    inventory != null ? BuildStatRows(item, current, inventory) : string.Empty;
             if (comparison != null)
             {
-                comparison.text = equipped ? "Trang bị này đang được sử dụng." :
+                comparison.text = item.IsCosmetic ? string.Empty : equipped ? "Trang bị này đang được sử dụng." :
                     "So với " + (current != null ? current.DisplayName : "ô đang trống") +
                     "\n<color=" + (delta >= 0 ? "#82C5A1" : "#EB947F") + ">" +
                     (delta >= 0 ? "+" : "") + delta + " sức mạnh</color>";
             }
-            if (value != null) value.text = shop ? price : "SỨC MẠNH  " + power;
+            if (value != null) value.text = shop ? price : item.IsCosmetic ? string.Empty : "SỨC MẠNH  " + power;
             if (ActionLabel != null) ActionLabel.text = shop ? "MUA & TRANG BỊ" : equipped ? "THÁO TRANG BỊ" : "TRANG BỊ";
             if (Action != null) Action.interactable = true;
         }

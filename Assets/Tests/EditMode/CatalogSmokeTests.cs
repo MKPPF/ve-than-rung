@@ -74,7 +74,13 @@ namespace TopDownGame.Tests.EditMode
                 Does.Contain("crystalscorpion"));
             Assert.That(enemies.Select(enemy => enemy.EnemyId),
                 Does.Contain("voidreaver"));
-            Assert.That(equipment, Has.Length.EqualTo(40));
+            Assert.That(equipment.Where(item => !item.IsCosmetic).Count(), Is.EqualTo(40));
+            EquipmentData[] spirits = equipment.Where(item => item.Slot == EquipmentSlot.Spirit).ToArray();
+            Assert.That(spirits.Select(item => item.Element), Is.EquivalentTo(new[]
+            {
+                SpiritElement.Fire, SpiritElement.Ice, SpiritElement.Lightning, SpiritElement.Nature, SpiritElement.Void
+            }));
+            Assert.That(spirits.All(item => item.Icon != null && item.PowerScore == 0), Is.True);
             Assert.That(equipment.Select(item => item.ItemId).Distinct(
                 StringComparer.OrdinalIgnoreCase).Count(), Is.EqualTo(equipment.Length));
         }
@@ -319,11 +325,11 @@ namespace TopDownGame.Tests.EditMode
                 ("Mage", EnemyArchetype.Mage,
                     EnemySignatureSkill.ArcanePhase),
                 ("RiftMage", EnemyArchetype.Mage,
-                    EnemySignatureSkill.ArcanePhase),
+                    EnemySignatureSkill.RiftSeal),
                 ("Tank", EnemyArchetype.Tank,
                     EnemySignatureSkill.SiegeCharge),
                 ("ObsidianGolem", EnemyArchetype.Tank,
-                    EnemySignatureSkill.SiegeCharge),
+                    EnemySignatureSkill.ObsidianFault),
                 ("CrystalScorpion", EnemyArchetype.CrystalScorpion,
                     EnemySignatureSkill.CrystalBurrow),
                 ("VoidReaver", EnemyArchetype.VoidReaver,
@@ -564,7 +570,7 @@ namespace TopDownGame.Tests.EditMode
         }
 
         [Test]
-        public void PlayerPrefabUsesFullExperimentalVitals()
+        public void PlayerPrefabUsesCampaignVitals()
         {
             GameObject playerPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(
                 "Assets/Prefabs/Player/Player.prefab");
@@ -575,14 +581,14 @@ namespace TopDownGame.Tests.EditMode
 
             SerializedObject serializedStats = new SerializedObject(stats);
             Assert.That(serializedStats.FindProperty("experimentalVitals")
-                .boolValue, Is.True);
+                .boolValue, Is.False);
             Assert.That(serializedStats.FindProperty("maxHealth").floatValue,
-                Is.EqualTo(TopDownGame.Player.PlayerStats.ExperimentalMaxHealth));
+                Is.EqualTo(TopDownGame.Player.PlayerStats.DefaultMaxHealth));
             Assert.That(serializedStats.FindProperty("maxMana").floatValue,
-                Is.EqualTo(TopDownGame.Player.PlayerStats.ExperimentalMaxMana));
+                Is.EqualTo(TopDownGame.Player.PlayerStats.DefaultMaxMana));
             Assert.That(serializedStats.FindProperty("manaRegeneration").floatValue,
                 Is.EqualTo(TopDownGame.Player.PlayerStats
-                    .ExperimentalManaRegeneration));
+                    .DefaultManaRegeneration));
         }
 
         [Test]

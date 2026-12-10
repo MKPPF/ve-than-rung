@@ -7,6 +7,7 @@ namespace TopDownGame.Enemies
 {
     public enum EnemySignatureSkill
     {
+        ArchetypeDefault,
         ToxicPounce,
         TricksterDash,
         BackstepVolley,
@@ -14,7 +15,9 @@ namespace TopDownGame.Enemies
         SiegeCharge,
         CrystalBurrow,
         RiftCross,
-        AncientQuake
+        AncientQuake,
+        RiftSeal,
+        ObsidianFault
     }
 
     /// <summary>
@@ -33,22 +36,10 @@ namespace TopDownGame.Enemies
         private float nextReadyTime;
 
         public bool IsPerforming { get; private set; }
-        public EnemySignatureSkill Skill => ResolveSkill(Archetype);
+        public EnemySignatureSkill Skill => (owner != null ? owner : GetComponent<EnemyBase>())
+            ?.Data?.SignatureSkill ?? EnemySignatureSkill.ToxicPounce;
         public string DisplayName => GetDisplayName(Skill);
-        public float Cooldown => ResolveCooldown(Archetype);
-
-        private EnemyArchetype Archetype
-        {
-            get
-            {
-                EnemyBase source = owner != null
-                    ? owner
-                    : GetComponent<EnemyBase>();
-                return source != null && source.Data != null
-                    ? source.Data.Archetype
-                    : EnemyArchetype.Slime;
-            }
-        }
+        public float Cooldown => ResolveCooldown(Skill);
 
         public void Configure(EnemyBase enemy)
         {
@@ -67,6 +58,7 @@ namespace TopDownGame.Enemies
             StopAllCoroutines();
             IsPerforming = false;
             target = null;
+            EnemyCombatVfx.CancelWarnings(owner);
             ScheduleNext(Random.Range(0.52f, 0.76f));
         }
 
@@ -82,7 +74,9 @@ namespace TopDownGame.Enemies
                 combatTarget == null || health == null || !health.IsAlive ||
                 targetDistance > owner.DetectionRange ||
                 !CanUseAtDistance(targetDistance) ||
-                Time.time < nextReadyTime)
+                Time.time < nextReadyTime ||
+                ((Skill == EnemySignatureSkill.RiftSeal || Skill == EnemySignatureSkill.ObsidianFault) &&
+                 !ForestCombatGeometry.HasClearPath(transform.position, combatTarget.position)))
             {
                 return false;
             }
@@ -134,6 +128,10 @@ namespace TopDownGame.Enemies
                     return "Độn Tinh Thể";
                 case EnemySignatureSkill.RiftCross:
                     return "Thập Tự Hư Không";
+                case EnemySignatureSkill.RiftSeal:
+                    return "Song Ấn Khe Nứt";
+                case EnemySignatureSkill.ObsidianFault:
+                    return "Địa Liệt Hắc Diện";
                 default:
                     return "Địa Chấn Cổ Thụ";
             }
@@ -166,11 +164,18 @@ namespace TopDownGame.Enemies
                 case EnemySignatureSkill.RiftCross:
                     yield return RiftCrossRoutine();
                     break;
+                case EnemySignatureSkill.RiftSeal:
+                    yield return RiftSealRoutine();
+                    break;
+                case EnemySignatureSkill.ObsidianFault:
+                    yield return ObsidianFaultRoutine();
+                    break;
                 default:
                     yield return AncientQuakeRoutine();
                     break;
             }
 
+            EnemyCombatVfx.CancelWarnings(owner);
             movement.Stop();
             IsPerforming = false;
             ScheduleNext(1f);
@@ -194,6 +199,7 @@ namespace TopDownGame.Enemies
             yield return new WaitForSeconds(windup * 0.36f);
             if (!CanContinue()) yield break;
             Vector2 impact = transform.position;
+            owner.PlayAttackCue(position: impact);
             EnemyCombatVfx.Burst(impact, radius, color, 0.38f);
             DamageTargetNear(impact, radius, 1.3f, 3f);
             EnemyHazardZone.Spawn(impact, radius * 0.88f, 3.2f, 0.72f,
@@ -218,6 +224,7 @@ namespace TopDownGame.Enemies
             movement.AddImpulse((direction * 7.5f + tangent * 4f));
             yield return new WaitForSeconds(0.2f);
             if (!CanContinue()) yield break;
+            owner.PlayAttackCue();
             EnemyCombatVfx.ForestSlashArc(transform.position, direction,
                 1.12f, color, 0.22f);
             if (ForestCombatGeometry.IsInsideStrike(transform.position,
@@ -226,6 +233,7 @@ namespace TopDownGame.Enemies
             movement.AddImpulse(-tangent * 5.5f + direction * 2.5f);
             yield return new WaitForSeconds(0.14f);
             if (!CanContinue()) yield break;
+            owner.PlayAttackCue();
             EnemyCombatVfx.ForestSlashArc(transform.position, -tangent,
                 1.22f, new Color(1f, 0.42f, 0.1f, 0.82f), 0.25f);
             if (ForestCombatGeometry.IsInsideStrike(transform.position,
@@ -271,6 +279,7 @@ namespace TopDownGame.Enemies
                 0.22f, color);
             yield return new WaitForSeconds(windup);
             if (!CanContinue()) yield break;
+            owner.PlayAttackCue("Enemy_MagicRelease");
             EnemyCombatVfx.Burst(transform.position, 0.9f, color, 0.24f);
             EnemyHazardZone.Spawn(origin, 0.95f, 2.6f, 0.68f,
                 owner.Damage * 0.22f, gameObject,
@@ -301,6 +310,7 @@ namespace TopDownGame.Enemies
             movement.AddImpulse(direction * 10.5f);
             yield return new WaitForSeconds(0.24f);
             if (!CanContinue()) yield break;
+            owner.PlayAttackCue();
             EnemyCombatVfx.Burst(transform.position, 1.5f, color, 0.38f);
             DamageTargetNear(transform.position, 1.55f, 1.48f, 5.2f);
             yield return new WaitForSeconds(0.12f);
@@ -323,6 +333,7 @@ namespace TopDownGame.Enemies
             yield return new WaitForSeconds(windup);
             if (!CanContinue()) yield break;
             movement.AddImpulse(direction * 9f);
+            owner.PlayAttackCue("Enemy_MagicRelease", lockedPosition);
             EnemyCombatVfx.Burst(lockedPosition, radius, color, 0.4f);
             DamageTargetNear(lockedPosition, radius, 1.32f, 3.1f);
             EnemyHazardZone.Spawn(lockedPosition, radius, 3f, 0.75f,
@@ -348,6 +359,7 @@ namespace TopDownGame.Enemies
             movement.AddImpulse(direction * 11.5f);
             yield return new WaitForSeconds(0.2f);
             if (!CanContinue()) yield break;
+            owner.PlayAttackCue();
             EnemyCombatVfx.Burst(transform.position, 1.62f, color, 0.34f);
             DamageTargetNear(transform.position, 1.68f, 1.62f, 4.4f);
             EnemyHazardZone.Spawn(transform.position, 1.5f, 2.8f, 0.66f,
@@ -381,6 +393,7 @@ namespace TopDownGame.Enemies
                 owner.MoveSpeed * 4.8f));
             yield return new WaitForSeconds(windup * 0.3f);
             if (!CanContinue()) yield break;
+            owner.PlayAttackCue("Enemy_Boss", lockedPosition);
             EnemyCombatVfx.Burst(lockedPosition, radius, color, 0.52f);
             DamageTargetNear(lockedPosition, radius, 1.42f, 5.5f);
             yield return new WaitForSeconds(0.12f);
@@ -398,9 +411,84 @@ namespace TopDownGame.Enemies
                 new Color(0.28f, 0.82f, 0.1f, 0.44f));
         }
 
+        private IEnumerator RiftSealRoutine()
+        {
+            const float windup = 0.72f;
+            const float radius = 1.22f;
+            const float recovery = 0.36f;
+            Vector2 direction = DirectionToTarget();
+            float side = (EntityId.ToULong(GetEntityId()) & 1UL) == 0UL ? 1f : -1f;
+            Vector2 first = PredictTargetPosition(0.16f);
+            Vector2 second = first + new Vector2(-direction.y, direction.x) * (2.55f * side);
+            Color primary = new Color(0.76f, 0.4f, 1f, 0.88f);
+            Color secondary = new Color(0.38f, 0.8f, 1f, 0.88f);
+            bool secondReachable = ForestCombatGeometry.HasClearPath(transform.position, second);
+
+            EnemyCombatVfx.TelegraphCircle(first, radius, windup, primary, owner);
+            if (secondReachable)
+                EnemyCombatVfx.TelegraphCircle(second, radius, windup, secondary, owner);
+            characterAnimator?.PlaySkillPhased(direction, windup, 0.1f, recovery, primary);
+            yield return new WaitForSeconds(windup);
+            if (!CanContinue()) yield break;
+
+            owner.PlayAttackCue("Enemy_MagicRelease", first);
+            EnemyCombatVfx.Burst(first, radius, primary, 0.42f);
+            if (ForestCombatGeometry.HasClearPath(first, TargetPosition))
+                DamageTargetNear(first, radius, 1.15f, 0f);
+            if (secondReachable)
+            {
+                EnemyCombatVfx.Burst(second, radius, secondary, 0.42f);
+                if (ForestCombatGeometry.HasClearPath(second, TargetPosition))
+                    DamageTargetNear(second, radius, 1f, 0f);
+            }
+
+            yield return new WaitForSeconds(recovery + 0.1f);
+        }
+
+        private IEnumerator ObsidianFaultRoutine()
+        {
+            const float windup = 0.76f;
+            const float pulseDelay = 0.22f;
+            const float radius = 1.02f;
+            const float recovery = 0.32f;
+            const int pulseCount = 3;
+            Vector2 origin = transform.position;
+            Vector2 direction = DirectionToTarget();
+            Color color = new Color(0.87f, 0.37f, 0.64f, 0.84f);
+            int reachablePulses = 0;
+            for (int i = 0; i < pulseCount; i++)
+            {
+                Vector2 center = origin + direction * (1f + i * 1.75f);
+                if (!ForestCombatGeometry.HasClearPath(origin, center)) break;
+                EnemyCombatVfx.TelegraphCircle(center, radius,
+                    windup + i * pulseDelay, color, owner);
+                reachablePulses++;
+            }
+
+            characterAnimator?.PlaySkillPhased(direction, windup,
+                (pulseCount - 1) * pulseDelay + 0.1f, recovery, color);
+            yield return new WaitForSeconds(windup);
+
+            bool hitTarget = false;
+            for (int i = 0; i < reachablePulses; i++)
+            {
+                if (i > 0) yield return new WaitForSeconds(pulseDelay);
+                if (!CanContinue()) yield break;
+                Vector2 center = origin + direction * (1f + i * 1.75f);
+                owner.PlayAttackCue(position: center);
+                EnemyCombatVfx.Burst(center, radius, color, 0.34f);
+                if (!hitTarget && ForestCombatGeometry.HasClearPath(center, TargetPosition))
+                    hitTarget = DamageTargetNear(center, radius, 1.28f, 3.5f);
+            }
+
+            yield return new WaitForSeconds((pulseCount - Mathf.Max(1, reachablePulses)) * pulseDelay + recovery + 0.1f);
+        }
+
         private void LaunchFan(Vector2 direction, int projectileCount,
             float totalArc, float speed, float damageMultiplier, Color color)
         {
+            owner.PlayAttackCue(Skill == EnemySignatureSkill.BackstepVolley
+                ? "Enemy_ArrowRelease" : "Enemy_MagicRelease");
             int safeCount = Mathf.Max(1, projectileCount);
             float startAngle = safeCount == 1 ? 0f : -totalArc * 0.5f;
             float step = safeCount == 1 ? 0f : totalArc / (safeCount - 1);
@@ -416,19 +504,19 @@ namespace TopDownGame.Enemies
             }
         }
 
-        private void DamageTargetNear(Vector2 position, float radius,
+        private bool DamageTargetNear(Vector2 position, float radius,
             float damageMultiplier, float knockback)
         {
             if (!CanContinue() ||
                 Vector2.Distance(position, target.position) > radius)
             {
-                return;
+                return false;
             }
 
             IDamageable damageable = target.GetComponentInParent<IDamageable>();
             if (damageable == null || !damageable.IsAlive)
             {
-                return;
+                return false;
             }
 
             Vector2 direction = (Vector2)target.position -
@@ -437,6 +525,7 @@ namespace TopDownGame.Enemies
             damageable.TakeDamage(new DamageInfo(dealtDamage, gameObject,
                 target.position, direction, knockback));
             owner.Profile?.ApplyLifeSteal(dealtDamage);
+            return true;
         }
 
         private bool CanContinue()
@@ -477,24 +566,28 @@ namespace TopDownGame.Enemies
 
         private bool CanUseAtDistance(float distance)
         {
-            switch (Archetype)
+            switch (Skill)
             {
-                case EnemyArchetype.Slime:
+                case EnemySignatureSkill.ToxicPounce:
                     return distance <= 4.4f;
-                case EnemyArchetype.Goblin:
+                case EnemySignatureSkill.TricksterDash:
                     return distance >= 0.85f && distance <= 4.8f;
-                case EnemyArchetype.Archer:
+                case EnemySignatureSkill.BackstepVolley:
                     return distance >= 1.8f && distance <=
                         Mathf.Min(owner.AttackRange, 6.2f);
-                case EnemyArchetype.Mage:
+                case EnemySignatureSkill.ArcanePhase:
                     return distance >= 1.4f && distance <=
                         Mathf.Min(owner.AttackRange, 7.2f);
-                case EnemyArchetype.Tank:
+                case EnemySignatureSkill.SiegeCharge:
                     return distance >= 1.1f && distance <= 5f;
-                case EnemyArchetype.CrystalScorpion:
+                case EnemySignatureSkill.CrystalBurrow:
                     return distance >= 1f && distance <= 5.2f;
-                case EnemyArchetype.VoidReaver:
+                case EnemySignatureSkill.RiftCross:
                     return distance >= 0.9f && distance <= 5.6f;
+                case EnemySignatureSkill.RiftSeal:
+                    return distance >= 2.4f && distance <= Mathf.Min(owner.AttackRange, 6.5f);
+                case EnemySignatureSkill.ObsidianFault:
+                    return distance >= 0.8f && distance <= 4.8f;
                 default:
                     return distance <= owner.DetectionRange;
             }
@@ -506,24 +599,28 @@ namespace TopDownGame.Enemies
                 Random.Range(0.9f, 1.1f);
         }
 
-        private static float ResolveCooldown(EnemyArchetype archetype)
+        private static float ResolveCooldown(EnemySignatureSkill skill)
         {
-            switch (archetype)
+            switch (skill)
             {
-                case EnemyArchetype.Slime:
+                case EnemySignatureSkill.ToxicPounce:
                     return 5.8f;
-                case EnemyArchetype.Goblin:
+                case EnemySignatureSkill.TricksterDash:
                     return 5.2f;
-                case EnemyArchetype.Archer:
+                case EnemySignatureSkill.BackstepVolley:
                     return 6.4f;
-                case EnemyArchetype.Mage:
+                case EnemySignatureSkill.ArcanePhase:
                     return 7.2f;
-                case EnemyArchetype.Tank:
+                case EnemySignatureSkill.SiegeCharge:
                     return 7.8f;
-                case EnemyArchetype.CrystalScorpion:
+                case EnemySignatureSkill.CrystalBurrow:
                     return 6.8f;
-                case EnemyArchetype.VoidReaver:
+                case EnemySignatureSkill.RiftCross:
                     return 6.2f;
+                case EnemySignatureSkill.RiftSeal:
+                    return 6.8f;
+                case EnemySignatureSkill.ObsidianFault:
+                    return 7.4f;
                 default:
                     return 8.6f;
             }
@@ -534,6 +631,7 @@ namespace TopDownGame.Enemies
             StopAllCoroutines();
             IsPerforming = false;
             target = null;
+            EnemyCombatVfx.CancelWarnings(owner);
         }
     }
 }

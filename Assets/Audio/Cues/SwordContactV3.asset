@@ -15,9 +15,9 @@ MonoBehaviour:
   clips:
   - {fileID: 8300000, guid: 4b303bf8209462c49b5c10443aac3778, type: 3}
   bus: 2
-  volume: 0.45
-  pitchRange: {x: 0.96, y: 1.04}
-  maxConcurrent: 3
+  volume: 0.29
+  pitchRange: {x: 0.98, y: 1.02}
+  maxConcurrent: 1
   spatial: 0
   minimumDistance: 1.5
   maximumDistance: 14

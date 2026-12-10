@@ -22,7 +22,7 @@ using UnityEngine.UI;
 namespace TopDownGame.Tests.PlayMode
 {
     /// <summary>Exercises unreadable saves through the generated menu and real player, with every preference isolated from the player's campaign.</summary>
-    public sealed class SaveRecoveryFlowTests
+    public sealed partial class SaveRecoveryFlowTests
     {
         private const string Key = "TopDownGame.Tests.Progress.v1";
         private const string Broken = "{\"gold\":3,\"items\":[\"InterruptedWrite\"],";
@@ -67,6 +67,37 @@ namespace TopDownGame.Tests.PlayMode
             Assert.That(Dialog.IsOpen, Is.True);
             Assert.That(GameplayState.IsInputBlocked, Is.True);
             Assert.That(EventSystem.current.currentSelectedGameObject.name, Is.EqualTo("CloseDialog"));
+        }
+
+        [UnityTest]
+        public IEnumerator LoadingOldDemoVitalsKeepsProgressAndArchivesTheOriginalSave()
+        {
+            Assert.That(ProgressSnapshot.TryDeserialize(PlayerPrefs.GetString(Key), out var old), Is.True);
+            old.campaignVitalsInitialized = false;
+            old.maxHealth = 50030f;
+            old.currentHealth = 25015f;
+            old.currentMana = 6250f;
+            old.playerLevel = 4;
+            old.gold = 4275;
+            old.items.Add("IronSword");
+            string original = JsonUtility.ToJson(old);
+            PlayerPrefs.SetString(Key, original);
+
+            Assert.That(Progress.LoadProgress(), Is.True);
+            Assert.That(Progress.MaxHealth, Is.EqualTo(130f));
+            Assert.That(Progress.CurrentHealth, Is.EqualTo(65f));
+            Assert.That(Progress.CurrentMana, Is.EqualTo(25f));
+            Assert.That(Progress.PlayerLevel, Is.EqualTo(4));
+            Assert.That(Progress.Gold, Is.EqualTo(4275));
+            Assert.That(Progress.Items, Does.Contain("IronSword"));
+            Assert.That(PlayerPrefs.GetString(Key + ".Backup"), Is.EqualTo(original));
+
+            string migrated = PlayerPrefs.GetString(Key);
+            Assert.That(migrated, Is.Not.EqualTo(original));
+            Assert.That(Progress.LoadProgress(), Is.True);
+            Assert.That(PlayerPrefs.GetString(Key), Is.EqualTo(migrated));
+            Assert.That(PlayerPrefs.GetString(Key + ".Backup"), Is.EqualTo(original));
+            yield return null;
         }
 
         [UnityTest]
@@ -236,7 +267,12 @@ namespace TopDownGame.Tests.PlayMode
             Button("CloseDialog").onClick.Invoke(); Menu.StartNewGame();
             Button("CloseDialog").onClick.Invoke();
             Assert.That(PlayerPrefs.GetString(Key), Is.EqualTo(Broken)); Assert.That(PlayerPrefs.GetString(Key + ".Backup"), Is.EqualTo("{}"));
-            Menu.StartNewGame(); Button("ConfirmDialog").onClick.Invoke(); yield return Settle();
+            Menu.StartNewGame();
+            Button("ConfirmDialog").onClick.Invoke();
+            Assert.That(PlayerPrefs.GetString(Key), Is.EqualTo(Broken));
+            Button("PickForestWarrior").onClick.Invoke();
+            Button("BeginHeroAdventure").onClick.Invoke();
+            yield return Settle();
             Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo("Lobby"));
             Assert.That(Progress.PlayerLevel, Is.EqualTo(1)); Assert.That(Progress.Gold, Is.EqualTo(2500));
             Assert.That(Progress.Items, Is.Empty); Assert.That(Progress.HunterEssence, Is.Zero);

@@ -1,0 +1,559 @@
+fileFormatVersion: 2
+guid: 1f28416cb25e0c247bf0f21b8dda004c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8185423620081140949
+    second: ThanhGiong_Hero_0
+  - first:
+      213: 8208070191256288872
+    second: ThanhGiong_Hero_1
+  - first:
+      213: -5820832675637928665
+    second: ThanhGiong_Hero_2
+  - first:
+      213: -3248028869958794836
+    second: ThanhGiong_Hero_3
+  - first:
+      213: 5182437673313250713
+    second: ThanhGiong_Hero_4
+  - first:
+      213: 4389554345091828585
+    second: ThanhGiong_Hero_5
+  - first:
+      213: 2072105628090378297
+    second: ThanhGiong_Hero_6
+  - first:
+      213: 7440960342002517109
+    second: ThanhGiong_Hero_7
+  - first:
+      213: 605896788185357600
+    second: ThanhGiong_Hero_8
+  - first:
+      213: 5969193462098713576
+    second: ThanhGiong_Hero_9
+  - first:
+      213: 2494655972164760826
+    second: ThanhGiong_Hero_10
+  - first:
+      213: -5546374066381458105
+    second: ThanhGiong_Hero_11
+  - first:
+      213: -501947689428261497
+    second: ThanhGiong_Hero_12
+  - first:
+      213: -288147472416321737
+    second: ThanhGiong_Hero_13
+  - first:
+      213: -6993324670491159349
+    second: ThanhGiong_Hero_14
+  - first:
+      213: 1307976624253877911
+    second: ThanhGiong_Hero_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ThanhGiong_Hero_0
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 308
+        width: 46
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d4470b0a67789170800000000000000
+      internalID: 8185423620081140949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiong_Hero_1
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 309
+        width: 45
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86ebd49c95ce8e170800000000000000
+      internalID: 8208070191256288872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiong_Hero_2
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 308
+        width: 46
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72d5d97858f383fa0800000000000000
+      internalID: -5820832675637928665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiong_Hero_3
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 309
+        width: 46
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca184e993feace2d0800000000000000
+      internalID: -3248028869958794836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiong_Hero_4
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 212
+        width: 54
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99d207c2b97bbe740800000000000000
+      internalID: 5182437673313250713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiong_Hero_5
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 213
+        width: 48
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96b88758b64daec30800000000000000
+      internalID: 4389554345091828585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiong_Hero_6
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 212
+        width: 49
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9382a6b171991cc10800000000000000
+      internalID: 2072105628090378297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiong_Hero_7
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 213
+        width: 47
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57444d4d10a934760800000000000000
+      internalID: 7440960342002517109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiong_Hero_8
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 116
+        width: 46
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02d965e2be3986800800000000000000
+      internalID: 605896788185357600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiong_Hero_9
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 117
+        width: 44
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8eb5affd3d5d6d250800000000000000
+      internalID: 5969193462098713576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiong_Hero_10
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 116
+        width: 47
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af4ffa1b36cce9220800000000000000
+      internalID: 2494655972164760826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiong_Hero_11
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 117
+        width: 46
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 745f4ed2c225703b0800000000000000
+      internalID: -5546374066381458105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiong_Hero_12
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 20
+        width: 45
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 785ecc36c39b809f0800000000000000
+      internalID: -501947689428261497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiong_Hero_13
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 20
+        width: 52
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73fc2b7866b400cf0800000000000000
+      internalID: -288147472416321737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiong_Hero_14
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 20
+        width: 77
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc41660b348b2fe90800000000000000
+      internalID: -6993324670491159349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiong_Hero_15
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 20
+        width: 68
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79eba2f4fcdd62210800000000000000
+      internalID: 1307976624253877911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ThanhGiong_Hero_0: 8185423620081140949
+      ThanhGiong_Hero_1: 8208070191256288872
+      ThanhGiong_Hero_10: 2494655972164760826
+      ThanhGiong_Hero_11: -5546374066381458105
+      ThanhGiong_Hero_12: -501947689428261497
+      ThanhGiong_Hero_13: -288147472416321737
+      ThanhGiong_Hero_14: -6993324670491159349
+      ThanhGiong_Hero_15: 1307976624253877911
+      ThanhGiong_Hero_2: -5820832675637928665
+      ThanhGiong_Hero_3: -3248028869958794836
+      ThanhGiong_Hero_4: 5182437673313250713
+      ThanhGiong_Hero_5: 4389554345091828585
+      ThanhGiong_Hero_6: 2072105628090378297
+      ThanhGiong_Hero_7: 7440960342002517109
+      ThanhGiong_Hero_8: 605896788185357600
+      ThanhGiong_Hero_9: 5969193462098713576
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

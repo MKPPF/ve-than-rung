@@ -226,7 +226,19 @@ namespace TopDownGame.Tests.PlayMode
             var gamepad = InputSystem.AddDevice<Gamepad>();
             try
             {
-                body.GetComponent<PlayerInput>().SwitchCurrentControlScheme("Gamepad",gamepad);
+                var input = body.GetComponent<PlayerInput>();
+                if (!input.user.valid)
+                {
+                    // A headless run can load the player before any device is present.
+                    // Reinitialize PlayerInput after creating the test gamepad.
+                    input.enabled = false;
+                    input.defaultControlScheme = "Gamepad";
+                    input.enabled = true;
+                }
+
+                Assert.That(input.user.valid, Is.True);
+                input.SwitchCurrentControlScheme("Gamepad", gamepad);
+                Assert.That(input.devices, Does.Contain(gamepad));
                 InputSystem.QueueStateEvent(gamepad, new GamepadState { leftStick = new Vector2(-1,1) }.WithButton(GamepadButton.South));
                 yield return null;
                 yield return null;
@@ -237,6 +249,7 @@ namespace TopDownGame.Tests.PlayMode
                 yield return null;
                 yield return null;
                 Button launcher = GameObject.Find("InventoryLauncher").GetComponent<Button>();
+                Assert.That(launcher.IsInteractable(), Is.True);
                 launcher.Select();
                 InputSystem.QueueStateEvent(gamepad, new GamepadState().WithButton(GamepadButton.South));
                 yield return null;
@@ -286,84 +299,82 @@ namespace TopDownGame.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator DodgeHudRendersReadyActiveAndCooldownInLobbyAndCombatAtCommonAspectRatios()
+        public IEnumerator DodgeHudRendersReadyActiveAndCooldownInCombatAtCommonAspectRatios()
         {
-            foreach (string scene in new[] { "Lobby", "Map01" })
+            const string scene = "Map01";
+            if (scene != SceneManager.GetActiveScene().name)
             {
-                if (scene != SceneManager.GetActiveScene().name)
-                {
-                    yield return SceneManager.LoadSceneAsync(scene);
+                yield return SceneManager.LoadSceneAsync(scene);
+                yield return null;
+                yield return null;
+                FindPlayer();
+                modalOwner = new GameObject("DodgeRenderModal");
+                // The first map frames may have accepted auto-cast before this fixture disables auto combat.
+                // Observe its real timeline instead of bypassing the dodge/cast gate to take a screenshot.
+                float deadline = Time.time + 3f;
+                while ((body.GetComponent<SkillManager>().IsCasting || combat.IsAttacking || movement.IsMovementLocked) && Time.time < deadline)
                     yield return null;
-                    yield return null;
-                    FindPlayer();
-                    modalOwner = new GameObject("DodgeRenderModal");
-                    // The first map frames may have accepted auto-cast before this fixture disables auto combat.
-                    // Observe its real timeline instead of bypassing the dodge/cast gate to take a screenshot.
-                    float deadline = Time.time + 3f;
-                    while ((body.GetComponent<SkillManager>().IsCasting || combat.IsAttacking || movement.IsMovementLocked) && Time.time < deadline)
-                        yield return null;
-                    Assert.That(body.GetComponent<SkillManager>().IsCasting || combat.IsAttacking || movement.IsMovementLocked, Is.False);
-                }
-                Canvas canvas = Object.FindAnyObjectByType<DodgeHUD>().GetComponentInParent<Canvas>();
-                Camera camera = Camera.main;
-                RenderMode oldMode = canvas.renderMode;
-                Camera oldCamera = canvas.worldCamera;
-                int oldSorting = canvas.sortingOrder;
-                RenderTexture target = null;
-                try
+                Assert.That(body.GetComponent<SkillManager>().IsCasting || combat.IsAttacking || movement.IsMovementLocked, Is.False);
+            }
+            Canvas canvas = Object.FindAnyObjectByType<DodgeHUD>().GetComponentInParent<Canvas>();
+            Camera camera = Camera.main;
+            RenderMode oldMode = canvas.renderMode;
+            Camera oldCamera = canvas.worldCamera;
+            int oldSorting = canvas.sortingOrder;
+            RenderTexture target = null;
+            try
+            {
+                canvas.renderMode = RenderMode.ScreenSpaceCamera;
+                canvas.worldCamera = camera;
+                canvas.planeDistance = 1;
+                canvas.sortingOrder = 30000;
+                foreach (string state in new[] { "SanSang", "DangNe", "HoiChieu" })
                 {
-                    canvas.renderMode = RenderMode.ScreenSpaceCamera;
-                    canvas.worldCamera = camera;
-                    canvas.planeDistance = 1;
-                    canvas.sortingOrder = 30000;
-                    foreach (string state in new[] { "SanSang", "DangNe", "HoiChieu" })
+                    if (state == "DangNe")
                     {
-                        if (state == "DangNe")
-                        {
-                            Assert.That(dodge.TryDodge(Vector2.right), Is.True,
-                                scene + ": cooldown=" + dodge.CooldownRemaining + ", locked=" + movement.IsMovementLocked +
-                                ", enabled=" + movement.enabled + ", modal=" + GameplayState.IsInputBlocked +
-                                ", closeFrame=" + GameplayState.ModalClosedThisFrame + ", attacking=" + combat.IsAttacking +
-                                ", casting=" + body.GetComponent<SkillManager>().IsCasting);
-                            yield return new WaitForSeconds(0.08f);
-                        }
-                        if (state == "HoiChieu") dodge.Cancel();
-                        GameplayState.EnterModal(modalOwner);
-                        foreach (Vector2Int size in new[] { new Vector2Int(1920,1080),new Vector2Int(1280,800),new Vector2Int(1024,768) })
-                        {
-                            target = new RenderTexture(size.x,size.y,24);
-                            camera.targetTexture = target;
-                            yield return null;
-                            yield return null;
-                            Transform card = canvas.transform.Find("DodgeCard");
-                            foreach (TMP_Text text in card.GetComponentsInChildren<TMP_Text>())
-                            {
-                                text.ForceMeshUpdate();
-                                Assert.That(text.isTextOverflowing, Is.False, text.name);
-                            }
-                            string label = card.Find("DodgeStatus").GetComponent<TMP_Text>().text;
-                            Assert.That(label, Does.Contain(state == "SanSang" ? "SẴN SÀNG" : state == "DangNe" ? "ĐANG NÉ" : "HỒI:"));
-                            var corners = new Vector3[4];
-                            ((RectTransform)card).GetWorldCorners(corners);
-                            foreach (Vector3 point in corners)
-                            {
-                                Vector3 local = canvas.transform.InverseTransformPoint(point);
-                                Assert.That(((RectTransform)canvas.transform).rect.Contains(local), Is.True);
-                            }
-                            Capture(camera,target,"NeDon_" + scene + "_" + state + "_" + size.x + "x" + size.y);
-                            camera.targetTexture = null; target.Release(); Object.Destroy(target); target = null;
-                        }
-                        GameplayState.ExitModal(modalOwner);
-                        yield return null;
+                        Assert.That(dodge.TryDodge(Vector2.right), Is.True,
+                            scene + ": cooldown=" + dodge.CooldownRemaining + ", locked=" + movement.IsMovementLocked +
+                            ", enabled=" + movement.enabled + ", modal=" + GameplayState.IsInputBlocked +
+                            ", closeFrame=" + GameplayState.ModalClosedThisFrame + ", attacking=" + combat.IsAttacking +
+                            ", casting=" + body.GetComponent<SkillManager>().IsCasting);
+                        yield return new WaitForSeconds(0.08f);
                     }
-                }
-                finally
-                {
+                    if (state == "HoiChieu") dodge.Cancel();
+                    GameplayState.EnterModal(modalOwner);
+                    foreach (Vector2Int size in new[] { new Vector2Int(1920,1080),new Vector2Int(1280,800),new Vector2Int(1024,768) })
+                    {
+                        target = new RenderTexture(size.x,size.y,24);
+                        camera.targetTexture = target;
+                        yield return null;
+                        yield return null;
+                        Transform card = canvas.transform.Find("DodgeCard");
+                        foreach (TMP_Text text in card.GetComponentsInChildren<TMP_Text>())
+                        {
+                            text.ForceMeshUpdate();
+                            Assert.That(text.isTextOverflowing, Is.False, text.name);
+                        }
+                        string label = card.Find("DodgeStatus").GetComponent<TMP_Text>().text;
+                        Assert.That(label, Does.Contain(state == "SanSang" ? "SẴN SÀNG" : state == "DangNe" ? "ĐANG NÉ" : "HỒI:"));
+                        var corners = new Vector3[4];
+                        ((RectTransform)card).GetWorldCorners(corners);
+                        foreach (Vector3 point in corners)
+                        {
+                            Vector3 local = canvas.transform.InverseTransformPoint(point);
+                            Assert.That(((RectTransform)canvas.transform).rect.Contains(local), Is.True);
+                        }
+                        Capture(camera,target,"NeDon_" + scene + "_" + state + "_" + size.x + "x" + size.y);
+                        camera.targetTexture = null; target.Release(); Object.Destroy(target); target = null;
+                    }
                     GameplayState.ExitModal(modalOwner);
-                    canvas.renderMode = oldMode; canvas.worldCamera = oldCamera; canvas.sortingOrder = oldSorting;
-                    camera.targetTexture = null;
-                    if (target != null) { target.Release(); Object.Destroy(target); }
+                    yield return null;
                 }
+            }
+            finally
+            {
+                GameplayState.ExitModal(modalOwner);
+                canvas.renderMode = oldMode; canvas.worldCamera = oldCamera; canvas.sortingOrder = oldSorting;
+                camera.targetTexture = null;
+                if (target != null) { target.Release(); Object.Destroy(target); }
             }
         }
 

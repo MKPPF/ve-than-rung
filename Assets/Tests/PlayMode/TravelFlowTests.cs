@@ -59,6 +59,7 @@ namespace TopDownGame.Tests.PlayMode
         [UnityTest]
         public IEnumerator TravelOwnsFocusAcrossCanvasesAndEscapeReturnsToGameplay()
         {
+            GameObject.Find("CharacterDrawer").transform.Find("Toggle").GetComponent<Button>().onClick.Invoke();
             Button background = GameObject.Find("InventoryLauncher").GetComponent<Button>();
             background.Select();
             yield return Open();

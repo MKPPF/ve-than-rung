@@ -8,7 +8,13 @@ if (-not [IO.Path]::IsPathRooted($BuildDirectory)) { $BuildDirectory = Join-Path
 if (-not [IO.Path]::IsPathRooted($OutputZip)) { $OutputZip = Join-Path $projectRoot $OutputZip }
 $buildRoot = (Resolve-Path -LiteralPath $BuildDirectory).Path
 $zipPath = [IO.Path]::GetFullPath($OutputZip)
-foreach ($required in @('VeThanRung.exe', 'UnityPlayer.dll', 'VeThanRung_Data/globalgamemanagers', 'VeThanRung_Data/boot.config')) {
+$gestureRoot = 'HandGestures'
+$requiredFiles = @('VeThanRung.exe', 'UnityPlayer.dll', 'VeThanRung_Data/globalgamemanagers', 'VeThanRung_Data/boot.config',
+    "$gestureRoot/Runtime/python.exe", "$gestureRoot/Runtime/python313.dll", "$gestureRoot/Runtime/python313.zip",
+    "$gestureRoot/Runtime/python313._pth", "$gestureRoot/Runtime/packages/cv2/cv2.pyd",
+    "$gestureRoot/run_pipeline.py", "$gestureRoot/HandGestureControl.ipynb",
+    "$gestureRoot/models/gesture_mlp.npz", "$gestureRoot/models/hand_landmarker.task")
+foreach ($required in $requiredFiles) {
     if (-not (Test-Path -LiteralPath (Join-Path $buildRoot $required) -PathType Leaf)) { throw "Incomplete build: $required" }
 }
 if (Test-Path -LiteralPath $zipPath) { throw "Archive already exists. Choose a new -OutputZip: $zipPath" }
@@ -28,6 +34,9 @@ try {
         'Assets/ThirdParty/UnityPhysicsExamples2D/LICENSE.md' = 'VeThanRung/Licenses/UnityPhysicsExamples2D-LICENSE.md'
         'Assets/ThirdParty/UnityPhysicsExamples2D/NOTICE.md' = 'VeThanRung/Licenses/UnityPhysicsExamples2D-NOTICE.md'
         'THIRD_PARTY_NOTICES.md' = 'VeThanRung/Licenses/THIRD_PARTY_NOTICES.md'
+        'Tools/GameAudio/README.md' = 'VeThanRung/Licenses/AUDIO_CREDITS.md'
+        'Tools/GameAudio/SCORE_CREDITS.md' = 'VeThanRung/Licenses/SCORE_CREDITS.md'
+        'Tools/GameAudio/COMBAT_CREDITS.md' = 'VeThanRung/Licenses/COMBAT_CREDITS.md'
     }
     foreach ($source in $extras.Keys) {
         [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, (Join-Path $projectRoot $source), $extras[$source]) | Out-Null
@@ -35,7 +44,8 @@ try {
 } finally { $archive.Dispose() }
 $verify = [IO.Compression.ZipFile]::OpenRead($zipPath)
 try {
-    foreach ($name in @('VeThanRung/VeThanRung.exe', 'VeThanRung/UnityPlayer.dll', 'VeThanRung/VeThanRung_Data/globalgamemanagers', 'VeThanRung/READ-ME-FIRST.txt')) {
+    foreach ($relative in $requiredFiles + 'READ-ME-FIRST.txt') {
+        $name = "VeThanRung/$relative"
         if ($null -eq $verify.GetEntry($name)) { throw "Missing archive entry: $name" }
     }
 } finally { $verify.Dispose() }

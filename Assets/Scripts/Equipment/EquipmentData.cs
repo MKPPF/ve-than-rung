@@ -10,7 +10,18 @@ namespace TopDownGame.Equipment
         Helmet,
         Armor,
         Pants,
-        Necklace
+        Necklace,
+        Spirit
+    }
+
+    public enum SpiritElement
+    {
+        None,
+        Fire,
+        Ice,
+        Lightning,
+        Nature,
+        Void
     }
 
     public enum WeaponType
@@ -47,6 +58,7 @@ namespace TopDownGame.Equipment
         [SerializeField, TextArea] private string description;
         [SerializeField] private Sprite icon;
         [SerializeField, Min(0)] private int price = 100;
+        [SerializeField] private SpiritElement spiritElement;
 
         [Header("Stat Bonuses")]
         [SerializeField] private float bonusDamage;
@@ -63,6 +75,8 @@ namespace TopDownGame.Equipment
         public string Description => description;
         public Sprite Icon => icon;
         public int Price => price;
+        public SpiritElement Element => spiritElement;
+        public bool IsCosmetic => slot == EquipmentSlot.Spirit;
         public float BonusDamage => bonusDamage;
         public float BonusArmor => bonusArmor;
         public float BonusMaxHealth => bonusMaxHealth;
@@ -100,7 +114,7 @@ namespace TopDownGame.Equipment
             EquipmentRarity.Mythic => new Color(1f, 0.25f, 0.22f),
             _ => new Color(0.72f, 0.96f, 1f)
         };
-        public int PowerScore => Mathf.Max(1, Mathf.RoundToInt(
+        public int PowerScore => IsCosmetic ? 0 : Mathf.Max(1, Mathf.RoundToInt(
             bonusDamage * 5f + bonusArmor * 4f + bonusMaxHealth * 0.5f +
             bonusCriticalChance * 200f +
             bonusCooldownRate * 200f + price * 0.08f));
@@ -111,6 +125,7 @@ namespace TopDownGame.Equipment
             EquipmentSlot.Armor => "Giáp chiến binh",
             EquipmentSlot.Pants => "Quần chiến binh",
             EquipmentSlot.Necklace => "Dây chuyền",
+            EquipmentSlot.Spirit => "Linh thể",
             _ => weaponType switch
             {
                 WeaponType.Sword => "Kiếm",

@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TopDownGame.Audio;
 using TopDownGame.Combat;
 using TopDownGame.Core;
 using UnityEngine;
@@ -42,6 +43,7 @@ namespace TopDownGame.Skills
 
         private IEnumerator ShowerRoutine(Vector2 center)
         {
+            GameAudioManager.PlayCue("Skill_MeteorFall", center);
             var impacts = new List<Vector2>();
             var indicators = new List<GameObject>();
             int count = Mathf.Max(1, meteorCount + (Level - 1) / 2);
@@ -59,6 +61,10 @@ namespace TopDownGame.Skills
             }
 
             yield return new WaitForSeconds(warningDuration);
+            if (this == null) yield break;
+
+            // The rocks land in the same simulation tick. One cue covers the impact group.
+            GameAudioManager.PlayCue("Skill_MeteorImpact", center);
             float perMeteorDamage = ScaledDamage(0.58f);
             foreach (Vector2 point in impacts)
             {

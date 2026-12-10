@@ -1,3 +1,4 @@
+using TopDownGame.Audio;
 using TopDownGame.Player;
 using UnityEngine;
 
@@ -11,8 +12,11 @@ namespace TopDownGame.Skills
         public override void Cast()
         {
             PlayerHealth health = GetComponent<PlayerHealth>();
-            health?.ActivateShield(damageReduction, duration + (Level - 1) * 0.5f);
-            SpellVfx.Spawn(Data.Presentation,SpellVfxStage.Aura,transform.position,2.2f,duration+(Level-1)*0.5f,transform);
+            float activeDuration = duration + (Level - 1) * 0.5f;
+
+            health?.ActivateShield(damageReduction, activeDuration);
+            GameAudioManager.PlayCue("Skill_Shield", transform.position);
+            SpellVfx.Spawn(Data.Presentation, SpellVfxStage.Aura, transform.position, 2.2f, activeDuration, transform);
         }
     }
 }

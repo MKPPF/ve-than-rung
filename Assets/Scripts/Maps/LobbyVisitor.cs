@@ -12,6 +12,7 @@ namespace TopDownGame.Maps
         [SerializeField, Min(0.1f)] private float acceleration = 2.8f;
         [SerializeField, Min(0)] private float restDuration = 3f;
         [SerializeField, Min(0)] private float initialDelay;
+        [SerializeField] private float[] stopDurations;
         private Rigidbody2D body;
         private Transform player;
         public int RoutePointCount => route == null ? 0 : route.Length;
@@ -21,6 +22,8 @@ namespace TopDownGame.Maps
         public Vector2 Velocity => velocity;
         public float DistanceTravelled { get; private set; }
         public bool IsResting => remainingRest > 0;
+        public int RestingAtIndex => IsResting ? lastStop : -1;
+        private int lastStop = -1;
 
         private void Awake()
         {
@@ -37,17 +40,30 @@ namespace TopDownGame.Maps
             float distance=displacement.magnitude;
             if(distance<0.025f)
             {
-                velocity=Vector2.zero;destination=(destination+1)%route.Length;
-                remainingRest=restDuration;return;
+                body.MovePosition(route[destination]);
+                velocity = Vector2.zero;
+                lastStop = destination;
+                remainingRest = stopDurations != null && stopDurations.Length == route.Length
+                    ? stopDurations[destination] : restDuration;
+                destination = (destination + 1) % route.Length;
+                return;
             }
-            // Yield before crossing the player's feet, without adding a blocking collider.
-            if(player!=null && Vector2.Distance(player.position,body.position)<0.85f &&
-                Vector2.Dot((Vector2)player.position-body.position,displacement)>0)
-            {velocity=Vector2.MoveTowards(velocity,Vector2.zero,acceleration*2*Time.fixedDeltaTime);return;}
-            float brakingSpeed=Mathf.Sqrt(2*acceleration*distance);
-            Vector2 desired=displacement.normalized*Mathf.Min(speed,brakingSpeed);
-            velocity=Vector2.MoveTowards(velocity,desired,acceleration*Time.fixedDeltaTime);
-            Vector2 step=Vector2.ClampMagnitude(velocity*Time.fixedDeltaTime,distance);
+
+            Vector2 direction = displacement / distance;
+            float clearDistance = distance;
+            if (player != null)
+            {
+                Vector2 offset = (Vector2)player.position - body.position;
+                float ahead = Vector2.Dot(offset, direction);
+                float lateral = (offset - direction * ahead).sqrMagnitude;
+                if (ahead > 0f && lateral < 0.48f * 0.48f)
+                    clearDistance = Mathf.Min(distance, Mathf.Max(0f, ahead - 0.64f));
+            }
+            float brakingSpeed = Mathf.Sqrt(2f * acceleration * clearDistance);
+            Vector2 desired = direction * Mathf.Min(speed, brakingSpeed);
+            velocity = Vector2.MoveTowards(velocity, desired, acceleration * Time.fixedDeltaTime);
+            Vector2 step = direction * Mathf.Min(clearDistance, velocity.magnitude * Time.fixedDeltaTime);
+            if (clearDistance == 0f) velocity = Vector2.zero;
             body.MovePosition(body.position+step);DistanceTravelled+=step.magnitude;
         }
         private void OnDisable(){velocity=Vector2.zero;}

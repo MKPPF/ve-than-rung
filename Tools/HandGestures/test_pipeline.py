@@ -37,6 +37,28 @@ class FeatureTests(unittest.TestCase):
 
 
 class ControllerTests(unittest.TestCase):
+    def test_embedded_camera_tries_another_backend_when_the_first_has_no_frame(self):
+        cv2 = pipeline.cv2
+        first = unittest.mock.Mock()
+        first.isOpened.return_value = True
+        first.read.return_value = False, None
+        second = unittest.mock.Mock()
+        second.isOpened.return_value = True
+        image = np.zeros((24, 32, 3), dtype=np.uint8)
+        second.read.return_value = True, image
+        with patch.object(pipeline.sys, "platform", "win32"), patch.object(
+            cv2, "VideoCapture", side_effect=(first, second)
+        ) as open_capture:
+            capture, frame = pipeline.open_camera(1, embedded=True)
+
+        self.assertIs(capture, second)
+        self.assertIs(frame, image)
+        self.assertEqual(open_capture.call_args_list, [
+            unittest.mock.call(1, cv2.CAP_DSHOW), unittest.mock.call(1, cv2.CAP_MSMF),
+        ])
+        first.release.assert_called_once()
+        second.release.assert_not_called()
+
     def test_first_sign_and_changed_sign_fire_without_learned_neutral(self):
         gate = GestureGate()
         self.assertEqual(gate.update("fist", 1), -1)
@@ -154,6 +176,32 @@ class MovementV2Tests(unittest.TestCase):
 
 
 class LiveCastingTests(unittest.TestCase):
+    def test_embedded_preview_sends_jpeg_and_stops_when_unity_leaves(self):
+        import cv2
+
+        session = "a" * 32
+        camera = unittest.mock.Mock()
+        camera.isOpened.return_value = True
+        camera.read.return_value = True, np.zeros((480, 640, 3), dtype=np.uint8)
+        udp = unittest.mock.Mock()
+        udp.recvfrom.side_effect = BlockingIOError
+        with patch.object(cv2, "VideoCapture", return_value=camera), patch.object(cv2, "imshow") as window, \
+             patch.object(pipeline.run_controller.__globals__["socket"], "socket", return_value=udp), \
+             patch.object(pipeline.run_controller.__globals__["time"], "monotonic", side_effect=[0.0, 0.1, 8.2]), \
+             patch.dict(pipeline.run_controller.__globals__, {
+                 "create_detector": lambda: contextlib.nullcontext(None),
+                 "detect": lambda *args: [],
+             }):
+            pipeline.run_controller(loaded_model={}, preview_port=6060, session=session)
+
+        previews = [data for (data, endpoint), _ in udp.sendto.call_args_list if endpoint[1] == 6060]
+        self.assertEqual(len(previews), 1)
+        self.assertTrue(previews[0].startswith(session.encode("ascii")))
+        jpeg = np.frombuffer(previews[0][32:], dtype=np.uint8)
+        self.assertEqual(cv2.imdecode(jpeg, cv2.IMREAD_COLOR).shape, (270, 360, 3))
+        window.assert_not_called()
+        camera.release.assert_called_once()
+
     def run_frames(self, labels, times, release_frames=(), replies=True):
         """Exercise the full camera loop with simulated predictions and UDP ACKs."""
         import cv2

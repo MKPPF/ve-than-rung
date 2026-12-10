@@ -15,6 +15,7 @@ MonoBehaviour:
   enemyId: riftmage
   displayName: "Ph\xE1p S\u01B0 Khe N\u1EE9t"
   archetype: 3
+  signatureSkill: 9
   maxHealth: 245
   damage: 24
   armor: 9

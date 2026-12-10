@@ -22,7 +22,17 @@ namespace TopDownGame.Tests.EditMode
                 try
                 {
                     MapData map = AssetDatabase.LoadAssetAtPath<MapData>("Assets/ScriptableObjects/Maps/" + id + ".asset");
-                    MapDoor door = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<MapDoor>(true)).Single();
+                    GameObject[] roots = scene.GetRootGameObjects();
+                    MapDoor[] doors = roots.SelectMany(r => r.GetComponentsInChildren<MapDoor>(true)).ToArray();
+                    MapDoor door = doors.Single(d => d.name == "MapDoor");
+                    MapDoor returnPortal = doors.Single(d => d.name == "ReturnLobbyPortal");
+                    Transform spawn = roots.Single(r => r.name == "PlayerSpawnPoint").transform;
+                    Assert.That(returnPortal.DestinationScene, Is.EqualTo("Lobby"));
+                    Assert.That(returnPortal.HasValidDestination, Is.True);
+                    Assert.That(returnPortal.RequiredLevel, Is.EqualTo(1));
+                    Assert.That(Vector2.Distance(returnPortal.transform.position, spawn.position),
+                        Is.InRange(2f, 2.5f));
+                    Assert.That(returnPortal.GetComponentInChildren<TextMesh>().text, Is.EqualTo("VỀ TRẠM NGHỈ"));
                     Assert.That(door.DestinationScene, Is.EqualTo(map.NextScene));
                     Assert.That(door.HasValidDestination, Is.True, id);
                     Assert.That(door.InteractionPrompt, Does.Not.Contain(map.NextScene));
@@ -43,7 +53,8 @@ namespace TopDownGame.Tests.EditMode
             var scene = EditorSceneManager.OpenPreviewScene("Assets/Scenes/Map01.unity");
             try
             {
-                var door = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<MapDoor>(true)).Single();
+                var door = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<MapDoor>(true))
+                    .Single(d => d.name == "MapDoor");
                 var serialized = new SerializedObject(door);
                 var scenes = new Dictionary<string,string> { { "Map02", "Assets/Scenes/Map02.unity" }, { "Lobby", "Assets/Scenes/Lobby.unity" } };
                 var enabled = new HashSet<string>(scenes.Keys);

@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
+using TopDownGame.Audio;
 using TopDownGame.Combat;
+using TopDownGame.Core;
 using TopDownGame.Enemies;
 using TopDownGame.Skills;
 using UnityEngine;
@@ -52,6 +54,7 @@ namespace TopDownGame.Player
         }
 
         private readonly HashSet<int> damagedTargets = new HashSet<int>();
+        private readonly HashSet<IDamageable> damagedHeroAttackTargets = new HashSet<IDamageable>();
         private readonly HashSet<EnemyHealth> scannedTargets = new HashSet<EnemyHealth>();
         private readonly List<AutoTargetCandidate> targetCandidates = new List<AutoTargetCandidate>(16);
         private readonly List<AutoTargetCandidate> nearbyTargetPool = new List<AutoTargetCandidate>(16);
@@ -72,12 +75,16 @@ namespace TopDownGame.Player
         private float targetCommitUntil;
         private PlayerDodge dodge;
         private ThanhGiongHeroController thanhGiongHero;
+        private HeroCharacterId previousBasicHero;
+        private float nextComboDeadline;
+        private int comboStep;
 
         public Vector2 AimDirection { get; private set; } = Vector2.right;
         public bool AutoAttackEnabled => autoAttackEnabled;
         public bool HasDetectedEnemyOnce => hasDetectedEnemyOnce;
         public EnemyHealth CurrentAutoTarget => currentAutoTarget;
         public bool IsAttacking => coolingDown;
+        internal bool IsWindingUpAttack => coolingDown && !inPostAttackRecovery;
         public bool CanRunAutoCombat => autoAttackEnabled && !coolingDown && !(dodge != null && dodge.IsDodging) &&
             IsStationaryForAutoCombat() &&
             Time.time >= lastMovementTime + autoCombatResumeDelay;
@@ -153,6 +160,11 @@ namespace TopDownGame.Player
             if (skillManager != null && skillManager.IsCasting) return;
             if (TopDownGame.Core.GameplayState.IsInputBlocked || Time.timeScale <= 0f) return;
             UpdateAimDirection();
+            if (MobileInputState.Enabled)
+            {
+                if (MobileInputState.AttackHeld) TryAttackFromTouch();
+                return;
+            }
 
             if (clickToShoot && Mouse.current != null &&
                 Mouse.current.leftButton.wasPressedThisFrame && !IsPointerOverUI())
@@ -321,7 +333,7 @@ namespace TopDownGame.Player
                         return;
                     }
 
-                    if (hasLineOfSight && !TopDownGame.Core.GestureInputState.IsActive &&
+                    if (hasLineOfSight && !GestureInputState.IsActive && !MobileInputState.Enabled &&
                         skillManager != null && skillManager.TryAutoCast(
                         target.transform.position, targetDistance))
                     {
@@ -339,8 +351,9 @@ namespace TopDownGame.Player
                     // If an obstacle blocks line-of-sight or a ready offensive skill (Q/E/R/F) needs closer range,
                     // establish an obstacle-avoiding route toward the target enemy and rush in.
                     if (canAutoMoveNow && (!hasLineOfSight ||
-                        (!TopDownGame.Core.GestureInputState.IsActive &&
+                        (!GestureInputState.IsActive && !MobileInputState.Enabled &&
                          skillManager != null &&
+                         thanhGiongHero?.IsCustomHeroActive != true &&
                          skillManager.HasReadyOffensiveSkillOutOfRange(targetDistance, out _))))
                     {
                         SteerAutoCombatTowards(target.transform.position, targetDirection);
@@ -430,6 +443,36 @@ namespace TopDownGame.Player
             }
         }
 
+        public bool TryAttackFromTouch()
+        {
+            if (!isActiveAndEnabled || coolingDown || Time.time < nextShotTime || Time.timeScale <= 0f ||
+                GameplayState.IsInputBlocked || GameplayState.ModalClosedThisFrame ||
+                (health != null && !health.IsAlive) || (dodge != null && dodge.IsDodging) ||
+                (skillManager != null && skillManager.IsCasting)) return false;
+
+            if (clickToShoot)
+            {
+                GetTouchTarget(shotRange);
+                return TryShoot(AimDirection);
+            }
+            GetTouchTarget(ResolveEffectiveAutoAttackRange());
+            StartCoroutine(AttackRoutine(AimDirection, false));
+            return true;
+        }
+
+        /// <summary>Uses a visible target within range or the last direction of the touch joystick.</summary>
+        public Vector2 GetTouchTarget(float range)
+        {
+            if (TryFindNearestAutoTarget(range, out EnemyHealth target, out Vector2 direction, out _,
+                requireClearShot: true))
+            {
+                SetAimDirection(direction);
+                return target.transform.position;
+            }
+            if (movement != null) SetAimDirection(movement.ReadInputDirection());
+            return (Vector2)transform.position + AimDirection * range;
+        }
+
         /// <summary>Locks each shot to its click direction, without stopping WASD movement.</summary>
         public bool TryShoot(Vector2 direction)
         {
@@ -447,6 +490,7 @@ namespace TopDownGame.Player
             float damage = stats.RollDamage(1f, out bool critical);
             PlayerShot.Spawn(gameObject, AimDirection, shotSpeed, shotRange,
                 damage, knockback, critical, enemyLayers);
+            GameAudioManager.PlayCue("Player_ShotRelease", transform.position);
             characterAnimator?.PlayShot(AimDirection);
             return true;
         }
@@ -463,7 +507,12 @@ namespace TopDownGame.Player
 
         private void UpdateAimDirection()
         {
-            if (TopDownGame.Core.GestureInputState.IsActive)
+            if (MobileInputState.Enabled)
+            {
+                if (movement != null) SetAimDirection(movement.ReadInputDirection());
+                return;
+            }
+            if (GestureInputState.IsActive)
             {
                 SetAimDirection(TopDownGame.Core.GestureInputState.Aim);
                 return;
@@ -488,7 +537,7 @@ namespace TopDownGame.Player
 
         private bool TryFindNearestAutoTarget(float searchRange,
             out EnemyHealth target, out Vector2 targetDirection,
-            out float targetDistance)
+            out float targetDistance, bool requireClearShot = false)
         {
             target = null;
             targetDirection = Vector2.zero;
@@ -528,6 +577,7 @@ namespace TopDownGame.Player
                 }
 
                 bool clearSight = movement == null || movement.HasClearLineOfSightTo(enemyPos);
+                if (requireClearShot && (!clearSight || distance > searchRange)) continue;
                 // Prioritize reachable enemies in clear sight when another target dodges behind walls,
                 // while still picking walled enemies and routing around obstacles when needed.
                 float score = distance + (clearSight ? 0f : 2.25f);
@@ -625,41 +675,55 @@ namespace TopDownGame.Player
                 Vector2 lockedAttackDirection = attackDirection.sqrMagnitude > 0.001f
                     ? attackDirection.normalized
                     : AimDirection;
+                if (thanhGiongHero == null)
+                    thanhGiongHero = GetComponent<ThanhGiongHeroController>();
+
+                HeroCharacterId attackHero = thanhGiongHero != null ? thanhGiongHero.CurrentHero : HeroCharacterId.ForestWarrior;
+                bool useCustomHeroAttack = thanhGiongHero != null && thanhGiongHero.IsCustomHeroActive;
+                if (useCustomHeroAttack && (thanhGiongHero.IsExecutingSkill ||
+                    dodge != null && dodge.IsDodging))
+                    yield break;
+                if (previousBasicHero != attackHero || Time.time > nextComboDeadline)
+                    comboStep = 0;
+                previousBasicHero = attackHero;
                 float adjustedCooldown = attackCooldown / Mathf.Max(0.1f, stats.CooldownRate);
-                float impactDelay = Mathf.Min(0.11f, adjustedCooldown * 0.3f);
-                float animationTime = Mathf.Min(0.34f, adjustedCooldown);
+                (float windup, float cycle, float windupFraction) = attackHero switch
+                {
+                    HeroCharacterId.AnDuongVuong => (0.14f, 0.34f, 0.41f),
+                    HeroCharacterId.SonTinh => (0.20f, 0.43f, 0.48f),
+                    HeroCharacterId.ThanhGiong => comboStep == 1 ? (0.15f, 0.38f, 0.38f) : (0.11f, 0.32f, 0.32f),
+                    _ => (0.11f, 0.34f, 0.30f)
+                };
+                float impactDelay = Mathf.Min(windup, adjustedCooldown * windupFraction);
+                float animationTime = Mathf.Min(cycle, adjustedCooldown);
                 // Manual attacks deliberately commit the player to their windup.
                 // Auto combat must stay interruptible: locking PlayerMovement here
                 // clears its click destination before WantsToMove can cancel the
                 // automatic attack, which makes a nearby enemy feel like a wall.
                 if (!automatic)
                 {
-                    movement?.LockMovement(animationTime);
+                    movement?.LockMovement(useCustomHeroAttack ? impactDelay : animationTime);
                 }
-                if (thanhGiongHero == null)
-                {
-                    thanhGiongHero = GetComponent<ThanhGiongHeroController>();
-                }
-                bool useCustomHeroAttack = thanhGiongHero != null && thanhGiongHero.IsCustomHeroActive;
+                bool crossbow = attackHero == HeroCharacterId.AnDuongVuong;
+                PlayerHealth health = GetComponent<PlayerHealth>();
                 float effectiveRange = useCustomHeroAttack
                     ? Mathf.Max(attackRange, thanhGiongHero.CustomNormalAttackRange)
                     : attackRange;
-                float effectiveArc = useCustomHeroAttack
-                    ? Mathf.Max(attackArc, thanhGiongHero.CustomNormalAttackArc)
-                    : attackArc;
+                float effectiveArc = crossbow ? thanhGiongHero.CustomNormalAttackArc : useCustomHeroAttack
+                    ? Mathf.Max(attackArc, thanhGiongHero.CustomNormalAttackArc) : attackArc;
 
-                if (useCustomHeroAttack)
-                {
+                if (thanhGiongHero?.HasHumanAnimator == true)
+                    characterAnimator?.PlayHeroAction(lockedAttackDirection, animationTime, impactDelay);
+                else if (useCustomHeroAttack)
                     thanhGiongHero.NotifyCustomNormalAttack(lockedAttackDirection, animationTime);
-                }
                 else
-                {
                     characterAnimator?.PlayAttack(lockedAttackDirection, animationTime);
-                }
 
                 float impactTime = Time.time + impactDelay;
                 while (Time.time < impactTime)
                 {
+                    if (health != null && !health.IsAlive || thanhGiongHero != null && thanhGiongHero.CurrentHero != attackHero)
+                        yield break;
                     if (automatic && (!autoAttackEnabled || (movement != null && movement.WantsToMove)))
                     {
                         lastMovementTime = Time.time;
@@ -683,6 +747,7 @@ namespace TopDownGame.Player
                         {
                             lockedAttackDirection = liveDelta.normalized;
                             AimDirection = lockedAttackDirection;
+                            characterAnimator?.AimHeroAction(lockedAttackDirection);
                         }
 
                         float rawDist = Vector2.Distance(origin, currentAutoTarget.transform.position);
@@ -699,17 +764,66 @@ namespace TopDownGame.Player
                     yield return null;
                 }
 
+                if (health != null && !health.IsAlive || thanhGiongHero != null && thanhGiongHero.CurrentHero != attackHero)
+                    yield break;
+
+                float recoveryTime = Mathf.Max(0.08f, animationTime - impactDelay);
+                characterAnimator?.ImpactHeroAction(lockedAttackDirection, recoveryTime);
+                if (!crossbow)
+                {
+                    string releaseCue = attackHero == HeroCharacterId.SonTinh
+                        ? "Player_StoneStrike" : "Player_SwordSwing";
+                    GameAudioManager.PlayCue(releaseCue, transform.position);
+                }
                 damagedTargets.Clear();
+                damagedHeroAttackTargets.Clear();
                 float damageMultiplier = useCustomHeroAttack
                     ? thanhGiongHero.CustomNormalAttackDamageMultiplier
                     : 1f;
+                bool giongReturnSweep = attackHero == HeroCharacterId.ThanhGiong && comboStep == 1;
+                if (giongReturnSweep)
+                {
+                    effectiveArc = Mathf.Min(170f, effectiveArc + 30f);
+                    damageMultiplier *= 1.22f;
+                }
                 float effectiveKnockback = useCustomHeroAttack
                     ? Mathf.Max(knockback, thanhGiongHero.CustomNormalAttackKnockback)
                     : knockback;
 
-                Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, effectiveRange, enemyLayers);
                 float damage = stats.RollDamage(damageMultiplier, out bool critical);
+                if (crossbow)
+                {
+                    PlayerShot.SpawnBronzeBolt(gameObject, lockedAttackDirection, 29f, effectiveRange, damage,
+                        effectiveKnockback, critical, enemyLayers, HeroCombatCue.Bronze, thanhGiongHero.CrossbowVisualHeight);
+                    Vector2 muzzle = thanhGiongHero.BoltMuzzle(lockedAttackDirection);
+                    GameAudioManager.PlayCue("Player_Crossbow", muzzle);
+                    HeroTechniqueVfx.Muzzle(gameObject, muzzle,
+                        lockedAttackDirection, HeroEffectStyle.Bronze, 0.66f);
+                }
+                else if (thanhGiongHero != null &&
+                    (attackHero == HeroCharacterId.ForestWarrior || thanhGiongHero.HasHumanAnimator))
+                {
+                    Vector2 origin = transform.position;
+                    switch (attackHero)
+                    {
+                        case HeroCharacterId.SonTinh:
+                            HeroTechniqueVfx.Ground(gameObject, origin + lockedAttackDirection * (effectiveRange * 0.63f),
+                                lockedAttackDirection, effectiveRange * 0.48f, HeroEffectStyle.Earth, 0.30f);
+                            break;
+                        case HeroCharacterId.ThanhGiong:
+                            HeroTechniqueVfx.Sweep(gameObject, origin + Vector2.up * 0.16f, lockedAttackDirection,
+                                effectiveRange, effectiveArc, HeroEffectStyle.Bamboo, 0.20f, giongReturnSweep);
+                            break;
+                        default:
+                            HeroCombatCue.Sweep(gameObject, origin, lockedAttackDirection, effectiveRange, effectiveArc,
+                                HeroCombatCue.Forest, 0.16f);
+                            break;
+                    }
+                }
 
+                Collider2D[] hits = crossbow ? System.Array.Empty<Collider2D>() :
+                    Physics2D.OverlapCircleAll(transform.position, effectiveRange, enemyLayers);
+                bool playMeleeImpact = attackHero != HeroCharacterId.SonTinh;
                 foreach (Collider2D hit in hits)
                 {
                     Vector2 direction = (Vector2)hit.transform.position - (Vector2)transform.position;
@@ -721,20 +835,38 @@ namespace TopDownGame.Player
                     }
 
                     IDamageable damageable = hit.GetComponentInParent<IDamageable>();
-                    int id = hit.transform.root.gameObject.GetHashCode();
-                    if (hit.CompareTag("Player") || damageable == null ||
-                        !damageable.IsAlive || !damagedTargets.Add(id))
+                    if (hit.CompareTag("Player") || damageable == null || !damageable.IsAlive)
+                        continue;
+                    bool hitNewTarget = useCustomHeroAttack
+                        ? (movement == null || movement.HasClearLineOfSightTo(hit.ClosestPoint(transform.position))) &&
+                            damagedHeroAttackTargets.Add(damageable)
+                        : damagedTargets.Add(hit.transform.root.gameObject.GetHashCode());
+                    if (!hitNewTarget)
                     {
                         continue;
                     }
 
                     hasDetectedEnemyOnce = true;
+                    Vector2 contact = hit.ClosestPoint(transform.position);
                     damageable.TakeDamage(new DamageInfo(damage, gameObject,
-                        hit.ClosestPoint(transform.position), direction, effectiveKnockback, critical));
+                        contact, direction, effectiveKnockback, critical));
+                    if (playMeleeImpact)
+                    {
+                        GameAudioManager.PlayCue("Player_MeleeImpact", contact);
+                        playMeleeImpact = false;
+                    }
+                    if (attackHero == HeroCharacterId.SonTinh)
+                        hit.GetComponentInParent<EnemyMovement>()?.ApplySlow(0.72f, 0.7f);
                 }
 
                 inPostAttackRecovery = true;
-                bool whiffedDueToDodge = automatic && damagedTargets.Count == 0;
+                if (attackHero == HeroCharacterId.ThanhGiong)
+                {
+                    comboStep = damagedHeroAttackTargets.Count > 0 ? (comboStep + 1) % 2 : 0;
+                    nextComboDeadline = Time.time + 1.05f;
+                }
+                bool whiffedDueToDodge = automatic && !crossbow &&
+                    (useCustomHeroAttack ? damagedHeroAttackTargets.Count == 0 : damagedTargets.Count == 0);
                 if (whiffedDueToDodge)
                 {
                     NotifyTargetDodged(true);

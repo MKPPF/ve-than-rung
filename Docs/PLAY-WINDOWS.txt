@@ -1,8 +1,8 @@
-VE THAN RUNG - WINDOWS DEMO
+TAN TICH NHAT THUC 5.2.1 - WINDOWS
 
 Giai nen TOAN BO thu muc VeThanRung, sau do mo VeThanRung.exe.
 Khong chay EXE trong ZIP. Khong tach EXE khoi VeThanRung_Data,
-UnityPlayer.dll, MonoBleedingEdge va cac file di kem.
+UnityPlayer.dll, MonoBleedingEdge, HandGestures va cac file di kem.
 
 Windows 64-bit, DirectX 11. Khong can cai Unity hay dang nhap GitHub.
 Game choi don; khong can cap quyen truy cap mang cho choi offline.
@@ -12,8 +12,14 @@ WASD / mui ten / chuot trai: di chuyen. Chuot phai / J: danh.
 Q E R F: ky nang. E uu tien tuong tac khi o gan doi tuong.
 I: hanh trang. P: tiem nang. K: ky nang. Esc: tam dung / dong bang.
 Mo Huong dan trong menu game de xem noi dung tieng Viet day du.
+Cai dat co am luong tong, nhac nen, am thanh moi truong va hieu ung.
+Chon Dieu khien tay > Bat camera > Cho phep de dung webcam. Ban Windows
+da kem bo nhan dien va model. Khong can cai Python hay mo notebook.
+May can webcam hoat dong. Neu Windows hoi quyen camera, chon Cho phep.
+Nut Cai dat quyen trong game mo trang camera cua Windows.
 
-Save luu rieng tren may. Choi moi thay the save sau khi xac nhan.
+Save luu rieng tren may. Khi Choi moi, chon nhan vat va bam Vao hanh trinh
+de bat dau ban luu moi. Cong Ve tram nghi nam gan loi vao moi vung san.
 Dung menu Tam dung > Luu va ve man hinh chinh truoc khi roi game.
 
 Tai nguyen ben thu ba: xem thu muc Licenses di kem.

@@ -56,8 +56,91 @@ namespace TopDownGame.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator SpiritPurchaseOrbitsPlayerAndPersistsAcrossScenes()
+        {
+            EquipmentData necklace = inventory.Catalog.First(item => item.Slot == EquipmentSlot.Necklace);
+            Progress.AddUniqueItem(necklace.ItemId);
+            Assert.That(inventory.Equip(necklace), Is.True);
+            float armor = stats.Armor;
+            shop.Open(player);
+            Click("TabSpirit");
+            Click("spirit_fireCard");
+            Click("Action");
+            shop.Close();
+            yield return null;
+
+            Transform orbit = player.transform.Find("LinhTheOrbit");
+            Assert.That(orbit, Is.Not.Null);
+            SpriteRenderer lead = orbit.Find("LeadSpark0").GetComponent<SpriteRenderer>();
+            SpriteRenderer accent = orbit.Find("Accent0").GetComponent<SpriteRenderer>();
+            SpriteRenderer risingGlint = orbit.Find("SpiritAscension/RisingGlint0").GetComponent<SpriteRenderer>();
+            Assert.That(lead.sprite.name, Is.EqualTo("SpiritEmber"));
+            Assert.That(accent.sprite.name, Is.EqualTo("SpiritFlame"));
+            Assert.That(risingGlint.sprite.name, Is.EqualTo("SpiritJewelGlint"));
+            Assert.That(inventory.GetEquipped(EquipmentSlot.Necklace), Is.EqualTo(necklace));
+            Assert.That(stats.Armor, Is.EqualTo(armor));
+            Assert.That(lead.bounds.size.x, Is.LessThan(0.40f), "The spark head should leave the hero readable.");
+            SpriteRenderer avatar = player.GetComponent<PlayerMovement>().VisualRenderer;
+            MeshRenderer frontTrail = orbit.Find("FrontTrail0").GetComponent<MeshRenderer>();
+            MeshRenderer backTrail = orbit.Find("BackTrail0").GetComponent<MeshRenderer>();
+            Vector2 minimum = lead.transform.localPosition;
+            Vector2 maximum = minimum;
+            float lowestGlint = float.PositiveInfinity;
+            float highestGlint = float.NegativeInfinity;
+            bool splitAcrossAvatar = false;
+            var orbitSample = new WaitForSeconds(0.17f);
+            for (int sample = 0; sample < 16; sample++)
+            {
+                yield return orbitSample;
+                minimum = Vector2.Min(minimum, lead.transform.localPosition);
+                maximum = Vector2.Max(maximum, lead.transform.localPosition);
+                splitAcrossAvatar |= frontTrail.enabled && backTrail.enabled &&
+                    frontTrail.sortingOrder > avatar.sortingOrder && backTrail.sortingOrder < avatar.sortingOrder;
+                if (risingGlint.color.a > 0.12f)
+                {
+                    float height = risingGlint.transform.localPosition.y;
+                    lowestGlint = Mathf.Min(lowestGlint, height);
+                    highestGlint = Mathf.Max(highestGlint, height);
+                }
+            }
+            Assert.That(minimum.x, Is.LessThan(-1.20f));
+            Assert.That(maximum.x, Is.GreaterThan(1.20f));
+            Assert.That(minimum.y, Is.LessThan(-0.70f), "The orbit should swing down to the boots.");
+            Assert.That(maximum.y, Is.GreaterThan(0.55f), "The orbit should swing up behind the shoulders.");
+            Assert.That(splitAcrossAvatar, Is.True);
+            Assert.That(lowestGlint, Is.LessThan(-0.25f), "The sparkle should start below the waist.");
+            Assert.That(highestGlint, Is.GreaterThan(0.82f), "The sparkle should rise above the shoulders.");
+
+            EquipmentData ice = inventory.FindById("spirit_ice");
+            shop.Open(player);
+            Click("spirit_iceCard");
+            Click("Action");
+            shop.Close();
+            yield return null;
+            Assert.That(lead.sprite.name, Is.EqualTo("SpiritShard"));
+            Assert.That(accent.sprite.name, Is.EqualTo("SpiritFrostCrystal"));
+            Assert.That(Progress.LoadProgress(), Is.True);
+            Assert.That(Progress.GetEquippedItemId(EquipmentSlot.Spirit), Is.EqualTo(ice.ItemId));
+
+            yield return SceneManager.LoadSceneAsync("Lobby");
+            yield return null;
+            GameObject resumed = GameObject.FindWithTag("Player");
+            var resumedInventory = resumed.GetComponent<EquipmentInventory>();
+            Assert.That(resumedInventory.GetEquipped(EquipmentSlot.Spirit), Is.EqualTo(ice));
+            Transform resumedOrbit = resumed.transform.Find("LinhTheOrbit");
+            Assert.That(resumedOrbit.gameObject.activeSelf, Is.True);
+            Transform resumedAscension = resumedOrbit.Find("SpiritAscension");
+            Assert.That(resumedAscension.gameObject.activeInHierarchy, Is.True);
+            Assert.That(resumedInventory.Unequip(EquipmentSlot.Spirit, out _), Is.True);
+            Assert.That(resumedAscension.gameObject.activeInHierarchy, Is.False);
+            Assert.That(Progress.LoadProgress(), Is.True);
+            Assert.That(Progress.GetEquippedItemId(EquipmentSlot.Spirit), Is.Null.Or.Empty);
+        }
+
+        [UnityTest]
         public IEnumerator BrowsingKeepsFocusDoesNotSpendAndEscapeRestoresTheLobby()
         {
+            GameObject.Find("CharacterDrawer").transform.Find("Toggle").GetComponent<Button>().onClick.Invoke();
             Button background = Button("InventoryLauncher");
             background.Select();
             Object.FindAnyObjectByType<WeaponShopNpc>().Interact(player);

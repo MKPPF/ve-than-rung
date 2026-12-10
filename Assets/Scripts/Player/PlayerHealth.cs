@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using TopDownGame.Audio;
 using TopDownGame.Combat;
 using TopDownGame.Save;
 using UnityEngine;
@@ -18,6 +19,9 @@ namespace TopDownGame.Player
         private float currentHealth;
         private bool invulnerable;
         private float shieldReduction;
+        private float heroGuardReduction;
+        private float heroGuardUntil;
+        private float merchantWardUntil;
         private float dodgeInvulnerableUntil;
 
         public event Action<float, float> HealthChanged;
@@ -25,11 +29,29 @@ namespace TopDownGame.Player
 
         public bool IsAlive { get; private set; } = true;
         public float CurrentHealth => currentHealth;
+        public float MerchantWardRemaining => IsAlive
+            ? Mathf.Clamp(merchantWardUntil - Time.time, 0f, LobbyGoods.WardSeconds)
+            : 0f;
         public bool IsDodgeInvulnerable => IsAlive && Time.time < dodgeInvulnerableUntil;
 
         /// <summary>A separate scaled-time window cannot erase post-hit immunity or disable physics contacts.</summary>
         public void BeginDodgeInvulnerability(float duration) => dodgeInvulnerableUntil = Time.time + Mathf.Max(0f, duration);
         public void EndDodgeInvulnerability() => dodgeInvulnerableUntil = Time.time;
+
+        internal void SetHeroGuard(float reduction, float duration)
+        {
+            heroGuardReduction = Mathf.Clamp01(reduction);
+            heroGuardUntil = Time.time + duration;
+        }
+
+        internal void ClearHeroGuard() => heroGuardUntil = Time.time;
+
+        internal void SetMerchantWard(float duration)
+            => merchantWardUntil = Time.time + Mathf.Clamp(duration, 0f, LobbyGoods.WardSeconds);
+
+        private float ActiveShieldReduction => Mathf.Max(shieldReduction,
+            Mathf.Max(Time.time < heroGuardUntil ? heroGuardReduction : 0f,
+                MerchantWardRemaining > 0f ? LobbyGoods.WardReduction : 0f));
 
         private void Awake()
         {
@@ -58,13 +80,17 @@ namespace TopDownGame.Player
             float amount = damageInfo.IgnoreArmor
                 ? damageInfo.Amount
                 : stats.ReduceDamage(damageInfo.Amount);
-            amount *= 1f - Mathf.Clamp01(shieldReduction);
+            amount *= 1f - Mathf.Clamp01(ActiveShieldReduction);
             currentHealth = Mathf.Max(0f, currentHealth - amount);
             HealthChanged?.Invoke(currentHealth, stats.MaxHealth);
             DamagePopup.Spawn(transform.position + Vector3.up, amount,
                 damageInfo.IsCritical, damagePopupPrefab);
             GetComponent<PlayerCharacterAnimator>()?.PlayHit(damageInfo.Direction);
-            if (amount > 0f) TopDownGame.Core.CombatFeedback.PlayerHit(damageInfo);
+            if (amount > 0f)
+            {
+                if (currentHealth > 0f) GameAudioManager.PlayCue("Player_Hit", transform.position);
+                TopDownGame.Core.CombatFeedback.PlayerHit(damageInfo);
+            }
 
             if (body != null && damageInfo.Knockback > 0f)
             {
@@ -113,7 +139,7 @@ namespace TopDownGame.Player
             }
 
             float applied = amount *
-                (1f - Mathf.Clamp01(shieldReduction));
+                (1f - Mathf.Clamp01(ActiveShieldReduction));
             float previousHealth = currentHealth;
             currentHealth = Mathf.Max(0f, currentHealth - applied);
             float healthLost = previousHealth - currentHealth;
@@ -171,6 +197,7 @@ namespace TopDownGame.Player
             }
 
             IsAlive = false;
+            GameAudioManager.PlayCue("Game_Over", transform.position);
             GetComponent<PlayerDodge>()?.Cancel();
             Died?.Invoke();
             if (movement != null)

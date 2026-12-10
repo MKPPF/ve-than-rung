@@ -37,6 +37,7 @@ namespace TopDownGame.Tests.PlayMode
         private GameProgressManager Progress => GameProgressManager.Instance;
         private GameObject Player => GameObject.FindWithTag("Player");
         private EnemySpawnManager Spawner => EnemySpawnManager.Instance;
+        private MapDoor ForwardDoor => GameObject.Find("MapDoor").GetComponent<MapDoor>();
         private static IEnumerator Settle() { yield return null; yield return null; yield return null; }
 
         [UnitySetUp]
@@ -108,7 +109,7 @@ namespace TopDownGame.Tests.PlayMode
                 Assert.That(label.isTextOverflowing, Is.False, label.text);
                 Assert.That(TerrainClear(enemy.GetComponent<PooledEnemy>().HomePosition), Is.True);
             }
-            Assert.That(Object.FindAnyObjectByType<MapDoor>().CanInteract, Is.True);
+            Assert.That(ForwardDoor.CanInteract, Is.True);
         }
 
         [UnityTest]
@@ -158,7 +159,7 @@ namespace TopDownGame.Tests.PlayMode
                 Assert.That(Spawner.SpawnPoints.Any(p => Vector2.Distance(p, home) <= 0.301f), Is.True);
                 Assert.That(TerrainClear(home), Is.True);
             }
-            Assert.That(Object.FindAnyObjectByType<MapDoor>().CanInteract, Is.True);
+            Assert.That(ForwardDoor.CanInteract, Is.True);
             Progress.CaptureActivePlayer();
             Assert.That(Progress.Gold, Is.EqualTo(stats.Gold));
         }
@@ -190,7 +191,7 @@ namespace TopDownGame.Tests.PlayMode
             Assert.That(rewardUI.IsOpen, Is.False); Assert.That(chest.CanInteract, Is.False);
             Assert.That(stats.Gold, Is.GreaterThan(goldBefore));
             int gold = stats.Gold, level = stats.Level, xp = stats.Experience;
-            var door = Object.FindAnyObjectByType<MapDoor>();
+            var door = ForwardDoor;
             yield return Walk((Vector2)door.transform.position + Vector2.left * 0.8f);
             Assert.That(MapManager.Instance.RemainingEnemies, Is.GreaterThan(0));
             Assert.That(door.CanInteract, Is.True); Assert.That(Progress.IsRegionUnlocked("BossMap01"), Is.False);
@@ -221,7 +222,7 @@ namespace TopDownGame.Tests.PlayMode
             chest.Interact(Player.GetComponent<PlayerInteraction>());
             yield return Render("RuongKyNang", GameObject.Find("SkillSelectionPanel").transform);
             EventSystem.current.currentSelectedGameObject.GetComponent<Button>().onClick.Invoke();
-            var door = Object.FindAnyObjectByType<MapDoor>();
+            var door = ForwardDoor;
             Player.GetComponent<Rigidbody2D>().position = door.transform.position + Vector3.left * 0.8f; Physics2D.SyncTransforms();
             camera.transform.position = new Vector3(10.5f,6f,-10); yield return Settle();
             Assert.That(Player.GetComponent<PlayerInteraction>().HasTarget, Is.True);

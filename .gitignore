@@ -8,6 +8,9 @@
 !/ProjectSettings/
 !/Tools/
 !/Docs/
+!/CloudSave/
+!/compose.yaml
+!/compose.multiplayer.yaml
 
 # Unity generated / personal state. Keep ALL gameplay .meta files.
 /Assets/Screenshots/
@@ -20,7 +23,12 @@
 /Tools/*
 !/Tools/UnityRequest.cjs
 !/Tools/Package-Windows.ps1
+!/Tools/Build-Android.ps1
 !/Tools/HandGestures/
+!/Tools/HeroAnimation/
+!/Tools/GameAudio/
+!/Tools/Multiplayer/
+/Tools/GameAudio/__pycache__/
 
 # IDE, credentials, local configuration and logs anywhere in tracked folders.
 **/.vs/
@@ -42,6 +50,7 @@
 *.orig
 .env
 .env.*
+!/.env.example
 *.pem
 *.pfx
 *.p12

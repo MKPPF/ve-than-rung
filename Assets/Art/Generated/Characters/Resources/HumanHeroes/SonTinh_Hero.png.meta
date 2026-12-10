@@ -1,0 +1,559 @@
+fileFormatVersion: 2
+guid: 1d172a90094ed684bb02961adc33bc63
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1560182020617824519
+    second: SonTinh_Hero_0
+  - first:
+      213: -840807851952186083
+    second: SonTinh_Hero_1
+  - first:
+      213: 5392990578831400307
+    second: SonTinh_Hero_2
+  - first:
+      213: 7385051842605284990
+    second: SonTinh_Hero_3
+  - first:
+      213: -7793980321689848862
+    second: SonTinh_Hero_4
+  - first:
+      213: 3215125598520383905
+    second: SonTinh_Hero_5
+  - first:
+      213: 740542544360940066
+    second: SonTinh_Hero_6
+  - first:
+      213: 8801803706069157827
+    second: SonTinh_Hero_7
+  - first:
+      213: -5693409319977953318
+    second: SonTinh_Hero_8
+  - first:
+      213: 8622164274536742929
+    second: SonTinh_Hero_9
+  - first:
+      213: 7472171186484889874
+    second: SonTinh_Hero_10
+  - first:
+      213: -9125407457238977830
+    second: SonTinh_Hero_11
+  - first:
+      213: -8789268378532664787
+    second: SonTinh_Hero_12
+  - first:
+      213: 3653140018227635263
+    second: SonTinh_Hero_13
+  - first:
+      213: 8564117066712253301
+    second: SonTinh_Hero_14
+  - first:
+      213: 8045276066239523031
+    second: SonTinh_Hero_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SonTinh_Hero_0
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 308
+        width: 43
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f69f1ce7be195ae0800000000000000
+      internalID: -1560182020617824519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinh_Hero_1
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 309
+        width: 41
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1dd704a6b9d454f0800000000000000
+      internalID: -840807851952186083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinh_Hero_2
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 308
+        width: 42
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37d1640bb50c7da40800000000000000
+      internalID: 5392990578831400307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinh_Hero_3
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 309
+        width: 40
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7ef45ee589fc7660800000000000000
+      internalID: 7385051842605284990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinh_Hero_4
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 212
+        width: 47
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e3ba43113836d390800000000000000
+      internalID: -7793980321689848862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinh_Hero_5
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 213
+        width: 38
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a9921882bb6e9c20800000000000000
+      internalID: 3215125598520383905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinh_Hero_6
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 212
+        width: 48
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 222a2b1458fe64a00800000000000000
+      internalID: 740542544360940066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinh_Hero_7
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 213
+        width: 41
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c708f236d9462a70800000000000000
+      internalID: 8801803706069157827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinh_Hero_8
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 116
+        width: 42
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad7d0d17362fcf0b0800000000000000
+      internalID: -5693409319977953318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinh_Hero_9
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 117
+        width: 38
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11083dab9b418a770800000000000000
+      internalID: 8622164274536742929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinh_Hero_10
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 116
+        width: 42
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2194757da1c72b760800000000000000
+      internalID: 7472171186484889874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinh_Hero_11
+      rect:
+        serializedVersion: 2
+        x: 315
+        y: 117
+        width: 42
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad2f190244a0c5180800000000000000
+      internalID: -9125407457238977830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinh_Hero_12
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 20
+        width: 44
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2aacfd2afe360680800000000000000
+      internalID: -8789268378532664787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinh_Hero_13
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 20
+        width: 52
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f34e83dcd7f82b230800000000000000
+      internalID: 3653140018227635263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinh_Hero_14
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 20
+        width: 67
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5738e38f81bd9d670800000000000000
+      internalID: 8564117066712253301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinh_Hero_15
+      rect:
+        serializedVersion: 2
+        x: 315
+        y: 20
+        width: 44
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d8a820e4ff86af60800000000000000
+      internalID: 8045276066239523031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SonTinh_Hero_0: -1560182020617824519
+      SonTinh_Hero_1: -840807851952186083
+      SonTinh_Hero_10: 7472171186484889874
+      SonTinh_Hero_11: -9125407457238977830
+      SonTinh_Hero_12: -8789268378532664787
+      SonTinh_Hero_13: 3653140018227635263
+      SonTinh_Hero_14: 8564117066712253301
+      SonTinh_Hero_15: 8045276066239523031
+      SonTinh_Hero_2: 5392990578831400307
+      SonTinh_Hero_3: 7385051842605284990
+      SonTinh_Hero_4: -7793980321689848862
+      SonTinh_Hero_5: 3215125598520383905
+      SonTinh_Hero_6: 740542544360940066
+      SonTinh_Hero_7: 8801803706069157827
+      SonTinh_Hero_8: -5693409319977953318
+      SonTinh_Hero_9: 8622164274536742929
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

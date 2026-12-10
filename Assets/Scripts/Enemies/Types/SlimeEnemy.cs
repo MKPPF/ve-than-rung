@@ -183,6 +183,7 @@ namespace TopDownGame.Enemies
 
             if (CanContinueAction())
             {
+                PlayAttackCue();
                 DamageTargetNear(transform.position, AttackRange + 0.22f,
                     1f, biteKnockback);
             }
@@ -215,6 +216,7 @@ namespace TopDownGame.Enemies
                 yield break;
             }
 
+            PlayAttackCue("Enemy_MagicRelease", nozzle);
             PoisonSprayCasts++;
             poisonRollResolved = false;
             float elapsed = 0f;

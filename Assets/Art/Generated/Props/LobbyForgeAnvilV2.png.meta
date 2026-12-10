@@ -1,0 +1,1599 @@
+fileFormatVersion: 2
+guid: 63817e10c285efa438dc3d2e80b3a914
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5729690285489443421
+    second: LobbyForgeAnvilV2_0
+  - first:
+      213: -2126423293919160311
+    second: LobbyForgeAnvilV2_1
+  - first:
+      213: -449028081566931114
+    second: LobbyForgeAnvilV2_2
+  - first:
+      213: 3575454046426791771
+    second: LobbyForgeAnvilV2_3
+  - first:
+      213: 4893801258507966904
+    second: LobbyForgeAnvilV2_4
+  - first:
+      213: -309614794729449845
+    second: LobbyForgeAnvilV2_5
+  - first:
+      213: -4844365734699220926
+    second: LobbyForgeAnvilV2_6
+  - first:
+      213: -7232418407929228533
+    second: LobbyForgeAnvilV2_7
+  - first:
+      213: 1839223628920207797
+    second: LobbyForgeAnvilV2_8
+  - first:
+      213: -5033613772237587032
+    second: LobbyForgeAnvilV2_9
+  - first:
+      213: 4189050263655224437
+    second: LobbyForgeAnvilV2_10
+  - first:
+      213: 5788869297750890225
+    second: LobbyForgeAnvilV2_11
+  - first:
+      213: 2038911236401838155
+    second: LobbyForgeAnvilV2_12
+  - first:
+      213: 3400897325988027984
+    second: LobbyForgeAnvilV2_13
+  - first:
+      213: 5179221519728827085
+    second: LobbyForgeAnvilV2_14
+  - first:
+      213: 3526371911552745184
+    second: LobbyForgeAnvilV2_15
+  - first:
+      213: -8207708475683681371
+    second: LobbyForgeAnvilV2_16
+  - first:
+      213: 7623638943671870237
+    second: LobbyForgeAnvilV2_17
+  - first:
+      213: 3465203616843893843
+    second: LobbyForgeAnvilV2_18
+  - first:
+      213: -1379467259533711015
+    second: LobbyForgeAnvilV2_19
+  - first:
+      213: 1780690165460188556
+    second: LobbyForgeAnvilV2_20
+  - first:
+      213: -1740082134739495306
+    second: LobbyForgeAnvilV2_21
+  - first:
+      213: -3101380437400114235
+    second: LobbyForgeAnvilV2_22
+  - first:
+      213: -8806994601489613526
+    second: LobbyForgeAnvilV2_23
+  - first:
+      213: 359638392651012366
+    second: LobbyForgeAnvilV2_24
+  - first:
+      213: -5874489358826562782
+    second: LobbyForgeAnvilV2_25
+  - first:
+      213: 8024216467780348097
+    second: LobbyForgeAnvilV2_26
+  - first:
+      213: 2805988746541506346
+    second: LobbyForgeAnvilV2_27
+  - first:
+      213: -4189855724341030447
+    second: LobbyForgeAnvilV2_28
+  - first:
+      213: 3681227460471778791
+    second: LobbyForgeAnvilV2_29
+  - first:
+      213: 8559813663198075909
+    second: LobbyForgeAnvilV2_30
+  - first:
+      213: -8032095225667557728
+    second: LobbyForgeAnvilV2_31
+  - first:
+      213: 753286671152267643
+    second: LobbyForgeAnvilV2_32
+  - first:
+      213: -9183264885162071855
+    second: LobbyForgeAnvilV2_33
+  - first:
+      213: -1101976448636255759
+    second: LobbyForgeAnvilV2_34
+  - first:
+      213: 6303802259270645283
+    second: LobbyForgeAnvilV2_35
+  - first:
+      213: -278817122284765543
+    second: LobbyForgeAnvilV2_36
+  - first:
+      213: 2308398992748081684
+    second: LobbyForgeAnvilV2_37
+  - first:
+      213: -5502213665086967985
+    second: LobbyForgeAnvilV2_38
+  - first:
+      213: 2688001505988983379
+    second: LobbyForgeAnvilV2_39
+  - first:
+      213: -6559480434099230894
+    second: LobbyForgeAnvilV2_40
+  - first:
+      213: -2261629119441985803
+    second: LobbyForgeAnvilV2_41
+  - first:
+      213: 8637347598754971072
+    second: LobbyForgeAnvilV2_42
+  - first:
+      213: 4854221188609513120
+    second: LobbyForgeAnvilV2_43
+  - first:
+      213: -503957867252210467
+    second: LobbyForgeAnvilV2_44
+  - first:
+      213: 108650241019741531
+    second: LobbyForgeAnvilV2_45
+  - first:
+      213: 1498095569502812814
+    second: LobbyForgeAnvilV2_46
+  - first:
+      213: -1409264244473694606
+    second: LobbyForgeAnvilV2_47
+  - first:
+      213: 5987795868192377036
+    second: LobbyForgeAnvilV2_48
+  - first:
+      213: 675593038154683466
+    second: LobbyForgeAnvilV2_49
+  - first:
+      213: 3292095509158704260
+    second: LobbyForgeAnvilV2_50
+  - first:
+      213: -2249396756322270442
+    second: LobbyForgeAnvilV2_51
+  - first:
+      213: -5820336252819506572
+    second: LobbyForgeAnvilV2_52
+  - first:
+      213: -7183622753252860261
+    second: LobbyForgeAnvilV2_53
+  - first:
+      213: -1345970136282231068
+    second: LobbyForgeAnvilV2_54
+  - first:
+      213: 2991173617807214787
+    second: LobbyForgeAnvilV2_55
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 768
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_0
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 917
+        width: 279
+        height: 299
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d52da9b15f2f38f40800000000000000
+      internalID: 5729690285489443421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_1
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 1116
+        width: 27
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90815dbc74d6d72e0800000000000000
+      internalID: -2126423293919160311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_2
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 1028
+        width: 125
+        height: 146
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6572700c65bb4c9f0800000000000000
+      internalID: -449028081566931114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_3
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 1124
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5f700cf2809e9130800000000000000
+      internalID: 3575454046426791771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1140
+        width: 38
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b91abee0564ae340800000000000000
+      internalID: 4893801258507966904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_5
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1084
+        width: 28
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8612fe0cf604bbf0800000000000000
+      internalID: -309614794729449845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_6
+      rect:
+        serializedVersion: 2
+        x: 603
+        y: 1124
+        width: 31
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 240cd25e70b55ccb0800000000000000
+      internalID: -4844365734699220926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_7
+      rect:
+        serializedVersion: 2
+        x: 633
+        y: 1140
+        width: 23
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b03d168e6c941ab90800000000000000
+      internalID: -7232418407929228533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_8
+      rect:
+        serializedVersion: 2
+        x: 655
+        y: 980
+        width: 224
+        height: 239
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b93b48552c368910800000000000000
+      internalID: 1839223628920207797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_9
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 899
+        width: 317
+        height: 321
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8adb34181f2052ab0800000000000000
+      internalID: -5033613772237587032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_10
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 1076
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5741d6f250f722a30800000000000000
+      internalID: 4189050263655224437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_11
+      rect:
+        serializedVersion: 2
+        x: 563
+        y: 1091
+        width: 49
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f65b9f94f1365050800000000000000
+      internalID: 5788869297750890225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_12
+      rect:
+        serializedVersion: 2
+        x: 677
+        y: 1083
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b48b84687faab4c10800000000000000
+      internalID: 2038911236401838155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_13
+      rect:
+        serializedVersion: 2
+        x: 691
+        y: 1092
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05e9719691a623f20800000000000000
+      internalID: 3400897325988027984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_14
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 1048
+        width: 28
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcade70188a40e740800000000000000
+      internalID: 5179221519728827085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_15
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 1060
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ee340ee19030f030800000000000000
+      internalID: 3526371911552745184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_16
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 1044
+        width: 36
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ab49eea0ac581e80800000000000000
+      internalID: -8207708475683681371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_17
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 1049
+        width: 33
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d13656d3a3b9cc960800000000000000
+      internalID: 7623638943671870237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_18
+      rect:
+        serializedVersion: 2
+        x: 601
+        y: 1060
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35c01608450e61030800000000000000
+      internalID: 3465203616843893843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_19
+      rect:
+        serializedVersion: 2
+        x: 611
+        y: 1044
+        width: 23
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 959263016d52bdce0800000000000000
+      internalID: -1379467259533711015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_20
+      rect:
+        serializedVersion: 2
+        x: 633
+        y: 1044
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8d394f554846b810800000000000000
+      internalID: 1780690165460188556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_21
+      rect:
+        serializedVersion: 2
+        x: 701
+        y: 1040
+        width: 36
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67659de848cf9d7e0800000000000000
+      internalID: -1740082134739495306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_22
+      rect:
+        serializedVersion: 2
+        x: 914
+        y: 1052
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cbab6b8ceea5f4d0800000000000000
+      internalID: -3101380437400114235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_23
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 1030
+        width: 21
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2dbd67421547c580800000000000000
+      internalID: -8806994601489613526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_24
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 1044
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e095e817631bdf400800000000000000
+      internalID: 359638392651012366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_25
+      rect:
+        serializedVersion: 2
+        x: 946
+        y: 1052
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22b94527d0f997ea0800000000000000
+      internalID: -5874489358826562782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_26
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 1012
+        width: 20
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c823e20d5ebb5f60800000000000000
+      internalID: 8024216467780348097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_27
+      rect:
+        serializedVersion: 2
+        x: 571
+        y: 1013
+        width: 37
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2f9951f5efd0f620800000000000000
+      internalID: 2805988746541506346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_28
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 1012
+        width: 37
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d11482ea64aad5c0800000000000000
+      internalID: -4189855724341030447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_29
+      rect:
+        serializedVersion: 2
+        x: 673
+        y: 1014
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ed65de0fd8561330800000000000000
+      internalID: 3681227460471778791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_30
+      rect:
+        serializedVersion: 2
+        x: 706
+        y: 1019
+        width: 13
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50cd472cc219ac670800000000000000
+      internalID: 8559813663198075909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_31
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 1018
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a669f7b2f3488090800000000000000
+      internalID: -8032095225667557728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_32
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 1031
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7141108c36347a00800000000000000
+      internalID: 753286671152267643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_33
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 982
+        width: 49
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d8a891fd3d7e8080800000000000000
+      internalID: -9183264885162071855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_34
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 980
+        width: 48
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f1803c224ef4b0f0800000000000000
+      internalID: -1101976448636255759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_35
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 1012
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 326b12e71ca9b7750800000000000000
+      internalID: 6303802259270645283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 15
+        width: 1195
+        height: 969
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99e7be4fd41712cf0800000000000000
+      internalID: -278817122284765543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_37
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 966
+        width: 7
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4127e9a47a4190020800000000000000
+      internalID: 2308398992748081684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_38
+      rect:
+        serializedVersion: 2
+        x: 723
+        y: 982
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4fe036d2d534a3b0800000000000000
+      internalID: -5502213665086967985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_39
+      rect:
+        serializedVersion: 2
+        x: 767
+        y: 976
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35a3038c023bd4520800000000000000
+      internalID: 2688001505988983379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_40
+      rect:
+        serializedVersion: 2
+        x: 1147
+        y: 618
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 257e36e7c4b08f4a0800000000000000
+      internalID: -6559480434099230894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_41
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 337
+        width: 16
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fe1bf96c441d90e0800000000000000
+      internalID: -2261629119441985803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_42
+      rect:
+        serializedVersion: 2
+        x: 745
+        y: 256
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cdfc51e0e50ed770800000000000000
+      internalID: 8637347598754971072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_43
+      rect:
+        serializedVersion: 2
+        x: 315
+        y: 240
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a69e38c378ad5340800000000000000
+      internalID: 4854221188609513120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_44
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 208
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd42ba46df49109f0800000000000000
+      internalID: -503957867252210467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_45
+      rect:
+        serializedVersion: 2
+        x: 691
+        y: 218
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b550ebc81d0028100800000000000000
+      internalID: 108650241019741531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_46
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 176
+        width: 28
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8a3dc3bbfd4ac410800000000000000
+      internalID: 1498095569502812814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_47
+      rect:
+        serializedVersion: 2
+        x: 739
+        y: 218
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2767c71e2a9417ce0800000000000000
+      internalID: -1409264244473694606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_48
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 136
+        width: 50
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc8882f0e9ce81350800000000000000
+      internalID: 5987795868192377036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_49
+      rect:
+        serializedVersion: 2
+        x: 571
+        y: 192
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a44dfebe940306900800000000000000
+      internalID: 675593038154683466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_50
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 160
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 484301e5c6fdfad20800000000000000
+      internalID: 3292095509158704260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_51
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 166
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 613ce74619988c0e0800000000000000
+      internalID: -2249396756322270442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_52
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 144
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47a7d59f3030a3fa0800000000000000
+      internalID: -5820336252819506572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_53
+      rect:
+        serializedVersion: 2
+        x: 553
+        y: 144
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9e13f79a25ae4c90800000000000000
+      internalID: -7183622753252860261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_54
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 111
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ee0d94da47225de0800000000000000
+      internalID: -1345970136282231068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LobbyForgeAnvilV2_55
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 23
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c84be6be88c28920800000000000000
+      internalID: 2991173617807214787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      LobbyForgeAnvilV2_0: 5729690285489443421
+      LobbyForgeAnvilV2_1: -2126423293919160311
+      LobbyForgeAnvilV2_10: 4189050263655224437
+      LobbyForgeAnvilV2_11: 5788869297750890225
+      LobbyForgeAnvilV2_12: 2038911236401838155
+      LobbyForgeAnvilV2_13: 3400897325988027984
+      LobbyForgeAnvilV2_14: 5179221519728827085
+      LobbyForgeAnvilV2_15: 3526371911552745184
+      LobbyForgeAnvilV2_16: -8207708475683681371
+      LobbyForgeAnvilV2_17: 7623638943671870237
+      LobbyForgeAnvilV2_18: 3465203616843893843
+      LobbyForgeAnvilV2_19: -1379467259533711015
+      LobbyForgeAnvilV2_2: -449028081566931114
+      LobbyForgeAnvilV2_20: 1780690165460188556
+      LobbyForgeAnvilV2_21: -1740082134739495306
+      LobbyForgeAnvilV2_22: -3101380437400114235
+      LobbyForgeAnvilV2_23: -8806994601489613526
+      LobbyForgeAnvilV2_24: 359638392651012366
+      LobbyForgeAnvilV2_25: -5874489358826562782
+      LobbyForgeAnvilV2_26: 8024216467780348097
+      LobbyForgeAnvilV2_27: 2805988746541506346
+      LobbyForgeAnvilV2_28: -4189855724341030447
+      LobbyForgeAnvilV2_29: 3681227460471778791
+      LobbyForgeAnvilV2_3: 3575454046426791771
+      LobbyForgeAnvilV2_30: 8559813663198075909
+      LobbyForgeAnvilV2_31: -8032095225667557728
+      LobbyForgeAnvilV2_32: 753286671152267643
+      LobbyForgeAnvilV2_33: -9183264885162071855
+      LobbyForgeAnvilV2_34: -1101976448636255759
+      LobbyForgeAnvilV2_35: 6303802259270645283
+      LobbyForgeAnvilV2_36: -278817122284765543
+      LobbyForgeAnvilV2_37: 2308398992748081684
+      LobbyForgeAnvilV2_38: -5502213665086967985
+      LobbyForgeAnvilV2_39: 2688001505988983379
+      LobbyForgeAnvilV2_4: 4893801258507966904
+      LobbyForgeAnvilV2_40: -6559480434099230894
+      LobbyForgeAnvilV2_41: -2261629119441985803
+      LobbyForgeAnvilV2_42: 8637347598754971072
+      LobbyForgeAnvilV2_43: 4854221188609513120
+      LobbyForgeAnvilV2_44: -503957867252210467
+      LobbyForgeAnvilV2_45: 108650241019741531
+      LobbyForgeAnvilV2_46: 1498095569502812814
+      LobbyForgeAnvilV2_47: -1409264244473694606
+      LobbyForgeAnvilV2_48: 5987795868192377036
+      LobbyForgeAnvilV2_49: 675593038154683466
+      LobbyForgeAnvilV2_5: -309614794729449845
+      LobbyForgeAnvilV2_50: 3292095509158704260
+      LobbyForgeAnvilV2_51: -2249396756322270442
+      LobbyForgeAnvilV2_52: -5820336252819506572
+      LobbyForgeAnvilV2_53: -7183622753252860261
+      LobbyForgeAnvilV2_54: -1345970136282231068
+      LobbyForgeAnvilV2_55: 2991173617807214787
+      LobbyForgeAnvilV2_6: -4844365734699220926
+      LobbyForgeAnvilV2_7: -7232418407929228533
+      LobbyForgeAnvilV2_8: 1839223628920207797
+      LobbyForgeAnvilV2_9: -5033613772237587032
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

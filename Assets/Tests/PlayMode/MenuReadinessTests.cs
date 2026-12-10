@@ -27,6 +27,9 @@ namespace TopDownGame.Tests.PlayMode
         private string saved;
         private bool existed;
         private bool isolated;
+        private string heroKey;
+        private int savedHero;
+        private bool heroExisted;
 
         [UnitySetUp]
         public IEnumerator Setup()
@@ -35,7 +38,11 @@ namespace TopDownGame.Tests.PlayMode
             isolated = true;
             existed = PlayerPrefs.HasKey(Key);
             saved = PlayerPrefs.GetString(Key, "");
+            heroKey = GamePreferences.Key("TopDownGame.SelectedHero");
+            heroExisted = PlayerPrefs.HasKey(heroKey);
+            savedHero = PlayerPrefs.GetInt(heroKey);
             // These fixtures exercise menus/storage/rewards after onboarding.
+            GameProgressManager.Instance.BeginNewGame();
             GameProgressManager.Instance.CompleteTutorial();
             yield return SceneManager.LoadSceneAsync("MainMenu");
         }
@@ -54,9 +61,53 @@ namespace TopDownGame.Tests.PlayMode
             Assert.That(PlayerPrefs.GetString(Key), Is.EqualTo(before));
             menu.StartNewGame();
             Assert.That(menu.transform.Find("MenuDialogPanel"), Is.Not.Null);
+            GameObject.Find("ConfirmDialog").GetComponent<Button>().onClick.Invoke();
+            Assert.That(GameObject.Find("BeginHeroAdventure").GetComponent<Button>().interactable, Is.False);
+            GameObject.Find("PickAnDuongVuong").GetComponent<Button>().onClick.Invoke();
+            Assert.That(GameObject.Find("BeginHeroAdventure").GetComponent<Button>().interactable, Is.False);
+            Assert.That(GameObject.Find("HeroPickerSelection").GetComponent<TMP_Text>().text, Does.Contain("Mở khóa"));
+            GameObject.Find("PickForestWarrior").GetComponent<Button>().onClick.Invoke();
+            Assert.That(GameObject.Find("BeginHeroAdventure").GetComponent<Button>().interactable, Is.True);
+            Assert.That(PlayerPrefs.GetString(Key), Is.EqualTo(before));
             dialog.Close();
             Assert.That(PlayerPrefs.GetString(Key), Is.EqualTo(before));
             Assert.That(GameplayState.IsInputBlocked, Is.False);
+        }
+
+        [UnityTest]
+        public IEnumerator HeroGalleryShowsTheEquippedForestWarriorSkillsAndOriginalPortrait()
+        {
+            yield return SceneManager.LoadSceneAsync("Lobby");
+            yield return null;
+
+            GameObject player = GameObject.FindGameObjectWithTag("Player");
+            var hero = player.GetComponent<ThanhGiongHeroController>();
+            var animator = player.GetComponent<PlayerCharacterAnimator>();
+            var skills = player.GetComponent<SkillManager>();
+            var gallery = Object.FindAnyObjectByType<HeroSelectionUI>();
+            hero.SelectHero(HeroCharacterId.ForestWarrior, false);
+
+            SkillData healing = skills.GetSkillData("Healing");
+            Assert.That(healing, Is.Not.Null);
+            Assert.That(skills.Inventory.TryEquip(healing.Id.ToString(), 0), Is.True);
+            skills.Inventory.RemoveFromSlot(1);
+
+            gallery.Open();
+            try
+            {
+                Assert.That(gallery.IsOpen, Is.True);
+                Assert.That(GameObject.Find("HeroPortrait").GetComponent<Image>().sprite, Is.SameAs(animator.IdleSprite));
+                Transform first = GameObject.Find("SkillBadge_0").transform;
+                Assert.That(first.Find("Icon").GetComponent<Image>().sprite, Is.SameAs(healing.Icon));
+                Assert.That(first.Find("Label").GetComponent<TMP_Text>().text, Does.Contain(healing.DisplayName));
+                Transform second = GameObject.Find("SkillBadge_1").transform;
+                Assert.That(second.Find("Icon").GetComponent<Image>().enabled, Is.False);
+                Assert.That(second.Find("Label").GetComponent<TMP_Text>().text, Is.EqualTo("E · Ô trống"));
+            }
+            finally
+            {
+                gallery.Close();
+            }
         }
 
         [UnityTest]
@@ -145,6 +196,16 @@ namespace TopDownGame.Tests.PlayMode
                     menu.StartNewGame();
                     yield return null;
                     Capture(camera, target, "XacNhanChoiMoi_" + size.x + "x" + size.y);
+                    GameObject.Find("ConfirmDialog").GetComponent<Button>().onClick.Invoke();
+                    yield return null;
+                    GameObject.Find("PickForestWarrior").GetComponent<Button>().onClick.Invoke();
+                    var picker = canvas.transform.Find("MenuDialogPanel");
+                    foreach (TMP_Text label in picker.GetComponentsInChildren<TMP_Text>())
+                    {
+                        label.ForceMeshUpdate();
+                        Assert.That(label.isTextOverflowing, Is.False, label.text);
+                    }
+                    Capture(camera, target, "ChonNhanVat_" + size.x + "x" + size.y);
                     menu.GetComponent<MenuDialog>().Close();
                     yield return null;
                     Capture(camera, target, "MenuDoAn_" + size.x + "x" + size.y);
@@ -707,6 +768,8 @@ namespace TopDownGame.Tests.PlayMode
                 if (existed) PlayerPrefs.SetString(Key, saved);
                 else PlayerPrefs.DeleteKey(Key);
                 new GameObject(nameof(GameProgressManager)).AddComponent<GameProgressManager>();
+                if (heroExisted) PlayerPrefs.SetInt(heroKey, savedHero);
+                else PlayerPrefs.DeleteKey(heroKey);
             }
             // Other combat fixtures create their own MainCamera. Do not leak the
             // menu's camera/canvas into their scene-wide object searches.

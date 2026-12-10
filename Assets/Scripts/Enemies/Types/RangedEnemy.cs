@@ -75,6 +75,7 @@ namespace TopDownGame.Enemies
             CharacterAnimator?.PlayAttack(direction, shotWindup + 0.12f);
             yield return new WaitForSeconds(shotWindup);
 
+            PlayAttackCue("Enemy_ArrowRelease");
             bool spreadShot = Data.Archetype == EnemyArchetype.Archer &&
                 ++shotsFired % 3 == 0;
             if (spreadShot)

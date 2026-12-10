@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TopDownGame.Audio;
 using TopDownGame.Combat;
 using TopDownGame.Core;
 using TopDownGame.Enemies;
@@ -17,6 +18,7 @@ namespace TopDownGame.Skills
 
         public override void Cast()
         {
+            GameAudioManager.PlayCue("Skill_VoidPulse", transform.position);
             float radius = ScaledRange();
             var hitTargets = new HashSet<ulong>();
             foreach (Collider2D hit in Physics2D.OverlapCircleAll(transform.position,

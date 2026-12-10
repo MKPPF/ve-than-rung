@@ -1,3 +1,4 @@
+using TopDownGame.Audio;
 using TopDownGame.Core;
 using TopDownGame.Player;
 using TopDownGame.Skills;
@@ -48,6 +49,7 @@ namespace TopDownGame.Maps
             }
 
             opened = true;
+            GameAudioManager.PlayCue("Chest_Open", transform.position);
             PlayerStats stats = player.GetComponent<PlayerStats>();
             stats?.AddGold(goldReward);
             stats?.AddExperience(experienceReward);

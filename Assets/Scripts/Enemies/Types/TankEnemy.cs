@@ -143,6 +143,7 @@ namespace TopDownGame.Enemies
             }
 
             Vector2 impactPosition = transform.position;
+            PlayAttackCue(position: impactPosition);
             EnemyCombatVfx.Burst(impactPosition, bashRadius,
                 new Color(1f, 0.38f, 0.1f, 0.86f), 0.28f);
             DamageTargetNear(impactPosition, bashRadius, 1f,
@@ -170,6 +171,7 @@ namespace TopDownGame.Enemies
                 yield break;
             }
 
+            PlayAttackCue(position: lockedOrigin);
             EnemyCombatVfx.Burst(lockedOrigin, slamRadius,
                 new Color(1f, 0.2f, 0.04f, 0.9f), 0.4f);
             DamageTargetNear(lockedOrigin, slamRadius,

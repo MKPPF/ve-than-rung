@@ -24,6 +24,7 @@ namespace TopDownGame.Core
 
         private UdpClient socket;
         private string session;
+        private string managedSession;
         private long sequence = -1;
         private long castId;
         private SkillManager skills;
@@ -38,6 +39,7 @@ namespace TopDownGame.Core
         private GameObject statusDisplay;
 
         public bool ControlEnabled => controlEnabled;
+        public int Port => port;
         public bool HasRecentPacket => controlEnabled && Time.realtimeSinceStartup - lastPacketTime < 1f;
         public bool HasStatusDisplay => statusDisplay != null && statusDisplay.activeInHierarchy;
 
@@ -49,7 +51,8 @@ namespace TopDownGame.Core
             {
                 if (!string.IsNullOrEmpty(status)) return status;
                 if (!controlEnabled) return "Điều khiển cử chỉ đang tắt.";
-                if (!HasRecentPacket) return "Chờ camera. Chạy mục 8 trong notebook cử chỉ.";
+                if (!HasRecentPacket) return managedSession != null ? "Đang kết nối camera." :
+                    "Chờ camera. Chạy mục 8 trong notebook cử chỉ.";
                 string reason = GetBlockReason();
                 if (reason == "focus") return "Đã nối camera. Click Game View để điều khiển.";
                 if (reason == "player") return "Đã nối camera. Vào game để điều khiển.";
@@ -62,11 +65,22 @@ namespace TopDownGame.Core
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Bootstrap()
         {
-            if (Application.isBatchMode ||
-                FindAnyObjectByType<GestureInputReceiver>() != null) return;
-            var host = new GameObject("Gesture Input (F8)");
-            DontDestroyOnLoad(host);
-            host.AddComponent<GestureInputReceiver>();
+            if (Application.isBatchMode || Application.isMobilePlatform) return;
+            GetOrCreate();
+        }
+
+        public static GestureInputReceiver GetOrCreate()
+        {
+            var receiver = FindAnyObjectByType<GestureInputReceiver>();
+            if (receiver == null)
+            {
+                var host = new GameObject("Gesture Input (F8)");
+                DontDestroyOnLoad(host);
+                receiver = host.AddComponent<GestureInputReceiver>();
+            }
+            if (GestureCameraSession.IsSupported && receiver.GetComponent<GestureCameraSession>() == null)
+                receiver.gameObject.AddComponent<GestureCameraSession>();
+            return receiver;
         }
 
         private void Awake()
@@ -85,7 +99,9 @@ namespace TopDownGame.Core
             suppressNextBatch = true;
         }
 
-        public void SetControlEnabled(bool value)
+        public void SetControlEnabled(bool value) => SetControlEnabled(value, null);
+
+        internal void SetControlEnabled(bool value, string requiredSession)
         {
             if (previousRunInBackground.HasValue)
             {
@@ -97,6 +113,7 @@ namespace TopDownGame.Core
             GestureInputState.Clear();
             controlEnabled = false;
             session = null;
+            managedSession = null;
             sequence = -1;
             castId = 0;
             suppressNextBatch = true;
@@ -109,6 +126,7 @@ namespace TopDownGame.Core
                 socket = new UdpClient(new IPEndPoint(IPAddress.Loopback, port));
                 socket.Client.Blocking = false;
                 controlEnabled = true;
+                managedSession = requiredSession;
                 previousRunInBackground = Application.runInBackground;
                 Application.runInBackground = true;
             }
@@ -116,15 +134,22 @@ namespace TopDownGame.Core
             {
                 socket?.Close();
                 socket = null;
-                status = "Cổng cử chỉ đang bận. Đóng phiên game khác, rồi nhấn F8.";
+                status = "Cổng cử chỉ đang bận. Đóng phiên game khác rồi thử lại.";
                 Debug.LogWarning(status);
             }
         }
 
         private void Update()
         {
-            if (Keyboard.current != null && Keyboard.current.f8Key.wasPressedThisFrame)
-                SetControlEnabled(!controlEnabled);
+            var keyboard = Keyboard.current;
+            if (keyboard != null && keyboard.f8Key.wasPressedThisFrame)
+            {
+                var camera = GetComponent<GestureCameraSession>();
+                bool externalController = keyboard.leftShiftKey.isPressed || keyboard.rightShiftKey.isPressed;
+                if (camera != null && camera.IsRunning) camera.StopCamera();
+                else if (camera != null && !controlEnabled && !externalController) camera.StartCamera();
+                else SetControlEnabled(!controlEnabled);
+            }
             if (socket == null) return;
             if (player == null && Time.realtimeSinceStartup >= nextPlayerSearch)
             {
@@ -148,6 +173,7 @@ namespace TopDownGame.Core
                     try { packet = JsonUtility.FromJson<GesturePacket>(Encoding.UTF8.GetString(bytes)); }
                     catch (ArgumentException) { continue; }
                     if (packet == null || !packet.IsValid(DateTimeOffset.UtcNow.ToUnixTimeMilliseconds())) continue;
+                    if (managedSession != null && managedSession != packet.session) continue;
                     bool newSession = session != packet.session;
                     if (newSession)
                     {
@@ -173,7 +199,7 @@ namespace TopDownGame.Core
             catch (SocketException)
             {
                 SetControlEnabled(false);
-                status = "Kết nối điều khiển tay bị ngắt. Nhấn F8 để kết nối lại.";
+                status = "Kết nối điều khiển tay bị ngắt. Hãy thử bật lại camera.";
                 return;
             }
 

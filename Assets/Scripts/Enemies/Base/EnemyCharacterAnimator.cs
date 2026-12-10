@@ -48,7 +48,6 @@ namespace TopDownGame.Enemies
         [SerializeField, Min(0.1f)] private float hitDuration = 0.2f;
         [SerializeField, Min(0.2f)] private float deathDuration = 0.48f;
 
-        private EnemyMovement movement;
         private SpriteRenderer rootRenderer;
         private SpriteRenderer visualRenderer;
         private Transform visualTransform;
@@ -57,6 +56,9 @@ namespace TopDownGame.Enemies
         private Sprite builtFromSheet;
         private Vector3 restPosition;
         private Vector3 restScale;
+        private Vector2 lastWorldPosition;
+        private float variantScale = 1f;
+        private Color authoredColor;
         private Color restColor;
         private float gaitPhase;
         private float locomotionBlend;
@@ -115,12 +117,16 @@ namespace TopDownGame.Enemies
 
         private void Awake()
         {
-            movement = GetComponent<EnemyMovement>();
             PrepareVisual();
             gaitPhase = (float)(EntityId.ToULong(GetEntityId()) % 1000UL) / 1000f;
         }
 
-        private void Update()
+        private void OnEnable()
+        {
+            lastWorldPosition = transform.position;
+        }
+
+        private void LateUpdate()
         {
             if (visualTransform == null || visualRenderer == null)
             {
@@ -134,7 +140,10 @@ namespace TopDownGame.Enemies
                 return;
             }
 
-            Vector2 velocity = movement != null ? movement.CurrentVelocity : Vector2.zero;
+            Vector2 worldPosition = transform.position;
+            Vector2 displacement = worldPosition - lastWorldPosition;
+            lastWorldPosition = worldPosition;
+            Vector2 velocity = Time.deltaTime > 0f ? displacement / Time.deltaTime : Vector2.zero;
             float speed = velocity.magnitude;
             float targetMoveBlend = Mathf.InverseLerp(0.08f, 2f, speed);
             if (IsPerformingAction)
@@ -152,7 +161,7 @@ namespace TopDownGame.Enemies
                 Mathf.Cos(gaitPhase * Mathf.PI * 4f);
             Vector3 targetPosition = restPosition + Vector3.up *
                 (groundedStep * walkBob * moveBlend);
-            Vector3 targetScale = restScale;
+            Vector3 targetScale = restScale * variantScale;
             float squash = groundedStep * squashAmount * moveBlend;
             targetScale.x *= 1f + squash;
             targetScale.y *= 1f - squash;
@@ -170,8 +179,9 @@ namespace TopDownGame.Enemies
 
             bool crossedHalfStep = previousGait < 0.5f && gaitPhase >= 0.5f;
             bool wrappedStep = gaitPhase < previousGait;
-            if (moveBlend > 0.55f && (crossedHalfStep || wrappedStep) &&
-                Time.time >= attackEnd && Time.time >= skillEnd)
+            if (moveBlend > 0.34f && (crossedHalfStep || wrappedStep) &&
+                !IsPerformingAction && LocomotionStyle != EnemyLocomotionStyle.Float &&
+                LocomotionStyle != EnemyLocomotionStyle.RiftGlide)
             {
                 float size = Mathf.Clamp(visualRenderer.bounds.size.x * 0.65f,
                     0.65f, 1.4f);
@@ -377,7 +387,7 @@ namespace TopDownGame.Enemies
             if (dying) return;
             dying = true;
             deathStart = Time.time;
-            if (movement != null) movement.Stop();
+            GetComponent<EnemyMovement>()?.Stop();
         }
 
         public void ResetForSpawn(Color tint, float scaleMultiplier = 1f)
@@ -391,18 +401,21 @@ namespace TopDownGame.Enemies
             hitStart = hitEnd = 0f;
             locomotionBlend = 0f;
             useLeftFoot = false;
+            lastWorldPosition = transform.position;
+            variantScale = Mathf.Max(0.5f, scaleMultiplier);
             if (visualTransform != null)
             {
                 visualTransform.localPosition = restPosition;
                 visualTransform.localRotation = Quaternion.identity;
-                visualTransform.localScale = restScale * Mathf.Max(0.5f, scaleMultiplier);
+                visualTransform.localScale = restScale * variantScale;
             }
 
             if (visualRenderer != null)
             {
                 visualRenderer.sprite = baseSprite;
-                restColor = tint;
-                visualRenderer.color = tint;
+                visualRenderer.flipX = rootRenderer.flipX;
+                restColor = authoredColor * tint;
+                visualRenderer.color = restColor;
             }
 
             CurrentArticulatedFrame = -1;
@@ -575,8 +588,9 @@ namespace TopDownGame.Enemies
             visualTransform.localPosition = restPosition + Vector3.down * (0.18f * eased);
             visualTransform.localRotation = Quaternion.Euler(0f, 0f,
                 (visualRenderer.flipX ? 1f : -1f) * 82f * eased);
-            visualTransform.localScale = Vector3.Lerp(restScale,
-                new Vector3(restScale.x * 1.12f, restScale.y * 0.72f, restScale.z), eased);
+            Vector3 variantRestScale = restScale * variantScale;
+            visualTransform.localScale = Vector3.Lerp(variantRestScale,
+                new Vector3(variantRestScale.x * 1.12f, variantRestScale.y * 0.72f, variantRestScale.z), eased);
             Color color = restColor;
             color.a *= 1f - t;
             visualRenderer.color = color;
@@ -701,7 +715,7 @@ namespace TopDownGame.Enemies
 
             restPosition = visualTransform.localPosition;
             restScale = visualTransform.localScale;
-            restColor = visualRenderer.color;
+            authoredColor = restColor = visualRenderer.color;
         }
     }
 }

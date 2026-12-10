@@ -6,7 +6,7 @@ namespace TopDownGame.Player
     /// <summary>Samples the interpolated body at presentation time; short directional settling avoids idle flashes between physics ticks.</summary>
     [DefaultExecutionOrder(100)]
     [RequireComponent(typeof(PlayerMovement))]
-    public sealed class PlayerCharacterAnimator : MonoBehaviour
+    public sealed partial class PlayerCharacterAnimator : MonoBehaviour
     {
         private enum WalkFacing
         {
@@ -60,19 +60,48 @@ namespace TopDownGame.Player
         private bool swordWindup;
         private TopDownGame.Skills.SkillPresentationProfile magicProfile;
         private Material magicPreviousMaterial;
+        private float magicReleaseTime = float.PositiveInfinity;
 
-        public void PlayPaintedCast(TopDownGame.Skills.SkillPresentationProfile profile,Vector2 aim,float duration,float windup)
+        public void PlayPaintedCast(TopDownGame.Skills.SkillPresentationProfile profile, Vector2 aim,
+            float duration, float windup)
         {
-            PlaySkillCast(aim,duration,windup);
-            if(profile==null || profile.ActorFrames==null || profile.ActorFrames.Length!=6 || visualRenderer==null) return;
-            if(magicProfile==null) magicPreviousMaterial=visualRenderer.sharedMaterial;
-            magicProfile=profile;visualRenderer.sharedMaterial=profile.ActorMaterial;
+            PlaySkillCast(aim, duration, windup);
+            if (dying || humanArt != null || visualRenderer == null ||
+                profile?.ActorFrames?.Length != 6 || profile.ActorMaterial == null)
+            {
+                return;
+            }
+
+            if (magicProfile == null) magicPreviousMaterial = visualRenderer.sharedMaterial;
+            magicProfile = profile;
+            magicReleaseTime = float.PositiveInfinity;
+            visualRenderer.sharedMaterial = profile.ActorMaterial;
+            visualRenderer.color = restColor;
+            ShowSprite(profile.ActorFrames[0]);
         }
+
+        internal void ReleasePaintedCast(float recovery)
+        {
+            if (magicProfile == null || Time.time < hitEndTime || dying) return;
+
+            magicReleaseTime = Time.time;
+            castEndTime = magicReleaseTime + recovery;
+            ShowSprite(magicProfile.ActorFrames[magicProfile.ReleasePose]);
+        }
+
         public void CancelMagicPose()
         {
-            if(magicProfile==null) return;
-            if(visualRenderer!=null) visualRenderer.sharedMaterial=magicPreviousMaterial;
-            magicProfile=null;
+            if (magicProfile == null) return;
+            if (visualRenderer != null) visualRenderer.sharedMaterial = magicPreviousMaterial;
+            magicProfile = null;
+        }
+
+        internal void CancelSkillPose()
+        {
+            CancelSwordPose();
+            CancelMagicPose();
+            castEndTime = 0f;
+            ApplyCastPose();
         }
 
         public void PlaySwordWindup(TopDownGame.Skills.SwordComboProfile profile,Vector2 aim,float duration)
@@ -85,7 +114,7 @@ namespace TopDownGame.Player
         }
         private void SetSwordPose(TopDownGame.Skills.SwordComboProfile profile,int beat,Vector2 aim,float duration,bool windup)
         {
-            if(dying || profile==null || profile.ActorFrames.Length!=6) return;
+            if (dying || humanArt != null || profile?.ActorFrames?.Length != 6) return;
             ResolveVisualRenderer();if(visualRenderer==null) return;
             if(swordProfile==null) swordPreviousMaterial=visualRenderer.sharedMaterial;
             swordProfile=profile;swordBeat=beat;swordWindup=windup;
@@ -93,6 +122,7 @@ namespace TopDownGame.Player
             FaceDirection(aim);
             visualRenderer.sharedMaterial=profile.ActorMaterial;
             castEndTime=attackEndTime=0;
+            ShowSprite(profile.ActorFrames[windup ? 0 : beat % 2 == 0 ? 2 : 5]);
         }
         public void CancelSwordPose()
         {
@@ -170,13 +200,14 @@ namespace TopDownGame.Player
             }
 
             ThanhGiongHeroController tg = GetComponent<ThanhGiongHeroController>();
-            if ((tg != null && tg.IsCustomHeroActive) || ThanhGiongHeroController.LoadSavedHero() != HeroCharacterId.ForestWarrior)
+            if (humanArt == null && (tg != null && tg.IsCustomHeroActive ||
+                tg == null && ThanhGiongHeroController.LoadSavedHero() != HeroCharacterId.ForestWarrior))
             {
                 enabled = false;
                 return;
             }
 
-            ShowFirstAvailableIdle();
+            if (humanArt == null) ShowFirstAvailableIdle();
         }
 
         public void ResetToIdle()
@@ -194,6 +225,7 @@ namespace TopDownGame.Player
 
         private void Update()
         {
+            if (humanArt != null) return;
             ThanhGiongHeroController tg = GetComponent<ThanhGiongHeroController>();
             if (tg != null && tg.IsCustomHeroActive) return;
             if (!smoothLocomotion) UpdateVisual();
@@ -201,6 +233,13 @@ namespace TopDownGame.Player
 
         private void LateUpdate()
         {
+            if (humanArt != null)
+            {
+                PresentHumanHero();
+                ApplyDodgePose();
+                return;
+            }
+
             ThanhGiongHeroController tg = GetComponent<ThanhGiongHeroController>();
             if (tg != null && tg.IsCustomHeroActive) return;
             if(smoothLocomotion)
@@ -216,11 +255,13 @@ namespace TopDownGame.Player
         {
             ResolveVisualRenderer();
             if (dying || visualRenderer == null) return;
+            humanStride = 0f;
             CancelDodgePose();
             dodgeDirection = direction.normalized;
             FaceDirection(dodgeDirection);
             dodgeStartTime = Time.time;
             dodgeEndTime = Time.time + duration;
+            humanActionEnd = 0f;
             var visual = visualRenderer.transform;
             dodgeRestPosition = visual.localPosition;
             dodgeRestScale = visual.localScale;
@@ -274,6 +315,8 @@ namespace TopDownGame.Player
                 castPoseApplied=false;
             }
         }
+
+        private void OnDisable() => humanStride = 0f;
 
         private void OnEnable()
         {
@@ -384,9 +427,9 @@ namespace TopDownGame.Player
             {
                 if(magicProfile!=null)
                 {
-                    float age=Time.time-castStartTime;
-                    int frame=age<castWindup*.6f ? 0 : age<castWindup ? 1 :
-                        age<castWindup+.12f ? magicProfile.ReleasePose : 5;
+                    float age = Time.time - castStartTime;
+                    int frame = Time.time < magicReleaseTime ? (age < castWindup * 0.6f ? 0 : 1) :
+                        Time.time < magicReleaseTime + 0.12f ? magicProfile.ReleasePose : 5;
                     visualRenderer.color=restColor;
                     ShowSprite(magicProfile.ActorFrames[frame]);
                 }
@@ -426,6 +469,11 @@ namespace TopDownGame.Player
 
         public void PlayAttack(Vector2 direction, float duration = 0f)
         {
+            if (humanArt != null)
+            {
+                PlayHeroAction(direction, duration > 0f ? duration : attackDuration, 0.11f);
+                return;
+            }
             if (dying) return;
             ThanhGiongHeroController tg = GetComponent<ThanhGiongHeroController>();
             if (tg != null && tg.IsCustomHeroActive) return;
@@ -447,6 +495,11 @@ namespace TopDownGame.Player
 
         public void PlaySkillCast(Vector2 direction, float duration, float windup)
         {
+            if (humanArt != null)
+            {
+                PlayHeroAction(direction, duration, windup, signature: true);
+                return;
+            }
             if (dying) return;
             ThanhGiongHeroController tg = GetComponent<ThanhGiongHeroController>();
             if (tg != null && tg.IsCustomHeroActive) return;
@@ -471,6 +524,11 @@ namespace TopDownGame.Player
         public void PlayHit(Vector2 direction)
         {
             if (dying) return;
+            if (humanArt != null)
+            {
+                hitEndTime = Time.time + hitDuration;
+                return;
+            }
             ThanhGiongHeroController tg = GetComponent<ThanhGiongHeroController>();
             if (tg != null && tg.IsCustomHeroActive) return;
             ResolveVisualRenderer();
@@ -490,7 +548,7 @@ namespace TopDownGame.Player
             ResolveVisualRenderer();
             deathStartTime = Time.time;
             attackEndTime = castEndTime = hitEndTime = 0f;
-            if (HasFrames(deathFrames)) ShowSprite(deathFrames[0]);
+            if (humanArt == null && HasFrames(deathFrames)) ShowSprite(deathFrames[0]);
         }
 
         private void ResolveVisualRenderer()

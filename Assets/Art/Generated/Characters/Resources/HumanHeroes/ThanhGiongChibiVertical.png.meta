@@ -1,0 +1,663 @@
+fileFormatVersion: 2
+guid: 436e6334978559549adc12651181fe01
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -581373590769984233
+    second: ThanhGiongChibiVertical_0
+  - first:
+      213: -4605115876496353780
+    second: ThanhGiongChibiVertical_1
+  - first:
+      213: -8831634390766654388
+    second: ThanhGiongChibiVertical_2
+  - first:
+      213: 3749958691590511176
+    second: ThanhGiongChibiVertical_3
+  - first:
+      213: 5559097858906563610
+    second: ThanhGiongChibiVertical_4
+  - first:
+      213: -2640295059678052135
+    second: ThanhGiongChibiVertical_5
+  - first:
+      213: 3793851588038839990
+    second: ThanhGiongChibiVertical_6
+  - first:
+      213: -2226915275315330330
+    second: ThanhGiongChibiVertical_7
+  - first:
+      213: 6333686835530499502
+    second: ThanhGiongChibiVertical_8
+  - first:
+      213: 6208666001970958726
+    second: ThanhGiongChibiVertical_9
+  - first:
+      213: -1162037896345323539
+    second: ThanhGiongChibiVertical_10
+  - first:
+      213: 5376453771672182304
+    second: ThanhGiongChibiVertical_11
+  - first:
+      213: 5177233041898327050
+    second: ThanhGiongChibiVertical_12
+  - first:
+      213: -5385962646806587846
+    second: ThanhGiongChibiVertical_13
+  - first:
+      213: -7393837869919794270
+    second: ThanhGiongChibiVertical_14
+  - first:
+      213: 6304707201809410167
+    second: ThanhGiongChibiVertical_15
+  - first:
+      213: -3980822795710946297
+    second: ThanhGiongChibiVertical_16
+  - first:
+      213: -2490793766542479122
+    second: ThanhGiongChibiVertical_17
+  - first:
+      213: -1211113474281839197
+    second: ThanhGiongChibiVertical_18
+  - first:
+      213: -2494484468598874207
+    second: ThanhGiongChibiVertical_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ThanhGiongChibiVertical_0
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 529
+        width: 65
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71d9c58accb8ee7f0800000000000000
+      internalID: -581373590769984233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongChibiVertical_1
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 529
+        width: 64
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c065cef52875710c0800000000000000
+      internalID: -4605115876496353780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongChibiVertical_2
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 529
+        width: 62
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4cea38405bbf6580800000000000000
+      internalID: -8831634390766654388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongChibiVertical_3
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 529
+        width: 65
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84a14a6df878a0430800000000000000
+      internalID: 3749958691590511176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongChibiVertical_4
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 401
+        width: 65
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a14a2cf9c02e52d40800000000000000
+      internalID: 5559097858906563610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongChibiVertical_5
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 401
+        width: 64
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d0cba1d1a9cb5bd0800000000000000
+      internalID: -2640295059678052135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongChibiVertical_6
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 401
+        width: 62
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6be4b9b2be776a430800000000000000
+      internalID: 3793851588038839990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongChibiVertical_7
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 401
+        width: 65
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e240f51b586811e0800000000000000
+      internalID: -2226915275315330330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongChibiVertical_8
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 273
+        width: 65
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea50d5e9e96c5e750800000000000000
+      internalID: 6333686835530499502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongChibiVertical_9
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 273
+        width: 64
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 681168875dc992650800000000000000
+      internalID: 6208666001970958726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongChibiVertical_10
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 273
+        width: 62
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de77bc4a0bc9fdfe0800000000000000
+      internalID: -1162037896345323539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongChibiVertical_11
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 273
+        width: 65
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02e54db38300d9a40800000000000000
+      internalID: 5376453771672182304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongChibiVertical_12
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 145
+        width: 65
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0cc3cd750a39d740800000000000000
+      internalID: 5177233041898327050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongChibiVertical_13
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 145
+        width: 64
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a36129f32873145b0800000000000000
+      internalID: -5385962646806587846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongChibiVertical_14
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 145
+        width: 62
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ab899ca1afc36990800000000000000
+      internalID: -7393837869919794270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongChibiVertical_15
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 145
+        width: 65
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77862b8dbc1de7750800000000000000
+      internalID: 6304707201809410167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongChibiVertical_16
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 17
+        width: 65
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7042fd332c641c8c0800000000000000
+      internalID: -3980822795710946297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongChibiVertical_17
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 17
+        width: 64
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee07a70244cee6dd0800000000000000
+      internalID: -2490793766542479122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongChibiVertical_18
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 17
+        width: 62
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a5edbe36b2413fe0800000000000000
+      internalID: -1211113474281839197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongChibiVertical_19
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 17
+        width: 65
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1af5f67979fc16dd0800000000000000
+      internalID: -2494484468598874207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ThanhGiongChibiVertical_0: -581373590769984233
+      ThanhGiongChibiVertical_1: -4605115876496353780
+      ThanhGiongChibiVertical_10: -1162037896345323539
+      ThanhGiongChibiVertical_11: 5376453771672182304
+      ThanhGiongChibiVertical_12: 5177233041898327050
+      ThanhGiongChibiVertical_13: -5385962646806587846
+      ThanhGiongChibiVertical_14: -7393837869919794270
+      ThanhGiongChibiVertical_15: 6304707201809410167
+      ThanhGiongChibiVertical_16: -3980822795710946297
+      ThanhGiongChibiVertical_17: -2490793766542479122
+      ThanhGiongChibiVertical_18: -1211113474281839197
+      ThanhGiongChibiVertical_19: -2494484468598874207
+      ThanhGiongChibiVertical_2: -8831634390766654388
+      ThanhGiongChibiVertical_3: 3749958691590511176
+      ThanhGiongChibiVertical_4: 5559097858906563610
+      ThanhGiongChibiVertical_5: -2640295059678052135
+      ThanhGiongChibiVertical_6: 3793851588038839990
+      ThanhGiongChibiVertical_7: -2226915275315330330
+      ThanhGiongChibiVertical_8: 6333686835530499502
+      ThanhGiongChibiVertical_9: 6208666001970958726
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

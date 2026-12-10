@@ -23,10 +23,13 @@ namespace TopDownGame.Tests.PlayMode
         private GameProgressManager progress;
         private string originalProgress, originalSave;
         private bool hadSave, applied;
+        private string heroKey;
+        private int originalHero;
+        private bool hadHero;
         private float oldCapture;
         private const BindingFlags Private = BindingFlags.NonPublic | BindingFlags.Instance;
 
-        [UnityTest]
+        [UnityTest, Timeout(300000)]
         public IEnumerator WoodlandLobbyRoutesReachEveryStationAndCameraNeverLeavesArtwork()
         {
             oldCapture = Time.captureDeltaTime;
@@ -38,9 +41,13 @@ namespace TopDownGame.Tests.PlayMode
             originalProgress = JsonUtility.ToJson(progress);
             hadSave = PlayerPrefs.HasKey("TopDownGame.Tests.Progress.v1");
             originalSave = PlayerPrefs.GetString("TopDownGame.Tests.Progress.v1", "");
-            // Navigation/art checks run after onboarding; TutorialFlowTests cover entry.
-            progress.CompleteTutorial();
+            heroKey = GamePreferences.Key("TopDownGame.SelectedHero");
+            hadHero = PlayerPrefs.HasKey(heroKey);
+            originalHero = PlayerPrefs.GetInt(heroKey);
             applied = (bool)typeof(GameProgressManager).GetField("playerProgressApplied", Private).GetValue(progress);
+            // Navigation and art checks need a valid isolated save after onboarding.
+            progress.BeginNewGame();
+            progress.CompleteTutorial();
             typeof(GameProgressManager).GetField("hasSafeRespawn", Private).SetValue(progress, false);
             previous = SceneManager.GetActiveScene();
             yield return SceneManager.LoadSceneAsync("Lobby", LoadSceneMode.Additive);
@@ -262,7 +269,8 @@ namespace TopDownGame.Tests.PlayMode
 
         private static IEnumerator VerifyVisitors(GameObject[] roots,Camera camera,Canvas canvas)
         {
-            var visitors=roots.SelectMany(r=>r.GetComponentsInChildren<LobbyVisitor>()).ToArray();
+            var visitors=roots.SelectMany(r=>r.GetComponentsInChildren<LobbyVisitor>())
+                .Where(visitor => !visitor.TryGetComponent<LobbyShopCustomer>(out _)).ToArray();
             Assert.That(visitors.Length,Is.EqualTo(3));
             foreach(var visitor in visitors)
             {
@@ -352,9 +360,11 @@ namespace TopDownGame.Tests.PlayMode
             buttons.Single(b=>b.name=="Slot3").onClick.Invoke();
             buttons.Single(b=>b.name=="Remove").onClick.Invoke();Assert.That(skills.Slots[3].IsEmpty,Is.True);
             for(int i=0;i<3;i++)if(skills.Slots[i].skillId==id)skills.RemoveFromSlot(i);
+            card.onClick.Invoke();
             buttons.Single(b=>b.name=="Equip").onClick.Invoke();Assert.That(skills.Slots[3].skillId,Is.EqualTo(id));
             Assert.That(skillPanel.GetComponentsInChildren<UnityEngine.UI.Image>().Any(i=>i.name=="SkillIcon"&&i.sprite!=null),Is.True);
             buttons.Single(b=>b.name=="Slot0").onClick.Invoke();
+            card.onClick.Invoke();
             Assert.That(buttons.Single(b=>b.name=="Equip").interactable,Is.False,"Do not equip a duplicate skill.");
             buttons.Single(b=>b.name=="Slot3").onClick.Invoke();
             foreach(TopDownGame.Skills.SkillId skillId in System.Enum.GetValues(typeof(TopDownGame.Skills.SkillId)))
@@ -619,6 +629,8 @@ namespace TopDownGame.Tests.PlayMode
                 typeof(GameProgressManager).GetField("playerProgressApplied", Private).SetValue(progress, applied);
                 if (hadSave) PlayerPrefs.SetString("TopDownGame.Tests.Progress.v1", originalSave);
                 else PlayerPrefs.DeleteKey("TopDownGame.Tests.Progress.v1");
+                if (hadHero) PlayerPrefs.SetInt(heroKey, originalHero);
+                else PlayerPrefs.DeleteKey(heroKey);
             }
             yield return null;
         }

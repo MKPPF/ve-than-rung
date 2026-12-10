@@ -70,39 +70,71 @@ namespace TopDownGame.Enemies
 
         private IEnumerator TwinSlashRoutine()
         {
+            float radius = AttackRange + 0.28f;
+            Movement.StopImmediately();
             for (int strike = 0; strike < 2; strike++)
             {
+                if (!CanContinueAttack()) yield break;
+                Vector2 origin = transform.position;
                 Vector2 direction = DirectionToTarget();
+                Color color = strike == 0
+                    ? new Color(0.62f, 0.35f, 1f, 0.78f)
+                    : new Color(0.25f, 0.82f, 1f, 0.78f);
+                EnemyCombatVfx.TelegraphCircle(origin, radius, comboWindup, color, this);
                 CharacterAnimator?.PlayAttackPhased(direction, comboWindup,
                     0.08f, comboInterval);
                 yield return new WaitForSeconds(comboWindup);
-                EnemyCombatVfx.Burst(transform.position, AttackRange * 0.85f,
-                    strike == 0
-                        ? new Color(0.48f, 0.18f, 1f, 0.72f)
-                        : new Color(0.1f, 0.82f, 1f, 0.72f), 0.18f);
-                TryDamagePlayer(Damage * (strike == 0 ? 0.72f : 0.9f),
-                    AttackRange + 0.28f, knockback * 0.65f);
+                if (!CanContinueAttack()) yield break;
+                if (Vector2.Distance(origin, transform.position) > 0.24f) yield break;
+                PlayAttackCue();
+                EnemyCombatVfx.Burst(origin, radius, color, 0.18f);
+                TryDamagePlayer(origin, Damage * (strike == 0 ? 0.72f : 0.9f),
+                    radius, knockback * 0.65f);
                 yield return new WaitForSeconds(comboInterval);
             }
         }
 
         private IEnumerator RiftDashRoutine()
         {
-            Vector2 direction = DirectionToTarget();
-            float distance = Mathf.Min(dashDistance, Target != null
-                ? Vector2.Distance(transform.position, Target.position) + 0.8f
-                : dashDistance);
-            EnemyCombatVfx.TelegraphLine(transform.position, direction, distance,
-                0.52f, dashWindup, new Color(0.58f, 0.12f, 1f, 0.76f));
-            CharacterAnimator?.PlaySkillPhased(direction, dashWindup,
-                0.18f, 0.26f, new Color(0.62f, 0.18f, 1f));
-            yield return new WaitForSeconds(dashWindup);
+            const float travelTime = 0.18f;
+            const float recovery = 0.26f;
+            const float radius = 1.45f;
             Movement.StopImmediately();
-            Movement.AddImpulse(direction * Mathf.Max(9f, distance * 2.2f));
-            yield return new WaitForSeconds(0.18f);
-            EnemyCombatVfx.Burst(transform.position, 1.35f,
-                new Color(0.5f, 0.12f, 1f, 0.9f), 0.3f);
-            TryDamagePlayer(Damage * 1.65f, 1.45f, knockback);
+            Vector2 origin = Movement.Position;
+            Vector2 direction = DirectionToTarget();
+            float distance = Mathf.Min(dashDistance, Vector2.Distance(origin, Target.position) + 0.8f);
+            Vector2 landing = Movement.PlanChargeDestination(
+                direction * Mathf.Max(9f, distance * 2.2f), travelTime);
+            float travelDistance = Vector2.Distance(origin, landing);
+            if (travelDistance < 0.05f) yield break;
+
+            Color warning = new Color(0.68f, 0.29f, 1f, 0.82f);
+            EnemyCombatVfx.TelegraphLine(origin, direction, travelDistance,
+                0.52f, dashWindup, warning, this);
+            EnemyCombatVfx.TelegraphCircle(landing, radius, dashWindup + travelTime,
+                warning, this, true);
+            CharacterAnimator?.PlaySkillPhased(direction, dashWindup,
+                travelTime, recovery, warning);
+            yield return new WaitForSeconds(dashWindup);
+            if (CanContinueAttack() && Vector2.Distance(origin, Movement.Position) < 0.24f)
+            {
+                Movement.BeginCharge(landing, travelTime);
+                while (Movement.IsCharging && CanContinueAttack()) yield return null;
+            }
+
+            EnemyCombatVfx.CancelWarnings(this);
+            if (!CanContinueAttack())
+            {
+                Movement.StopImmediately();
+                yield break;
+            }
+            if (Movement.HasReachedChargeDestination)
+            {
+                PlayAttackCue(position: landing);
+                EnemyCombatVfx.Burst(landing, radius, warning, 0.3f);
+                TryDamagePlayer(landing, Damage * 1.65f, radius, knockback);
+            }
+            yield return new WaitForSeconds(recovery);
         }
 
         private Vector2 DirectionToTarget()
@@ -112,20 +144,24 @@ namespace TopDownGame.Enemies
                 : Vector2.right;
         }
 
-        private void TryDamagePlayer(float damage, float radius,
+        private bool CanContinueAttack() => Health.IsAlive && Target != null;
+
+        private void TryDamagePlayer(Vector2 origin, float damage, float radius,
             float hitKnockback)
         {
-            if (Target == null || Vector2.Distance(transform.position,
-                Target.position) > radius) return;
-            IDamageable target = Target.GetComponent<IDamageable>();
-            Vector2 direction = Target.position - transform.position;
-            target?.TakeDamage(new DamageInfo(damage, gameObject,
+            if (!CanContinueAttack() || Vector2.Distance(origin, Target.position) > radius ||
+                !ForestCombatGeometry.HasClearPath(origin, Target.position)) return;
+            IDamageable target = Target.GetComponentInParent<IDamageable>();
+            if (target == null || !target.IsAlive) return;
+            Vector2 direction = (Vector2)Target.position - origin;
+            target.TakeDamage(new DamageInfo(damage, gameObject,
                 Target.position, direction, hitKnockback));
             Profile?.ApplyLifeSteal(damage);
         }
 
         protected override void ResetCombatState()
         {
+            EnemyCombatVfx.CancelWarnings(this);
             attacking = false;
             attackCount = 0;
         }
@@ -133,6 +169,7 @@ namespace TopDownGame.Enemies
         protected override void OnDisable()
         {
             base.OnDisable();
+            EnemyCombatVfx.CancelWarnings(this);
             attacking = false;
         }
     }

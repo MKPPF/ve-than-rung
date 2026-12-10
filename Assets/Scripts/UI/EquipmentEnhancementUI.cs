@@ -52,7 +52,7 @@ namespace TopDownGame.UI
 
         private void OnEnable()
         {
-            if (launcherButton != null) launcherButton.gameObject.SetActive(true);
+            if (launcherButton != null) launcherButton.gameObject.SetActive(!MobileInputState.Enabled);
             Subscribe();
             Refresh();
         }
@@ -111,7 +111,7 @@ namespace TopDownGame.UI
         public void Close()
         {
             if (panel != null) panel.SetActive(false);
-            if (launcherButton != null) launcherButton.gameObject.SetActive(isActiveAndEnabled);
+            if (launcherButton != null) launcherButton.gameObject.SetActive(isActiveAndEnabled && !MobileInputState.Enabled);
             GameplayState.ExitModal(this);
             focus.Release();
         }
@@ -145,7 +145,8 @@ namespace TopDownGame.UI
         private void Refresh()
         {
             int essence = progress != null ? progress.HunterEssence : 0;
-            if (launcherLabel != null) launcherLabel.text = "N  CƯỜNG HÓA  [" + essence + "]";
+            if (launcherLabel != null)
+                launcherLabel.text = GetComponent<GameplayHUD>() != null ? "CƯỜNG HÓA  [N]" : "N  CƯỜNG HÓA  [" + essence + "]";
             if (!IsOpen || inventory == null) return;
             balance.text = essence.ToString("N0") + "  TINH HOA";
             for (int i = 0; i < Slots.Length; i++)

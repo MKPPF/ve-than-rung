@@ -1,8 +1,8 @@
 # Phát triển cùng nhóm
 
-Kho private: https://github.com/MKPPF/ve-than-rung
+[Kho mã nguồn Vệ Thần Rừng](https://github.com/MKPPF/ve-than-rung)
 
-1. Dùng tài khoản GitHub riêng, chấp nhận lời mời vào kho.
+1. Dùng tài khoản GitHub riêng. Chấp nhận lời mời nếu cần quyền ghi vào kho nhóm.
 2. Cài Git, Unity Hub và Unity **6000.5.6f1**.
 3. Clone: `git clone https://github.com/MKPPF/ve-than-rung.git`.
 4. Unity Hub → Add project from disk → chọn thư mục có Assets, Packages,
@@ -25,8 +25,8 @@ Kho private: https://github.com/MKPPF/ve-than-rung
 - Khi xung đột asset, thống nhất code builder rồi dựng lại, không chọn bừa.
 - PR ghi tính năng, kết quả test thật, ảnh/video và phần chưa kiểm tra.
 
-Mời người: Settings → Collaborators/Manage access → Add people. Thành viên phải
-chấp nhận lời mời trước khi clone/push. Không chia sẻ mật khẩu/token.
+Mời người qua Settings → Collaborators/Manage access → Add people. Thành viên
+chấp nhận lời mời để push vào kho nhóm. Giữ mật khẩu và token riêng.
 Review hiện là quy ước nhóm, chưa bật branch protection bắt buộc.
 
 ## Nhận việc, sửa và gửi lại nhóm

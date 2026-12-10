@@ -28,6 +28,7 @@ namespace TopDownGame.Tests.PlayMode
         private bool originalPickup;
         private Canvas canvas;
         private GameObject owner;
+        private GameObject testGestureHost;
         private GestureInputReceiver savedReceiver;
         private bool savedGestureEnabled;
         private int savedGesturePort;
@@ -35,10 +36,12 @@ namespace TopDownGame.Tests.PlayMode
         private static readonly string[] Paths = { "InventoryLauncher", "PotentialLauncher", "SkillLauncher", "ForgeLauncher",
             "AutomationControls/AutoAttackToggle", "AutomationControls/AutoPickupToggle", "AutomationControls/GestureToggle" };
         private Button Button(string path) => canvas.transform.Find(path).GetComponent<Button>();
-        private IEnumerator OpenDrawer()
+        private IEnumerator OpenDrawer(bool assistance = false)
         {
-            if (!Object.FindAnyObjectByType<HudUtilityLayout>().IsExpanded)
-                ExecuteEvents.Execute(Button("CharacterDrawer/Toggle").gameObject, new PointerEventData(EventSystem.current)
+            string firstAction = assistance ? Paths[4] : Paths[0];
+            string toggle = assistance ? "CharacterDrawer/Assistance" : "CharacterDrawer/Toggle";
+            if (!Button(firstAction).IsInteractable())
+                ExecuteEvents.Execute(Button(toggle).gameObject, new PointerEventData(EventSystem.current)
                     { button = PointerEventData.InputButton.Left }, ExecuteEvents.pointerClickHandler);
             yield return null;
             Assert.That(Object.FindAnyObjectByType<HudUtilityLayout>().IsExpanded, Is.True);
@@ -56,11 +59,17 @@ namespace TopDownGame.Tests.PlayMode
             originalPickup = PlayerAutomationState.AutoPickupEnabled;
             Progress.BeginNewGame();
             Progress.CompleteTutorial();
-            yield return Load("Lobby");
             savedReceiver = Object.FindAnyObjectByType<GestureInputReceiver>();
+            if (savedReceiver == null)
+            {
+                testGestureHost = new GameObject("HudUtilityGestureProbe");
+                Object.DontDestroyOnLoad(testGestureHost);
+                savedReceiver = testGestureHost.AddComponent<GestureInputReceiver>();
+            }
             savedGestureEnabled = savedReceiver.ControlEnabled;
             savedGesturePort = (int)typeof(GestureInputReceiver).GetField("port", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).GetValue(savedReceiver);
             savedReceiver.SetControlEnabled(false);
+            yield return Load("Lobby");
         }
 
         private IEnumerator Load(string scene)
@@ -77,16 +86,18 @@ namespace TopDownGame.Tests.PlayMode
         [UnityTest]
         public IEnumerator LauncherMouseSubmitAndModalReturnKeepCallbacksCountsAndNavigation()
         {
-            yield return OpenDrawer();
+            Assert.That(canvas.transform.Find("CharacterDrawer"), Is.Null);
             PlayerStats stats = GameObject.FindWithTag("Player").GetComponent<PlayerStats>();
             stats.AddExperience(stats.ExperienceToNextLevel * 3);
             Progress.AddHunterEssence(123);
             yield return null;
-            Assert.That(Button("PotentialLauncher").GetComponentInChildren<TMP_Text>().text, Does.Contain("+"));
-            Assert.That(Button("ForgeLauncher").GetComponentInChildren<TMP_Text>().text, Does.Contain("CƯỜNG HÓA").And.Contain("123"));
-            foreach (string path in Paths.Take(4))
+            Assert.That(Button("PotentialLauncher").transform.Find("ActionBadge").GetComponent<TMP_Text>().text, Does.Contain("+"));
+            Assert.That(Button("ForgeLauncher").transform.Find("ActionBadge").GetComponent<TMP_Text>().text, Does.Contain("123"));
+            foreach (string path in Paths)
             {
-                TMP_Text label = Button(path).GetComponentInChildren<TMP_Text>();
+                Assert.That(Button(path).IsInteractable(), Is.True, path);
+                Assert.That(Button(path).transform.Find("Icon").GetComponent<Image>().sprite, Is.Not.Null, path);
+                TMP_Text label = Button(path).transform.Find("ActionCaption").GetComponent<TMP_Text>();
                 label.ForceMeshUpdate();
                 Assert.That(label.isTextOverflowing, Is.False, label.text);
             }
@@ -121,25 +132,25 @@ namespace TopDownGame.Tests.PlayMode
             {
                 InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Tab));
                 yield return null; yield return null;
-                Assert.That(EventSystem.current.currentSelectedGameObject, Is.EqualTo(Button("CharacterDrawer/Toggle").gameObject));
+                Assert.That(EventSystem.current.currentSelectedGameObject, Is.EqualTo(first.gameObject));
                 first.Select();
                 InputSystem.QueueStateEvent(keyboard, new KeyboardState());
                 yield return null;
                 Vector3 position = stats.transform.position;
-                InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.DownArrow));
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.RightArrow));
                 yield return new WaitForSecondsRealtime(0.12f);
                 Assert.That(EventSystem.current.currentSelectedGameObject, Is.EqualTo(Button(Paths[1]).gameObject));
                 Assert.That(Vector3.Distance(position, stats.transform.position), Is.LessThan(0.01f), "HUD arrows must not also walk the player.");
                 InputSystem.QueueStateEvent(keyboard, new KeyboardState());
                 yield return null;
                 first.Select();
-                InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.S));
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.D));
                 yield return new WaitForSecondsRealtime(0.12f);
                 Assert.That(EventSystem.current.currentSelectedGameObject, Is.EqualTo(Button(Paths[1]).gameObject));
                 Assert.That(Vector3.Distance(position, stats.transform.position), Is.LessThan(0.01f), "HUD WASD bindings must not also walk the player.");
                 InputSystem.QueueStateEvent(keyboard, new KeyboardState());
                 yield return null;
-                InputSystem.QueueStateEvent(gamepad, new GamepadState().WithButton(GamepadButton.DpadDown));
+                InputSystem.QueueStateEvent(gamepad, new GamepadState().WithButton(GamepadButton.DpadRight));
                 yield return null; yield return null;
                 Assert.That(EventSystem.current.currentSelectedGameObject, Is.EqualTo(Button(Paths[2]).gameObject));
                 InputSystem.QueueStateEvent(gamepad, new GamepadState());
@@ -163,14 +174,24 @@ namespace TopDownGame.Tests.PlayMode
                 Assert.That(Vector3.Distance(position, stats.transform.position), Is.GreaterThan(0.05f), "Arrows resume world movement after leaving HUD.");
             }
             finally { InputSystem.RemoveDevice(keyboard); InputSystem.RemoveDevice(gamepad); }
-            yield return OpenDrawer();
             for (int i = 0; i < Paths.Length - 1; i++)
-                Assert.That(Button(Paths[i]).FindSelectableOnDown(), Is.EqualTo(Button(Paths[i + 1])));
+                Assert.That(Button(Paths[i]).FindSelectableOnRight(), Is.EqualTo(Button(Paths[i + 1])));
+            if (GestureCameraSession.IsSupported)
+            {
+                var gesture = Button(Paths[6]);
+                gesture.Select();
+                gesture.onClick.Invoke();
+                Assert.That(Object.FindAnyObjectByType<GestureCameraPanel>(), Is.Not.Null);
+                Object.FindAnyObjectByType<GestureCameraPanel>().GetComponentInParent<Canvas>()
+                    .GetComponentsInChildren<MenuDialog>().Single(dialog => dialog.IsOpen).Close();
+                Assert.That(EventSystem.current.currentSelectedGameObject, Is.EqualTo(gesture.gameObject));
+            }
         }
 
         [UnityTest]
         public IEnumerator DrawerCancelShortcutsAndHiddenRaycastsDoNotLeakWorldActions()
         {
+            yield return Load("Map01");
             var layout = Object.FindAnyObjectByType<HudUtilityLayout>();
             Assert.That(layout.IsExpanded, Is.False);
             var hidden = (RectTransform)Button(Paths[5]).transform;
@@ -208,6 +229,8 @@ namespace TopDownGame.Tests.PlayMode
                 yield return null; yield return null;
                 Assert.That(layout.IsExpanded, Is.True);
                 Assert.That(EventSystem.current.currentSelectedGameObject, Is.EqualTo(Button("CharacterDrawer/Toggle").gameObject));
+                Assert.That(Button("CharacterDrawer/Toggle").FindSelectableOnRight(), Is.EqualTo(Button("CharacterDrawer/Assistance")));
+                Assert.That(Button("CharacterDrawer/Toggle").FindSelectableOnDown(), Is.EqualTo(Button(Paths[0])));
                 InputSystem.QueueStateEvent(pad, new GamepadState()); yield return null;
                 InputSystem.QueueStateEvent(pad, new GamepadState().WithButton(GamepadButton.East));
                 yield return null; yield return null;
@@ -219,9 +242,40 @@ namespace TopDownGame.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator CombatGroupsKeepHelpAndPauseAvailableAndRestoreButtonFocus()
+        {
+            yield return Load("Map01");
+            Assert.That(canvas.transform.Find("CombatHUDRoot/ControlHints"), Is.Null);
+            Assert.That(canvas.transform.Find("CombatHUDRoot/HUDPauseCard"), Is.Null);
+
+            yield return OpenDrawer(true);
+            Assert.That(Button(Paths[0]).IsInteractable(), Is.False);
+            Button help = Button("AutomationControls/Help");
+            help.Select();
+            help.onClick.Invoke();
+            yield return null;
+            var helpDialog = canvas.GetComponentsInChildren<MenuDialog>().Single(dialog => dialog.IsOpen);
+            Assert.That(GameplayState.IsPaused, Is.True);
+            Assert.That(help.IsInteractable(), Is.False);
+            helpDialog.Close();
+            yield return null;
+            Assert.That(EventSystem.current.currentSelectedGameObject, Is.EqualTo(help.gameObject));
+
+            Button pause = Button("CharacterDrawer/Pause");
+            pause.Select();
+            pause.onClick.Invoke();
+            yield return null;
+            Assert.That(GameplayState.IsPaused, Is.True);
+            Object.FindAnyObjectByType<PauseMenu>().Resume();
+            yield return null;
+            Assert.That(GameplayState.IsPaused, Is.False);
+            Assert.That(EventSystem.current.currentSelectedGameObject, Is.EqualTo(pause.gameObject));
+            Assert.That(help.IsInteractable(), Is.True);
+        }
+
+        [UnityTest]
         public IEnumerator AutomationLabelsAndGestureHintsRemainIndependentDuringPause()
         {
-            yield return OpenDrawer();
             var combat = GameObject.FindWithTag("Player").GetComponent<PlayerCombat>();
             Button attack = Button(Paths[4]), pickup = Button(Paths[5]);
             bool pickupBefore = PlayerAutomationState.AutoPickupEnabled;
@@ -261,15 +315,14 @@ namespace TopDownGame.Tests.PlayMode
                 portField.SetValue(receiver, testPort);
                 receiver.SetControlEnabled(true);
                 Assert.That(receiver.ControlEnabled, Is.True);
+                yield return null;
                 Assert.That(receiver.HasStatusDisplay, Is.True);
                 Assert.That(receiver.HasRecentPacket, Is.False);
                 yield return null; yield return null;
                 Assert.That(receiver.StatusText, Does.Contain("Chờ camera").And.Contain("mục 8"));
-                Assert.That(Button(Paths[6]).GetComponentInChildren<TMP_Text>().text, Does.Contain("BẬT"));
-                yield return Render("Lobby_CuChiBat_ThuGon");
-                Assert.That(canvas.transform.Find("CharacterDrawer/GestureSummary").GetComponent<TMP_Text>().text, Is.EqualTo(receiver.StatusText));
-                yield return OpenDrawer();
-                yield return Render("Lobby_CuChiBat_Mo");
+                Assert.That(Button(Paths[6]).transform.Find("ActionBadge").GetComponent<TMP_Text>().text, Is.EqualTo("BẬT"));
+                yield return Render("Lobby_CuChiBat_ThanhNhanh");
+                Assert.That(canvas.transform.Find("AutomationControls/GestureStatus").GetComponent<TMP_Text>().text, Is.EqualTo(receiver.StatusText));
             }
             finally
             {
@@ -281,12 +334,89 @@ namespace TopDownGame.Tests.PlayMode
         [UnityTest]
         public IEnumerator UtilityPanelsRemainReadableAndSeparateAtThreeRatiosAcrossScenes()
         {
-            foreach (string scene in new[] { "Lobby", "Map01", "BossMap01", "RiftMap01" })
+            yield return Render("Lobby_ThanhNhanh");
+            foreach (string scene in new[] { "Map01", "BossMap01", "RiftMap01" })
             {
                 if (SceneManager.GetActiveScene().name != scene) yield return Load(scene);
                 yield return Render(scene + "_ThuGon");
                 yield return OpenDrawer();
-                yield return Render(scene + "_Mo");
+                yield return Render(scene + "_NhanVat");
+                yield return OpenDrawer(true);
+                yield return Render(scene + "_HoTro");
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator LobbyCameraStartsAndStopsWorkerAcrossScenes()
+        {
+            string cameraCheck = System.Environment.GetEnvironmentVariable("TOP_DOWN_GESTURE_SMOKE");
+            if (!GestureCameraSession.IsSupported || (cameraCheck != "1" && cameraCheck != "unavailable"))
+                Assert.Ignore("This opt-in test starts the webcam worker.");
+
+            var launcher = Button(Paths[6]);
+            launcher.Select();
+            launcher.onClick.Invoke();
+            var panel = Object.FindAnyObjectByType<GestureCameraPanel>();
+            Assert.That(panel, Is.Not.Null);
+            var camera = savedReceiver.GetComponent<GestureCameraSession>();
+            var dialog = canvas.GetComponentsInChildren<MenuDialog>().Single(item => item.IsOpen);
+            try
+            {
+                Assert.That(camera.IsRunning, Is.False);
+                Assert.That(panel.transform.Find("CameraName").GetComponent<TMP_Text>().text, Does.Contain(camera.CameraName));
+                Assert.That(panel.transform.Find("CameraSource").gameObject.activeSelf, Is.EqualTo(camera.CameraCount > 1));
+                Button power = panel.transform.Find("CameraPower").GetComponent<Button>();
+                Button permissions = panel.transform.Find("CameraPermissions").GetComponent<Button>();
+                Assert.That(permissions.IsInteractable(), Is.True);
+                if (!camera.HasCameraConsent)
+                {
+                    camera.StartCamera();
+                    Assert.That(camera.IsRunning || savedReceiver.ControlEnabled, Is.False, "F8 must honor camera consent.");
+                    power.onClick.Invoke();
+                    Assert.That(power.GetComponentInChildren<TMP_Text>().text, Is.EqualTo("CHO PHÉP"));
+                    Assert.That(camera.IsRunning || savedReceiver.ControlEnabled, Is.False);
+                    permissions.onClick.Invoke();
+                    Assert.That(power.GetComponentInChildren<TMP_Text>().text, Is.EqualTo("BẬT CAMERA"));
+                    Assert.That(camera.HasCameraConsent, Is.False);
+                    power.onClick.Invoke();
+                }
+                power.onClick.Invoke();
+                Assert.That(camera.HasCameraConsent, Is.True);
+                float deadline = Time.realtimeSinceStartup + 65f;
+                while (!camera.HasError && (camera.Preview == null || !savedReceiver.HasRecentPacket) &&
+                    Time.realtimeSinceStartup < deadline)
+                    yield return null;
+
+                if (cameraCheck == "unavailable")
+                {
+                    Assert.That(camera.StatusText, Does.Contain("Cài đặt quyền"));
+                    Assert.That(camera.IsRunning || savedReceiver.ControlEnabled || camera.Preview != null, Is.False);
+                    yield return null;
+                    Assert.That(panel.transform.Find("CameraStatus").GetComponent<TMP_Text>().text, Is.EqualTo(camera.StatusText));
+                    yield break;
+                }
+                Assert.That(camera.IsRunning && camera.Preview != null && savedReceiver.HasRecentPacket,
+                    Is.True, camera.StatusText);
+                yield return null;
+                Assert.That(panel.transform.Find("CameraPreview/Viewfinder/LiveImage").GetComponent<RawImage>().texture,
+                    Is.EqualTo(camera.Preview));
+                dialog.Close();
+                yield return null;
+                Assert.That(canvas.transform.Find("CameraPreview").gameObject.activeInHierarchy, Is.True);
+
+                yield return Load("Map01");
+                Assert.That(camera.IsRunning, Is.True);
+                yield return OpenDrawer(true);
+                Button(Paths[6]).onClick.Invoke();
+                panel = Object.FindAnyObjectByType<GestureCameraPanel>();
+                panel.transform.Find("CameraPower").GetComponent<Button>().onClick.Invoke();
+                Assert.That(camera.IsRunning || savedReceiver.ControlEnabled || camera.Preview != null, Is.False);
+            }
+            finally
+            {
+                camera.StopCamera();
+                foreach (MenuDialog menu in canvas.GetComponentsInChildren<MenuDialog>())
+                    menu.Close();
             }
         }
 
@@ -303,30 +433,38 @@ namespace TopDownGame.Tests.PlayMode
                 canvas.worldCamera = camera;
                 canvas.planeDistance = 1;
                 canvas.sortingOrder = 30000;
-                foreach (Vector2Int size in new[] { new Vector2Int(1920,1080), new Vector2Int(1280,800), new Vector2Int(1024,768) })
+                var sizes = new List<Vector2Int> { new Vector2Int(1920,1080), new Vector2Int(1280,800), new Vector2Int(1024,768) };
+                if (scene == "Lobby_ThanhNhanh" || scene == "Map01_ThuGon") sizes.Add(new Vector2Int(3840,2160));
+                foreach (Vector2Int size in sizes)
                 {
                     target = new RenderTexture(size.x, size.y, 24);
                     camera.targetTexture = target;
                     yield return null; yield return null;
                     Canvas.ForceUpdateCanvases();
                     bool expanded = Object.FindAnyObjectByType<HudUtilityLayout>().IsExpanded;
-                    var panels = new List<RectTransform> { (RectTransform)canvas.transform.Find("CharacterDrawer") };
-                    if (expanded)
-                    {
+                    bool inLobby = SceneManager.GetActiveScene().name == "Lobby";
+                    var panels = new List<RectTransform>();
+                    if (!inLobby) panels.Add((RectTransform)canvas.transform.Find("CharacterDrawer"));
+                    bool charactersVisible = inLobby || Button(Paths[0]).IsInteractable();
+                    bool assistanceVisible = inLobby || Button(Paths[4]).IsInteractable();
+                    if (charactersVisible)
                         panels.AddRange(Paths.Take(4).Select(path => (RectTransform)canvas.transform.Find(path)));
+                    if (assistanceVisible)
                         panels.Add((RectTransform)canvas.transform.Find("AutomationControls"));
-                    }
-                    else
+                    if (!inLobby)
                     {
-                        foreach (string path in Paths)
+                        Assert.That(expanded, Is.EqualTo(charactersVisible || assistanceVisible));
+                        Assert.That(charactersVisible && assistanceVisible, Is.False);
+                        foreach (string path in charactersVisible ? Paths.Skip(4) : Paths.Take(4))
                             Assert.That(Button(path).IsInteractable(), Is.False, path + " must not receive hidden UI input.");
                         Rect compact = Bounds(panels[0]);
-                        Assert.That(compact.height / ((RectTransform)canvas.transform).rect.height,
-                            Is.LessThan(scene.Contains("CuChiBat") ? 0.32f : 0.2f), "Collapsed HUD must release the encounter space at " + size);
+                        Assert.That(compact.height / ((RectTransform)canvas.transform).rect.height, Is.LessThan(0.1f));
                     }
                     MiniMapController map = canvas.GetComponent<MiniMapController>();
                     panels.Add(map.Panel);
-                    panels.Add((RectTransform)canvas.transform.Find("DodgeCard"));
+                    var dodgeCard = (RectTransform)canvas.transform.Find("DodgeCard");
+                    if (inLobby) Assert.That(dodgeCard, Is.Null);
+                    else panels.Add(dodgeCard);
                     if (canvas.transform.Find("LobbyHUDRoot") is Transform lobby)
                     {
                         panels.Add((RectTransform)lobby.Find("LocationCard"));
@@ -351,7 +489,7 @@ namespace TopDownGame.Tests.PlayMode
                     }
                     Transform combat = canvas.transform.Find("CombatHUDRoot");
                     if (combat != null)
-                        foreach (string name in new[] { "PlayerStatus", "SkillStrip", "ControlHints", "BossStatus" })
+                        foreach (string name in new[] { "PlayerStatus", "SkillStrip", "BossStatus" })
                         {
                             var panel = (RectTransform)combat.Find(name);
                             if (panel.gameObject.activeInHierarchy) panels.Add(panel);
@@ -400,6 +538,7 @@ namespace TopDownGame.Tests.PlayMode
                 typeof(GestureInputReceiver).GetField("port", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).SetValue(savedReceiver, savedGesturePort);
                 if (savedGestureEnabled) savedReceiver.SetControlEnabled(true);
             }
+            if (testGestureHost != null) Object.Destroy(testGestureHost);
             Scene scene = SceneManager.GetActiveScene();
             Scene clean = SceneManager.CreateScene("HudUtilityClean");
             SceneManager.SetActiveScene(clean);

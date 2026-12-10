@@ -18,6 +18,16 @@ Toàn bộ gameplay của dự án được viết bằng C# và nằm trong th�
   Click bắn thử nghiệm đã tắt trong builder; không thay đổi bộ bước đi V11.
   Space/nút dưới gamepad để né đòn; Q/E/R/F dùng kỹ năng, E tương tác, I mở hành trang và Esc tạm dừng.
 
+## Sinh lực và mana
+
+- Chiến dịch bắt đầu với 100 HP, 100 mana và hồi 8 mana mỗi giây. Tiếp tục và
+  chuyển vùng giữ HP/mana đã lưu. Sau khi gục, lần vào lại hồi đầy HP và mana.
+- Bản lưu thử nghiệm cũ được chuyển một lần về mức chiến dịch và giữ vàng,
+  XP, trang bị, kỹ năng và vùng đã mở. Bản ghi gốc được giữ ở bản sao lưu khi chuyển.
+- Để trình diễn với 50.000 HP, 25.000 mana và hồi 400 mana mỗi giây, khởi động
+  Unity Editor hoặc bản Development với đối số `-topDownDemoVitals`. Chế độ này
+  dùng nhóm PlayerPrefs riêng `TopDownGame.Demo.*`.
+
 ## Chuẩn bị trình diễn đồ án (10/09/2026)
 
 - Sửa mất chữ sau build: builder tạo sẵn toàn bộ dấu tiếng Việt trong font chính
@@ -32,8 +42,8 @@ Toàn bộ gameplay của dự án được viết bằng C# và nằm trong th�
   đóng hướng dẫn từ Pause không tự tiếp tục game.
 - Những bảng này được ghép bởi controller runtime, giống UI trang bị hiện có;
   không sửa tay scene và không cần chạy builder vì không đổi content/builder.
-- Chưa cân bằng lại cấu hình thử nghiệm 50.000 HP / 25.000 mana của player.
-  Không coi toàn bộ roadmap mở rộng là yêu cầu bắt buộc cho một đồ án cơ bản.
+- Đợt chuẩn bị này giữ cấu hình HP/mana thử nghiệm của bản demo. Xem mục
+  Sinh lực và mana để biết cấu hình chiến dịch hiện tại.
 
 ## Rà soát giao diện và luồng chơi (22/10/2026)
 
@@ -152,14 +162,16 @@ Toàn bộ gameplay của dự án được viết bằng C# và nằm trong th�
 - Đã dựng hai lượt, validator đạt, 77/77 EditMode và 105/105 PlayMode đạt,
   có 18 ảnh cho sáu bước × ba tỷ lệ. Bước 2 đã được cập nhật và kiểm tra lại cùng G1: Space/nút dưới gamepad để né, miễn đòn trực tiếp 0,18 giây đầu.
 
-## Âm thanh (U1, hệ thống đã kiểm chứng; còn thiếu clip)
+## Âm thanh (U1)
 
-- Sửa fade ghi đè âm lượng vừa chỉnh, restart cùng theme và loop giữ lại khi
-  đổi nhanh; gain fade và âm lượng bus dùng cùng đường cập nhật.
-- Pool mở rộng bật đúng voice 19–32, vẫn giữ cap; loop không giảm nhầm giới hạn
-  one-shot dùng cùng cue. Cue rỗng cảnh báo một lần, bỏ entry clip null.
-- Sáu test audio dùng clip tổng hợp đã đạt trong lượt 105/105 PlayMode.
-- Music/ambient Resources vẫn là placeholder; chưa có theme theo vùng hoàn chỉnh.
+- Builder gắn nhạc dàn nhạc theo scene, tiếng gió nền cho trạm và rừng.
+  Map01–03 giữ nhạc đang phát. Music và Ambient chuyển dần khi đổi cảnh.
+- Kỹ năng thường và chiêu riêng phát từ thời điểm vung, phóng, chạm hoặc
+  áp dụng hiệu ứng. Đổi ô Q/E/R/F vẫn giữ tiếng của kỹ năng.
+- Kiếm xoay phát một tiếng va mỗi nhịp trúng. Nỏ phát ở nòng, tiếng cắm ở
+  điểm tiếp xúc. Quái phát tiếng ra đòn sau windup và tách riêng cung, phép.
+- Tác phẩm, giấy phép và cách biên tập nằm trong
+  [danh mục âm thanh](../../Tools/GameAudio/README.md).
 
 ## Chọn vùng truyền tống (U5)
 
@@ -289,18 +301,21 @@ Xem `Docs/Design/HAND_GESTURE_CONTROL.md` để cài đặt, train và hiệu ch
 
 ## Trang bị
 
-- Hành trang có 5 ô: vũ khí, mũ, giáp, quần và dây chuyền.
+- Hành trang có 6 ô. Ô Linh Thể dành cho hiệu ứng ngoại hình, đeo cùng dây chuyền.
 - Nhấn vật phẩm trong túi để mở khung chi tiết, sau đó dùng nút `TRANG BỊ`;
   chọn món đang mặc và nhấn `THÁO TRANG BỊ` để gỡ ra.
 - Màn nhân vật chia ba cột: trang bị đang dùng, túi đồ có bộ lọc và khung
   chi tiết/so sánh chỉ số.
 - Trang bị có độ hiếm, màu nhận diện và Điểm Sức Mạnh. Khung nhân vật hiển thị
   tổng Máu, Sát thương, Giáp, Tốc chạy, Chí mạng và Hồi chiêu.
-- Lò rèn bán đủ 40 món theo từng nhóm. Rương đồ cho phép cất/lấy vật phẩm.
+- Lò rèn bán 40 trang bị và 5 Linh Thể thuộc các hệ Lửa, Băng, Sét, Mộc, Hư Không.
+  Mua ở nhóm LINH THỂ, đổi hoặc tháo trong Hành trang (I) > Phụ kiện.
+  Mỗi người đeo một Linh Thể để hiện hiệu ứng xoay quanh mình.
+  Rương đồ cho phép cất/lấy vật phẩm.
 - Mua, trang bị, tháo và chuyển đồ qua rương đều được lưu ngay.
 - Hành trang/lò rèn dùng khung 1920×1080 tự thu vừa canvas, giữ toàn bộ nút
   trong màn hình 16:9, 16:10 và 4:3; danh sách có thanh cuộn kéo được.
-- Lò rèn chia 5 nhóm, ghi rõ giá ưu đãi, đồ đang dùng và trạng thái thiếu vàng;
+- Lò rèn chia 6 nhóm, ghi rõ giá ưu đãi, đồ đang dùng và trạng thái thiếu vàng;
   không đổi ưu đãi khi đã sở hữu toàn bộ catalog.
 - Chi tiết hành trang và chỉ số ở lò rèn tính cả cấp cường hóa. Tổng tốc độ
   hồi chiêu hiển thị theo phần trăm (100% là tốc độ cơ bản).

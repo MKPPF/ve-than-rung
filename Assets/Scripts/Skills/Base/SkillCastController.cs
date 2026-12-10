@@ -13,30 +13,37 @@ namespace TopDownGame.Skills
         public bool IsCasting => Phase != SkillCastPhase.Ready;
         public Vector2 LockedDirection { get; private set; }
         private SpellVfx gathering;
+        private PlayerHealth health;
 
-        public bool Begin(SkillBase skill,int level,Vector2 point,Vector2 direction)
+        private void OnEnable()
+        {
+            health = GetComponent<PlayerHealth>();
+            if (health != null) health.Died += Cancel;
+        }
+
+        public bool Begin(SkillBase skill, int level, Vector2 point, Vector2 direction)
         {
             if(IsCasting || !isActiveAndEnabled || skill==null || GetComponent<PlayerDodge>()?.IsDodging == true) return false;
-            StartCoroutine(Execute(skill,level,point,direction));
+            StartCoroutine(Execute(skill, level, point, direction));
             return true;
         }
 
-        private IEnumerator Execute(SkillBase skill,int level,Vector2 point,Vector2 direction)
+        private IEnumerator Execute(SkillBase skill, int level, Vector2 point, Vector2 direction)
         {
             var profile=skill.Data.Presentation;
             float windup=profile!=null ? profile.Windup : SkillManager.CastWindup;
             float recovery=profile!=null ? profile.Recovery : 0.3f;
             var sword=skill as SwordSpinSkill;
             if(sword!=null && sword.ComboProfile!=null) recovery=sword.Duration;
-            var health=GetComponent<PlayerHealth>();
+            var animator = GetComponent<PlayerCharacterAnimator>();
             LockedDirection=direction;
             Phase=SkillCastPhase.Windup;
             GetComponent<PlayerMovement>()?.LockMovement(windup+recovery);
             if(sword!=null && sword.ComboProfile!=null)
-                GetComponent<PlayerCharacterAnimator>()?.PlaySwordWindup(sword.ComboProfile,direction,windup);
+                animator?.PlaySwordWindup(sword.ComboProfile, direction, windup);
             else
             {
-                GetComponent<PlayerCharacterAnimator>()?.PlayPaintedCast(profile,direction,windup+recovery,windup);
+                animator?.PlayPaintedCast(profile, direction, windup + recovery, windup);
                 gathering=SpellVfx.Spawn(profile,SpellVfxStage.Gather,transform.position,1.45f,windup,transform,direction);
             }
             float time=0;
@@ -53,6 +60,8 @@ namespace TopDownGame.Skills
                 GetComponent<PlayerCombat>()?.SetAimDirection(direction);
                 if(skill is ITargetedSkill targeted) targeted.SetNextTarget(point);
                 skill.SetLevel(level);
+                if (sword?.ComboProfile == null)
+                    animator?.ReleasePaintedCast(recovery);
                 skill.Cast();
                 Phase=SkillCastPhase.Recovery;
                 time=0;
@@ -66,11 +75,22 @@ namespace TopDownGame.Skills
         }
         public void Cancel()
         {
-            StopAllCoroutines();Phase=SkillCastPhase.Ready;
-            GetComponent<PlayerCharacterAnimator>()?.CancelSwordPose();
-            GetComponent<PlayerCharacterAnimator>()?.CancelMagicPose();
-            if(gathering!=null) Destroy(gathering.gameObject);
+            if (IsCasting)
+            {
+                StopAllCoroutines();
+                Phase = SkillCastPhase.Ready;
+                GetComponent<PlayerMovement>()?.ReleaseMovementLock();
+                GetComponent<PlayerCharacterAnimator>()?.CancelSkillPose();
+            }
+
+            GetComponent<SwordSpinSkill>()?.CancelEffect();
+            if (gathering != null) Destroy(gathering.gameObject);
         }
-        private void OnDisable() => Cancel();
+
+        private void OnDisable()
+        {
+            if (health != null) health.Died -= Cancel;
+            Cancel();
+        }
     }
 }

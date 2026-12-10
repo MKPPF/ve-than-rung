@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using TopDownGame.Audio;
 using TopDownGame.Combat;
 using TopDownGame.Enemies.Progression;
 using TopDownGame.Enemies.Spawning;
@@ -119,6 +120,7 @@ namespace TopDownGame.Enemies
         {
             if (!IsAlive) return;
             IsAlive = false;
+            GameAudioManager.PlayCue("Enemy_Death", transform.position);
             DeliverRewards();
             profile?.ApplyDeathModifier();
             Died?.Invoke(this);

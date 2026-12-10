@@ -21,7 +21,8 @@ namespace TopDownGame.Tests.EditMode
             ownedSkills = new List<GameProgressManager.SkillProgress> { new GameProgressManager.SkillProgress { skillId = "Shield", level = 3 } },
             equippedSkills = new[] { "Shield", "", "", "" }, equippedWeaponId = "weapon",
             equipmentEnhancements = new List<GameProgressManager.EquipmentEnhancementProgress> { new GameProgressManager.EquipmentEnhancementProgress { itemId = "weapon", level = 4 } },
-            defeatedBosses = new List<string> { "guardian" }, unlockedRegions = new List<string> { "Lobby", "Map01", "Map02", "Map03" },
+            defeatedBosses = new List<string> { "forest_guardian" }, campaignCompleted = true, legacyStarterHero = 0,
+            unlockedRegions = new List<string> { "Lobby", "Map01", "Map02", "Map03" },
             hasSafeRespawn = true, safeRespawnScene = "Map03", safeRespawnPosition = new Vector3(3, 4, 0)
         };
 
@@ -101,6 +102,34 @@ namespace TopDownGame.Tests.EditMode
             Assert.That(ProgressSnapshot.TryDeserialize(JsonUtility.ToJson(data), out _), Is.True);
             data.currentHealth = 0;
             Assert.That(ProgressSnapshot.TryDeserialize(JsonUtility.ToJson(data), out _), Is.True);
+        }
+
+        [TestCase(50155f, 255f)]
+        [TestCase(25060f, 110f)]
+        [TestCase(0f, 0f)]
+        public void ExperimentalVitalsMigrateExactlyOnceAndKeepCampaignProgress(float savedHealth, float expectedHealth)
+        {
+            var old = Valid();
+            old.maxHealth = 50120f;
+            old.currentHealth = savedHealth;
+            old.currentMana = 10000f;
+            Assert.That(ProgressSnapshot.TryDeserialize(JsonUtility.ToJson(old), out var migrated), Is.True);
+            Assert.That(migrated.needsMigration, Is.True);
+            Assert.That(migrated.maxHealth, Is.EqualTo(220f));
+            Assert.That(migrated.currentHealth, Is.EqualTo(expectedHealth));
+            Assert.That(migrated.currentMana, Is.EqualTo(40f));
+            Assert.That(migrated.playerLevel, Is.EqualTo(old.playerLevel));
+            Assert.That(migrated.vitalityPoints, Is.EqualTo(old.vitalityPoints));
+            Assert.That(migrated.gold, Is.EqualTo(old.gold));
+            Assert.That(migrated.items, Is.EqualTo(old.items));
+            Assert.That(migrated.equippedWeaponId, Is.EqualTo(old.equippedWeaponId));
+            Assert.That(migrated.ownedSkills[0].level, Is.EqualTo(old.ownedSkills[0].level));
+            Assert.That(migrated.unlockedRegions, Is.EqualTo(old.unlockedRegions));
+
+            string normalized = JsonUtility.ToJson(migrated);
+            Assert.That(ProgressSnapshot.TryDeserialize(normalized, out var repeated), Is.True);
+            Assert.That(repeated.needsMigration, Is.False);
+            Assert.That(JsonUtility.ToJson(repeated), Is.EqualTo(normalized));
         }
     }
 }

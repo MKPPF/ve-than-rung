@@ -94,13 +94,27 @@ namespace TopDownGame.Tests.PlayMode
         }
         private void WriteAudio(SwordComboProfile profile)
         {
-            const int rate=22050;var mix=new float[rate*5];
-            foreach(var cue in cues)
+            const int rate = 48000;
+            var mix = new float[rate * 5];
+            foreach (Vector2 cue in cues)
             {
-                var source=cue.y>0?profile.HitCue:profile.SwingCue;var clip=source.RandomClip;
-                var samples=new float[clip.samples*clip.channels];clip.GetData(samples,0);
-                int offset=Mathf.RoundToInt(cue.x*rate);
-                for(int i=0;i<samples.Length && offset+i<mix.Length;i++) if(offset+i>=0) mix[offset+i]+=samples[i]*source.Volume*.65f;
+                var source = cue.y > 0 ? profile.HitCue : profile.SwingCue;
+                var clip = source.RandomClip;
+                var samples = new float[clip.samples * clip.channels];
+                clip.GetData(samples, 0);
+                int offset = Mathf.RoundToInt(cue.x * rate);
+                int frameCount = Mathf.Min(mix.Length - offset, Mathf.CeilToInt(clip.length * rate));
+                for (int frame = Mathf.Max(0, -offset); frame < frameCount; frame++)
+                {
+                    float position = frame * (float)clip.frequency / rate;
+                    int first = Mathf.Min(Mathf.FloorToInt(position), clip.samples - 1);
+                    int next = Mathf.Min(first + 1, clip.samples - 1);
+                    float mono = 0f;
+                    for (int channel = 0; channel < clip.channels; channel++)
+                        mono += Mathf.Lerp(samples[first * clip.channels + channel],
+                            samples[next * clip.channels + channel], position - first);
+                    mix[offset + frame] += mono / clip.channels * source.Volume * 0.65f;
+                }
             }
             using(var writer=new BinaryWriter(File.Create("Captures/SwordSampleV3/Audio.wav")))
             {writer.Write(System.Text.Encoding.ASCII.GetBytes("RIFF"));writer.Write(36+mix.Length*2);writer.Write(System.Text.Encoding.ASCII.GetBytes("WAVEfmt "));

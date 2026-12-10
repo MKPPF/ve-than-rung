@@ -1,7 +1,6 @@
 using System.Collections;
 using TopDownGame.Core;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace TopDownGame.Maps
 {
@@ -20,17 +19,17 @@ namespace TopDownGame.Maps
             canvasGroup.alpha = 0f;
         }
 
-        public void FadeAndLoad(string sceneName)
+        public void FadeAndLoad(string sceneName, bool campaignReturn = false)
         {
             if (isActiveAndEnabled && !transitioning)
             {
                 transitioning = true;
                 GameplayState.EnterModal(this);
-                StartCoroutine(FadeRoutine(sceneName));
+                StartCoroutine(FadeRoutine(sceneName, campaignReturn));
             }
         }
 
-        private IEnumerator FadeRoutine(string sceneName)
+        private IEnumerator FadeRoutine(string sceneName, bool campaignReturn)
         {
             float elapsed = 0f;
             while (elapsed < duration)
@@ -41,7 +40,7 @@ namespace TopDownGame.Maps
             }
 
             canvasGroup.alpha = 1f;
-            SceneManager.LoadScene(sceneName);
+            SceneTransition.LoadDestination(sceneName, campaignReturn);
         }
 
         private void OnDisable()

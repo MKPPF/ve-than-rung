@@ -1,4 +1,5 @@
 using TMPro;
+using TopDownGame.Core;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -108,8 +109,13 @@ namespace TopDownGame.UI
         {
             if (surface != null && bounds != null)
             {
-                float scale = Mathf.Max(0.01f, Mathf.Min(bounds.rect.width / designBounds.x,
-                    bounds.rect.height / designBounds.y));
+                Rect area = MobileInputState.Enabled ? MobileSafeArea.Normalized : new Rect(0f, 0f, 1f, 1f);
+                Vector2 size = bounds.rect.size;
+                if (MobileInputState.Enabled)
+                    surface.anchoredPosition = (area.center - Vector2.one * 0.5f) * size;
+                Vector2 available = area.size * size;
+                float scale = Mathf.Max(0.01f, Mathf.Min(available.x / designBounds.x,
+                    available.y / designBounds.y));
                 surface.localScale = Vector3.one * scale;
             }
         }

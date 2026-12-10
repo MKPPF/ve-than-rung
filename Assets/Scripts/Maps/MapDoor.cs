@@ -1,5 +1,6 @@
 using TopDownGame.Core;
 using TopDownGame.Player;
+using TopDownGame.Save;
 using UnityEngine;
 
 namespace TopDownGame.Maps
@@ -11,6 +12,7 @@ namespace TopDownGame.Maps
         public const string LobbyDisplayName = "Trạm nghỉ Tán Rừng";
         [SerializeField] private string nextScene = "Map02";
         [SerializeField] private MapData destinationMap;
+        [SerializeField] private bool completesCampaign;
         [SerializeField] private SpriteRenderer visual;
         [SerializeField] private Color lockedColor = new Color(0.45f, 0.12f, 0.12f);
         [SerializeField] private Color openColor = new Color(0.15f, 0.8f, 0.35f);
@@ -20,6 +22,7 @@ namespace TopDownGame.Maps
 
         public bool IsLocked { get; private set; }
         public MapData DestinationMap => destinationMap;
+        public bool CompletesCampaign => completesCampaign;
         public string DestinationScene => nextScene;
         public string DestinationName => nextScene == "Lobby" ? LobbyDisplayName
             : destinationMap != null ? destinationMap.DisplayName : "khu vực kế tiếp";
@@ -69,6 +72,13 @@ namespace TopDownGame.Maps
                     int currentLvl = stats != null ? stats.Level : 1;
                     return "Cần đạt Cấp " + RequiredLevel + " để đến " + DestinationName + "\n" +
                         "(Hiện tại: Cấp " + currentLvl + "/" + RequiredLevel + " • Hãy săn quái để lên cấp)";
+                }
+
+                if (nextScene == "Lobby")
+                {
+                    if (completesCampaign && GameProgressManager.Instance?.CanCompleteCampaign == true)
+                        return "E / Nhấp đúp - Hoàn thành hành trình\nVề " + LobbyDisplayName;
+                    return "E / Nhấp đúp - Về " + LobbyDisplayName + "\nTự động lưu tiến trình";
                 }
 
                 return "E / Nhấp đúp - Đến " + DestinationName + "\n" +
@@ -138,7 +148,7 @@ namespace TopDownGame.Maps
                 return;
             }
 
-            SceneTransition.TryLoadScene(nextScene, player);
+            SceneTransition.TryLoadScene(nextScene, player, campaignReturn: completesCampaign);
         }
     }
 }

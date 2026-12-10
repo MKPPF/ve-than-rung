@@ -116,12 +116,17 @@ namespace TopDownGame.Tests.PlayMode
             PlayerAutomationState.SetAutoPickupEnabled(false);
             loot = EnemyLootPickup.Spawn(player.transform.position + Vector3.right * 0.1f, 7, 11, null);
             PlayerStats stats = player.GetComponent<PlayerStats>();
-            int goldBefore = stats.Gold;
+            int goldBefore = stats.Gold, xpBefore = stats.Experience;
+            Vector3 dropPosition = loot.transform.position;
+            Collider2D dropArea = loot.GetComponent<Collider2D>();
             loot.SendMessage("Update");
             loot.SendMessage("OnTriggerEnter2D", player.GetComponent<Collider2D>());
             yield return null;
             Assert.That(loot.IsCollected, Is.False);
             Assert.That(stats.Gold, Is.EqualTo(goldBefore));
+            Assert.That(stats.Experience, Is.EqualTo(xpBefore));
+            Assert.That(dropArea.bounds.center, Is.EqualTo(dropPosition));
+            Assert.That(dropArea.bounds.extents.x, Is.EqualTo(0.55f).Within(0.001f));
             Assert.That(loot.CanInteract, Is.True);
             GameplayState.EnterModal(player);
             loot.Interact(player.GetComponent<PlayerInteraction>());
@@ -130,6 +135,7 @@ namespace TopDownGame.Tests.PlayMode
             loot.Interact(player.GetComponent<PlayerInteraction>());
             loot.Interact(player.GetComponent<PlayerInteraction>());
             Assert.That(stats.Gold, Is.EqualTo(goldBefore + 11));
+            Assert.That(stats.Experience, Is.EqualTo(xpBefore + 7));
             yield return null;
         }
 
@@ -156,6 +162,7 @@ namespace TopDownGame.Tests.PlayMode
                 .AddComponent<ItemPickup>();
             itemPickup.transform.position = player.transform.position;
             typeof(ItemPickup).GetField("item", Private).SetValue(itemPickup, item);
+            Physics2D.SyncTransforms();
             itemPickup.SendMessage("OnTriggerEnter2D", player.GetComponent<Collider2D>());
             Assert.That(GameProgressManager.Instance.HasItem(item.ItemId), Is.False);
             itemPickup.Interact(player.GetComponent<PlayerInteraction>());

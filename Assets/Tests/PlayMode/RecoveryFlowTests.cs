@@ -84,6 +84,27 @@ namespace TopDownGame.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator NewCampaignAndSceneReloadUseNormalVitalsWithoutRefilling()
+        {
+            Assert.That(stats.UsesExperimentalVitals, Is.False);
+            Assert.That(stats.MaxHealth, Is.EqualTo(PlayerStats.DefaultMaxHealth));
+            Assert.That(stats.MaxMana, Is.EqualTo(PlayerStats.DefaultMaxMana));
+            Assert.That(Progress.MaxHealth, Is.EqualTo(PlayerStats.DefaultMaxHealth));
+
+            health.LoadProgress(61f);
+            Assert.That(stats.SpendMana(stats.CurrentMana - 30f), Is.True);
+            Progress.CapturePlayer(stats, health, skills);
+            Assert.That(Progress.CurrentHealth, Is.EqualTo(61f));
+            Assert.That(Progress.CurrentMana, Is.EqualTo(30f));
+
+            yield return SceneManager.LoadSceneAsync("Lobby");
+            yield return null;
+            BindPlayer();
+            Assert.That(health.CurrentHealth, Is.EqualTo(61f));
+            Assert.That(stats.CurrentMana, Is.GreaterThanOrEqualTo(30f).And.LessThan(PlayerStats.DefaultMaxMana));
+        }
+
+        [UnityTest]
         public IEnumerator DeathSnapshotsNewExperienceAndSkillsBeforeRetryAndRestoresFullResources()
         {
             AwardUnsavedRunProgress();

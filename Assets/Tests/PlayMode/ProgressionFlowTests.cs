@@ -73,6 +73,7 @@ namespace TopDownGame.Tests.PlayMode
         public IEnumerator SkillNavigationRetainsCardsAndEscapeRestoresBackgroundFocus()
         {
             LoadSkills();
+            GameObject.Find("CharacterDrawer").transform.Find("Toggle").GetComponent<Button>().onClick.Invoke();
             Button background = Button("InventoryLauncher");
             background.Select();
             skills.Open();
@@ -162,7 +163,8 @@ namespace TopDownGame.Tests.PlayMode
             while (inventory.GetLevel(id) < manager.GetSkillData(id).MaxLevel)
                 inventory.TryUpgrade(id, manager.GetSkillData(id).MaxLevel);
             Assert.That(upgrade.interactable, Is.False);
-            Assert.That(upgrade.GetComponentInChildren<TMP_Text>().text, Is.EqualTo("ĐÃ TỐI ĐA"));
+            Assert.That(upgrade.GetComponentInChildren<TMP_Text>().text,
+                Is.EqualTo("ĐÃ TỐI ĐA (CẤP " + manager.GetSkillData(id).MaxLevel + ")"));
             skills.Close();
             int maximum = inventory.GetLevel(id);
             upgrade.onClick.Invoke();
@@ -177,6 +179,7 @@ namespace TopDownGame.Tests.PlayMode
         public IEnumerator PotentialSpendingUsesOnePointPerFrameAndKeepsFocusAfterLastPoint()
         {
             stats.LoadPotentialProgress(5,0,0,0,0);
+            GameObject.Find("CharacterDrawer").transform.Find("Toggle").GetComponent<Button>().onClick.Invoke();
             Button background = Button("SkillLauncher");
             background.Select();
             potential.Open();

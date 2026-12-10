@@ -15,6 +15,7 @@ MonoBehaviour:
   enemyId: crystalscorpion
   displayName: "B\u1ECD C\u1EA1p Pha L\xEA"
   archetype: 5
+  signatureSkill: 0
   maxHealth: 210
   damage: 18
   armor: 14

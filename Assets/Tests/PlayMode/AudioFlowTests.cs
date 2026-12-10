@@ -6,6 +6,7 @@ using NUnit.Framework;
 using TopDownGame.Audio;
 using TopDownGame.Core;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 
 namespace TopDownGame.Tests.PlayMode
@@ -115,6 +116,75 @@ namespace TopDownGame.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator AuthoredThemesChangeAcrossRegionsAndKeepSharedForestSources()
+        {
+            AudioSource exploration = null;
+            AudioSource forest = null;
+            try
+            {
+                foreach (var region in new[]
+                {
+                    ("MainMenu", "Music_Menu", null),
+                    ("Lobby", "Music_Lobby", "Ambient_Forest"),
+                    ("Map01", "Music_Exploration", "Ambient_Forest"),
+                    ("Map02", "Music_Exploration", "Ambient_Forest"),
+                    ("BossMap01", "Music_Boss", "Ambient_Forest"),
+                    ("CaveMap01", "Music_Cave", "Ambient_Cave"),
+                    ("RiftMap01", "Music_Rift", "Ambient_Rift"),
+                    ("MainMenu", "Music_Menu", null),
+                })
+                {
+                    yield return SceneManager.LoadSceneAsync(region.Item1);
+                    int expectedLoopCount = region.Item3 != null ? 2 : 1;
+                    float settleDeadline = Time.realtimeSinceStartup + 10f;
+                    AudioSource[] loops;
+                    do
+                    {
+                        yield return null;
+                        loops = ActiveLoops();
+                    } while (loops.Length != expectedLoopCount && Time.realtimeSinceStartup < settleDeadline);
+
+                    Assert.That(loops.Length, Is.EqualTo(expectedLoopCount), region.Item1 + " after crossfade");
+                    AudioSource music = loops.Single(source => source.clip.name == region.Item2);
+                    Assert.That(music.outputAudioMixerGroup.name, Is.EqualTo("Music"));
+                    Assert.That(music.clip.length, Is.GreaterThan(15f));
+                    Assert.That(music.volume, Is.GreaterThan(0f));
+
+                    if (region.Item2 == "Music_Exploration")
+                    {
+                        if (exploration != null) Assert.That(music, Is.SameAs(exploration));
+                        exploration = music;
+                    }
+
+                    if (region.Item3 == null) continue;
+                    AudioSource ambient = loops.Single(source => source.clip.name == region.Item3);
+                    Assert.That(ambient.outputAudioMixerGroup.name, Is.EqualTo("Ambient"));
+                    if (region.Item3 != "Ambient_Forest") continue;
+                    if (forest != null) Assert.That(ambient, Is.SameAs(forest));
+                    forest = ambient;
+                }
+            }
+            finally
+            {
+                Scene previous = SceneManager.GetActiveScene();
+                Scene clean = SceneManager.CreateScene("AudioFlowClean");
+                SceneManager.SetActiveScene(clean);
+                SceneManager.UnloadSceneAsync(previous);
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator FullOneShotPoolStillMakesRoomForMusic()
+        {
+            AudioCue cue = Cue("AudioPoolSaturated", AudioBus.Sfx);
+            for (int i = 0; i < 32; i++) Assert.That(audio.Play(cue, Vector3.zero), Is.Not.Null);
+            audio.CrossfadeMusic(Cue("AudioPriorityTheme"), 0.05f);
+            yield return new WaitForSecondsRealtime(0.15f);
+            Assert.That(ActiveLoops().Single().clip.name, Is.EqualTo("AudioPriorityThemeClip"));
+            Assert.That(audio.GetComponentsInChildren<AudioSource>(true).Length, Is.EqualTo(32));
+        }
+
+        [UnityTest]
         public IEnumerator VoicePoolExpandsWithActiveSourcesAndStopsAtCap()
         {
             AudioCue cue = Cue("AudioPool", AudioBus.Sfx);
@@ -150,7 +220,7 @@ namespace TopDownGame.Tests.PlayMode
             AudioCue cue = ScriptableObject.CreateInstance<AudioCue>();
             cue.name = "AudioMissingClipProbe";
             generated.Add(cue);
-            LogAssert.Expect(LogType.Warning, "Audio cue 'AudioMissingClipProbe' has no playable clip; see Assets/Audio/README_MISSING_AUDIO.md.");
+            LogAssert.Expect(LogType.Warning, "Audio cue 'AudioMissingClipProbe' has no playable clip.");
             Assert.That(audio.Play(cue, Vector3.zero), Is.Null);
             Assert.That(audio.Play(cue, Vector3.zero), Is.Null);
             audio.CrossfadeMusic(cue);

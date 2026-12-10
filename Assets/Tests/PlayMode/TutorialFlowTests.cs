@@ -5,7 +5,9 @@ using System.Text.RegularExpressions;
 using NUnit.Framework;
 using TMPro;
 using TopDownGame.Core;
+using TopDownGame.Player;
 using TopDownGame.Save;
+using TopDownGame.Skills;
 using TopDownGame.UI;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -47,8 +49,16 @@ namespace TopDownGame.Tests.PlayMode
         public IEnumerator NewGameOpensOnceEscapePersistsAndNextNewGameResets()
         {
             Object.FindAnyObjectByType<MainMenuController>().StartNewGame();
+            Button("PickSonTinh").onClick.Invoke();
+            Assert.That(Button("BeginHeroAdventure").interactable, Is.False);
+            Button("PickForestWarrior").onClick.Invoke();
+            Button("BeginHeroAdventure").onClick.Invoke();
             yield return Settle();
             Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo("Lobby"));
+            Assert.That(GameObject.FindWithTag("Player").GetComponent<ThanhGiongHeroController>().CurrentHero,
+                Is.EqualTo(HeroCharacterId.ForestWarrior));
+            Assert.That(ProgressSnapshot.TryDeserialize(PlayerPrefs.GetString(SaveKey), out var snapshot), Is.True);
+            Assert.That(snapshot.selectedHero, Is.EqualTo((int)HeroCharacterId.ForestWarrior));
             MenuDialog dialog = TutorialDialog();
             Assert.That(dialog.IsOpen, Is.True);
             Assert.That(Time.timeScale, Is.Zero);
@@ -79,11 +89,63 @@ namespace TopDownGame.Tests.PlayMode
             yield return SceneManager.LoadSceneAsync("MainMenu");
             Object.FindAnyObjectByType<MainMenuController>().StartNewGame();
             Button("ConfirmDialog").onClick.Invoke();
+            Button("PickForestWarrior").onClick.Invoke();
+            Button("BeginHeroAdventure").onClick.Invoke();
             yield return Settle();
             Assert.That(TutorialDialog().IsOpen, Is.True);
             Assert.That(GameProgressManager.Instance.TutorialCompleted, Is.False);
             Button("CloseDialog").onClick.Invoke();
             Assert.That(GameProgressManager.Instance.TutorialCompleted, Is.True);
+        }
+
+        [UnityTest]
+        public IEnumerator RetiredHeroIsAbsentFromMenusAndCampaignKeepsEquippedSkills()
+        {
+            var menu = Object.FindAnyObjectByType<MainMenuController>();
+            menu.StartNewGame();
+            Assert.That(GameObject.Find("PickForestWarrior"), Is.Not.Null);
+            Assert.That(GameObject.Find("PickMyChau"), Is.Null);
+            menu.GetComponent<MenuDialog>().Close();
+            yield return null;
+
+            GameProgressManager.Instance.BeginNewGame();
+            Assert.That(ProgressSnapshot.TryDeserialize(PlayerPrefs.GetString(SaveKey), out var save), Is.True);
+            save.selectedHero = 5;
+            save.gold = 1380;
+            save.tutorialCompleted = true;
+            SkillId[] expected = { SkillId.IceDash, SkillId.Healing, SkillId.Shield, SkillId.LightningStrike };
+            save.equippedSkills = System.Array.ConvertAll(expected, id => id.ToString());
+            save.ownedSkills.Clear();
+            foreach (string id in save.equippedSkills)
+                save.ownedSkills.Add(new GameProgressManager.SkillProgress { skillId = id, level = 2 });
+            PlayerPrefs.SetString(SaveKey, JsonUtility.ToJson(save));
+            menu.ContinueGame();
+            yield return Settle();
+
+            Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo("Lobby"));
+            var player = GameObject.FindWithTag("Player");
+            var hero = player.GetComponent<ThanhGiongHeroController>();
+            var skills = player.GetComponent<SkillManager>();
+            Assert.That(hero.CurrentHero, Is.EqualTo(HeroCharacterId.ForestWarrior));
+            Assert.That(player.GetComponent<PlayerStats>().Gold, Is.EqualTo(save.gold));
+            for (int i = 0; i < expected.Length; i++)
+                Assert.That(skills.GetEquippedSkillData(i)?.Id, Is.EqualTo(expected[i]));
+
+            Assert.That(ProgressSnapshot.TryDeserialize(PlayerPrefs.GetString(SaveKey), out var migrated), Is.True);
+            Assert.That(migrated.selectedHero, Is.EqualTo((int)HeroCharacterId.ForestWarrior));
+            Assert.That(migrated.equippedSkills, Is.EqualTo(save.equippedSkills));
+            Assert.That(migrated.needsMigration, Is.False);
+            var gallery = Object.FindAnyObjectByType<HeroSelectionUI>();
+            gallery.Open();
+            try
+            {
+                Assert.That(GameObject.Find("SelectForestWarriorCard"), Is.Not.Null);
+                Assert.That(GameObject.Find("SelectMyChauCard"), Is.Null);
+            }
+            finally
+            {
+                gallery.Close();
+            }
         }
 
         [UnityTest]

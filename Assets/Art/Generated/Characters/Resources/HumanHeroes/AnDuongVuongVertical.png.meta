@@ -1,0 +1,559 @@
+fileFormatVersion: 2
+guid: 1822ea1e0313810469f6a072b3e16d88
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7257895674470652264
+    second: AnDuongVuongVertical_0
+  - first:
+      213: -3450314854199991050
+    second: AnDuongVuongVertical_1
+  - first:
+      213: 992268736909086131
+    second: AnDuongVuongVertical_2
+  - first:
+      213: 1720563747694552220
+    second: AnDuongVuongVertical_3
+  - first:
+      213: -315855133922434017
+    second: AnDuongVuongVertical_4
+  - first:
+      213: 2445806112637567594
+    second: AnDuongVuongVertical_5
+  - first:
+      213: 9106886810639490213
+    second: AnDuongVuongVertical_6
+  - first:
+      213: 432946014756950019
+    second: AnDuongVuongVertical_7
+  - first:
+      213: -217630639179686057
+    second: AnDuongVuongVertical_8
+  - first:
+      213: -7184313726424185850
+    second: AnDuongVuongVertical_9
+  - first:
+      213: -5771729664092437208
+    second: AnDuongVuongVertical_10
+  - first:
+      213: -4440629284536608363
+    second: AnDuongVuongVertical_11
+  - first:
+      213: 1778023015071640472
+    second: AnDuongVuongVertical_12
+  - first:
+      213: 8761886054250095397
+    second: AnDuongVuongVertical_13
+  - first:
+      213: 4051453509974931988
+    second: AnDuongVuongVertical_14
+  - first:
+      213: -7604639247580323858
+    second: AnDuongVuongVertical_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: AnDuongVuongVertical_0
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 308
+        width: 63
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 869daa579a939b460800000000000000
+      internalID: 7257895674470652264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongVertical_1
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 308
+        width: 63
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f4e720bbe40e10d0800000000000000
+      internalID: -3450314854199991050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongVertical_2
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 308
+        width: 60
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bd0131b82f35cd00800000000000000
+      internalID: 992268736909086131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongVertical_3
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 308
+        width: 59
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c94afb2dc9ba0e710800000000000000
+      internalID: 1720563747694552220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongVertical_4
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 212
+        width: 55
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f14e11edd6bdd9bf0800000000000000
+      internalID: -315855133922434017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongVertical_5
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 212
+        width: 55
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a62cd3573bf31f120800000000000000
+      internalID: 2445806112637567594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongVertical_6
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 212
+        width: 55
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ac5bddcd49226e70800000000000000
+      internalID: 9106886810639490213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongVertical_7
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 212
+        width: 56
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30052884b12220600800000000000000
+      internalID: 432946014756950019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongVertical_8
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 116
+        width: 44
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75f14733612dafcf0800000000000000
+      internalID: -217630639179686057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongVertical_9
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 116
+        width: 43
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 604068ddab03c4c90800000000000000
+      internalID: -7184313726424185850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongVertical_10
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 116
+        width: 42
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8258f205372b6efa0800000000000000
+      internalID: -5771729664092437208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongVertical_11
+      rect:
+        serializedVersion: 2
+        x: 315
+        y: 116
+        width: 43
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5999ff37137bf52c0800000000000000
+      internalID: -4440629284536608363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongVertical_12
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 20
+        width: 39
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89b60d7038ecca810800000000000000
+      internalID: 1778023015071640472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongVertical_13
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 20
+        width: 40
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 523a602a1f8789970800000000000000
+      internalID: 8761886054250095397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongVertical_14
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 20
+        width: 39
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41ab0167087a93830800000000000000
+      internalID: 4051453509974931988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongVertical_15
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 20
+        width: 39
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eef1bfa35e4e67690800000000000000
+      internalID: -7604639247580323858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      AnDuongVuongVertical_0: 7257895674470652264
+      AnDuongVuongVertical_1: -3450314854199991050
+      AnDuongVuongVertical_10: -5771729664092437208
+      AnDuongVuongVertical_11: -4440629284536608363
+      AnDuongVuongVertical_12: 1778023015071640472
+      AnDuongVuongVertical_13: 8761886054250095397
+      AnDuongVuongVertical_14: 4051453509974931988
+      AnDuongVuongVertical_15: -7604639247580323858
+      AnDuongVuongVertical_2: 992268736909086131
+      AnDuongVuongVertical_3: 1720563747694552220
+      AnDuongVuongVertical_4: -315855133922434017
+      AnDuongVuongVertical_5: 2445806112637567594
+      AnDuongVuongVertical_6: 9106886810639490213
+      AnDuongVuongVertical_7: 432946014756950019
+      AnDuongVuongVertical_8: -217630639179686057
+      AnDuongVuongVertical_9: -7184313726424185850
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,19 @@
+name: ve-than-rung-online
+
+services:
+  multiplayer:
+    build: ./Tools/Multiplayer
+    ports:
+      - "${MULTIPLAYER_BIND:-127.0.0.1}:${MULTIPLAYER_PORT:-8765}:8765"
+      - "127.0.0.1:${MULTIPLAYER_USB_PORT:-18765}:8765"
+    volumes:
+      - multiplayer-accounts:/data
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+volumes:
+  multiplayer-accounts:

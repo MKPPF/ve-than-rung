@@ -21,10 +21,7 @@ namespace TopDownGame.Skills
 
         public override void Cast()
         {
-            if (activeEffect != null)
-            {
-                Destroy(activeEffect.gameObject);
-            }
+            CancelEffect();
 
             GameObject effectObject = new GameObject("SpinningSwordEffect");
             activeEffect = effectObject.AddComponent<SpinningSwordEffect2D>();
@@ -34,6 +31,15 @@ namespace TopDownGame.Skills
             if(comboProfile!=null) activeEffect.SetComboPresentation(comboProfile);
             else activeEffect.SetPresentation(Data.Presentation);
         }
-        private void OnDisable(){if(activeEffect!=null) Destroy(activeEffect.gameObject);}
+        internal void CancelEffect()
+        {
+            if (activeEffect == null) return;
+
+            activeEffect.enabled = false;
+            Destroy(activeEffect.gameObject);
+            activeEffect = null;
+        }
+
+        private void OnDisable() => CancelEffect();
     }
 }

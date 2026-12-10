@@ -1,0 +1,559 @@
+fileFormatVersion: 2
+guid: 2e08160e61e4c9941be6d66ba0296dbd
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6316909053045644393
+    second: AnDuongVuongMotion_0
+  - first:
+      213: 5234826902296564643
+    second: AnDuongVuongMotion_1
+  - first:
+      213: 4866786007976603956
+    second: AnDuongVuongMotion_2
+  - first:
+      213: 7598000263691668279
+    second: AnDuongVuongMotion_3
+  - first:
+      213: -8402792055810201654
+    second: AnDuongVuongMotion_4
+  - first:
+      213: -3700480050156261651
+    second: AnDuongVuongMotion_5
+  - first:
+      213: -4932228726961411613
+    second: AnDuongVuongMotion_6
+  - first:
+      213: -1244090985804552671
+    second: AnDuongVuongMotion_7
+  - first:
+      213: 6721349089056521942
+    second: AnDuongVuongMotion_8
+  - first:
+      213: 7105555728241837328
+    second: AnDuongVuongMotion_9
+  - first:
+      213: 6494335309998509752
+    second: AnDuongVuongMotion_10
+  - first:
+      213: -5754279520877700869
+    second: AnDuongVuongMotion_11
+  - first:
+      213: -5237944201031500441
+    second: AnDuongVuongMotion_12
+  - first:
+      213: -5731960370987876568
+    second: AnDuongVuongMotion_13
+  - first:
+      213: 8338883179868251149
+    second: AnDuongVuongMotion_14
+  - first:
+      213: 9148191550563776919
+    second: AnDuongVuongMotion_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: AnDuongVuongMotion_0
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 308
+        width: 47
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96c1c39b05b2aa750800000000000000
+      internalID: 6316909053045644393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongMotion_1
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 309
+        width: 46
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a39b041557d5a840800000000000000
+      internalID: 5234826902296564643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongMotion_2
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 308
+        width: 46
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4317943c61c4a8340800000000000000
+      internalID: 4866786007976603956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongMotion_3
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 309
+        width: 46
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73b8aa0ebf4817960800000000000000
+      internalID: 7598000263691668279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongMotion_4
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 212
+        width: 51
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac765f72529436b80800000000000000
+      internalID: -8402792055810201654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongMotion_5
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 213
+        width: 50
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dee2408100145acc0800000000000000
+      internalID: -3700480050156261651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongMotion_6
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 212
+        width: 51
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e9ec7ada143d8bb0800000000000000
+      internalID: -4932228726961411613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongMotion_7
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 213
+        width: 50
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 126aad207d91cbee0800000000000000
+      internalID: -1244090985804552671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongMotion_8
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 116
+        width: 47
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6defb90a267074d50800000000000000
+      internalID: 6721349089056521942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongMotion_9
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 117
+        width: 46
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 015c899b9410c9260800000000000000
+      internalID: 7105555728241837328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongMotion_10
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 116
+        width: 47
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8beccb45e83802a50800000000000000
+      internalID: 6494335309998509752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongMotion_11
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 117
+        width: 46
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf897c36341b420b0800000000000000
+      internalID: -5754279520877700869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongMotion_12
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 20
+        width: 53
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76d333040851f47b0800000000000000
+      internalID: -5237944201031500441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongMotion_13
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 20
+        width: 52
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82fb6ac696cf370b0800000000000000
+      internalID: -5731960370987876568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongMotion_14
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 20
+        width: 51
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d04e68f121aa9b370800000000000000
+      internalID: 8338883179868251149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongMotion_15
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 20
+        width: 51
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 799759cfeb7e4fe70800000000000000
+      internalID: 9148191550563776919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      AnDuongVuongMotion_0: 6316909053045644393
+      AnDuongVuongMotion_1: 5234826902296564643
+      AnDuongVuongMotion_10: 6494335309998509752
+      AnDuongVuongMotion_11: -5754279520877700869
+      AnDuongVuongMotion_12: -5237944201031500441
+      AnDuongVuongMotion_13: -5731960370987876568
+      AnDuongVuongMotion_14: 8338883179868251149
+      AnDuongVuongMotion_15: 9148191550563776919
+      AnDuongVuongMotion_2: 4866786007976603956
+      AnDuongVuongMotion_3: 7598000263691668279
+      AnDuongVuongMotion_4: -8402792055810201654
+      AnDuongVuongMotion_5: -3700480050156261651
+      AnDuongVuongMotion_6: -4932228726961411613
+      AnDuongVuongMotion_7: -1244090985804552671
+      AnDuongVuongMotion_8: 6721349089056521942
+      AnDuongVuongMotion_9: 7105555728241837328
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

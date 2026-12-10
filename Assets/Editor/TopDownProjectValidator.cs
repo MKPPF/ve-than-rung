@@ -2,10 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using TopDownGame.Audio;
 using TopDownGame.Enemies;
 using TopDownGame.Enemies.Spawning;
 using TopDownGame.Equipment;
 using TopDownGame.Maps;
+using TopDownGame.Online;
 using TopDownGame.Player;
 using TopDownGame.Skills;
 using TopDownGame.UI;
@@ -104,9 +106,12 @@ namespace TopDownGame.EditorTools
             ProjectValidationResult result = new ProjectValidationResult();
             Dictionary<string, string> scenes = FindProjectScenes(result);
             HashSet<string> enabledBuildScenes = ValidateBuildSettings(scenes, result);
+            if (!enabledBuildScenes.Contains(OnlineSession.ArenaScene))
+                result.AddError("The online duel arena is missing or disabled in Build Settings.");
 
             ValidateMapData(scenes, enabledBuildScenes, result);
             ValidateCatalogs(result);
+            ValidateAudio(result);
             ValidatePrefabs(result);
             ValidateSceneContents(scenes, enabledBuildScenes, result);
 
@@ -116,6 +121,17 @@ namespace TopDownGame.EditorTools
             }
 
             return result;
+        }
+
+        private static void ValidateAudio(ProjectValidationResult result)
+        {
+            foreach (var definition in TopDownGameBuilder.AuthoredAudio)
+            {
+                string path = TopDownGameBuilder.AudioCueRoot + definition.name + ".asset";
+                AudioCue cue = AssetDatabase.LoadAssetAtPath<AudioCue>(path);
+                if (cue == null || !cue.HasPlayableClip || cue.Bus != definition.bus)
+                    result.AddError("Audio cue is missing a playable clip or has the wrong mixer bus: " + path, cue);
+            }
         }
 
         private static Dictionary<string, string> FindProjectScenes(
@@ -255,9 +271,16 @@ namespace TopDownGame.EditorTools
             else
             {
                 RequireComponent<PlayerMovement>(player, PlayerPrefabPath, result);
+                RequireComponent<ElementalSpiritOrbit>(player, PlayerPrefabPath, result);
                 RequireComponent<PlayerDodge>(player, PlayerPrefabPath, result);
                 RequireComponent<PlayerHealth>(player, PlayerPrefabPath, result);
+                RequireComponent<PlayerPotion>(player, PlayerPrefabPath, result);
+                RequireComponent<PlayerMount>(player, PlayerPrefabPath, result);
+                PlayerMount mount = player.GetComponent<PlayerMount>();
+                if (mount != null && !mount.HasMountSprite)
+                    result.AddError("Player mount is missing its sprite.", mount);
                 RequireComponent<PlayerStats>(player, PlayerPrefabPath, result);
+                RequireComponent<ThanhGiongHeroController>(player, PlayerPrefabPath, result);
                 RequireComponent<SkillManager>(player, PlayerPrefabPath, result);
                 PlayerDodge dodge = player.GetComponent<PlayerDodge>();
                 if (dodge != null && !dodge.HasRequiredReferences)
@@ -284,6 +307,9 @@ namespace TopDownGame.EditorTools
                 GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
                 RequireComponent<EnemyBase>(prefab, path, result);
                 RequireComponent<EnemyHealth>(prefab, path, result);
+                RequireComponent<EnemyMovement>(prefab, path, result);
+                RequireComponent<EnemyCharacterAnimator>(prefab, path, result);
+                RequireComponent<EnemySignatureAbility>(prefab, path, result);
                 if (prefab != null && prefab.GetComponent<EnemyBase>()?.Data == null)
                 {
                     result.AddError($"Enemy prefab '{path}' has no EnemyData reference.", prefab);
@@ -327,10 +353,58 @@ namespace TopDownGame.EditorTools
             }
         }
 
+        private static void ValidateLobbyServices(Scene scene, ProjectValidationResult result)
+        {
+            LobbyServicesUI[] panels = FindComponentsInScene<LobbyServicesUI>(scene).ToArray();
+            LobbyServiceStation[] stations = FindComponentsInScene<LobbyServiceStation>(scene).ToArray();
+            if (panels.Length != 1 || stations.Length != 3)
+            {
+                result.AddError("Lobby requires one services panel and three service stations.");
+                return;
+            }
+
+            var icons = new SerializedObject(panels[0]).FindProperty("goodsIcons");
+            if (icons.arraySize != TopDownGame.Save.LobbyGoods.Catalog.Count ||
+                Enumerable.Range(0, icons.arraySize).Any(i => icons.GetArrayElementAtIndex(i).objectReferenceValue == null))
+                result.AddError("Lisa's shop requires one sprite for every catalog item.", panels[0]);
+
+            var shoppers = FindComponentsInScene<LobbyShopCustomer>(scene).ToArray();
+            if (shoppers.Length != 2 || shoppers.Any(customer => customer.GetComponent<LobbyVisitor>().RoutePointCount < 5 ||
+                    customer.GetComponentInChildren<Collider2D>() != null))
+                result.AddError("Lisa's market requires two non-blocking shoppers with routes.");
+
+            var services = new HashSet<int>();
+            foreach (LobbyServiceStation station in stations)
+            {
+                var data = new SerializedObject(station);
+                bool rewardWheel = data.FindProperty("rewardWheel").boolValue;
+                bool mountStable = data.FindProperty("mountStable").boolValue;
+                bool distinct = services.Add(mountStable ? 2 : rewardWheel ? 1 : 0);
+                if (!distinct || (rewardWheel && mountStable) ||
+                    data.FindProperty("services").objectReferenceValue != panels[0] ||
+                    station.GetComponent<Collider2D>()?.isTrigger != true ||
+                    station.GetComponentInChildren<SpriteRenderer>()?.sprite == null)
+                    result.AddError("Lobby service has a duplicate type, missing art, or unbound panel/trigger.", station);
+            }
+        }
+
         private static void ValidateSceneManagers(Scene scene, string sceneName,
             ProjectValidationResult result)
         {
-            if (sceneName != "MainMenu")
+            if (sceneName == OnlineSession.ArenaScene)
+            {
+                if (FindComponentsInScene<OnlineArenaController>(scene).Count() != 1 ||
+                    !FindComponentsInScene<Camera>(scene).Any(camera => camera.CompareTag("MainCamera")) ||
+                    FindComponentsInScene<PlayerStats>(scene).Any() || FindComponentsInScene<MapManager>(scene).Any())
+                    result.AddError("DuelArena requires its arena controller and camera outside the campaign.");
+                return;
+            }
+            if ((sceneName == "MainMenu" || sceneName == "Lobby") &&
+                FindComponentsInScene<OnlineLobbyUI>(scene).Count() != 1)
+                result.AddError($"Scene '{sceneName}' requires one online lobby panel.");
+
+            ValidateHeroSelection(scene, sceneName, result);
+            if (sceneName != "MainMenu" && sceneName != "Lobby")
             {
                 DodgeHUD[] huds = FindComponentsInScene<DodgeHUD>(scene).ToArray();
                 if (huds.Length != 1) result.AddError($"Scene '{sceneName}' must contain exactly one dodge HUD.");
@@ -339,6 +413,14 @@ namespace TopDownGame.EditorTools
             }
             if (sceneName == "Lobby")
             {
+                if (FindComponentsInScene<DodgeHUD>(scene).Any())
+                    result.AddError("Lobby must not contain the combat dodge HUD.");
+                LobbyMerchantActivity[] merchants = FindComponentsInScene<LobbyMerchantActivity>(scene).ToArray();
+                if (merchants.Length != 2)
+                    result.AddError("Lobby must contain two animated shopkeepers.");
+                foreach (LobbyMerchantActivity merchant in merchants)
+                    if (!merchant.HasActionFrames) result.AddError("Merchant action frames are missing.", merchant);
+                ValidateLobbyServices(scene, result);
                 LobbyTutorialUI[] tutorials = FindComponentsInScene<LobbyTutorialUI>(scene).ToArray();
                 if (tutorials.Length != 1) result.AddError("Lobby must contain exactly one first-entry tutorial.");
                 foreach (LobbyTutorialUI tutorial in tutorials)
@@ -378,6 +460,48 @@ namespace TopDownGame.EditorTools
             }
         }
 
+        private static void ValidateHeroSelection(Scene scene, string sceneName, ProjectValidationResult result)
+        {
+            if (sceneName == "MainMenu")
+            {
+                MainMenuController[] menus = FindComponentsInScene<MainMenuController>(scene).ToArray();
+                if (menus.Length != 1 || !menus[0].enabled || !menus[0].gameObject.activeInHierarchy ||
+                    new SerializedObject(menus[0]).FindProperty("forestWarriorPortrait").objectReferenceValue == null)
+                {
+                    result.AddError("MainMenu requires one enabled menu with the starter hero portrait.");
+                }
+                return;
+            }
+
+            HeroSelectionUI[] galleries = FindComponentsInScene<HeroSelectionUI>(scene).ToArray();
+            HeroSelectionUI gallery = galleries.Length == 1 ? galleries[0] : null;
+            if (gallery == null || !gallery.enabled || !gallery.gameObject.activeInHierarchy ||
+                gallery.GetComponentInParent<Canvas>() == null ||
+                new SerializedObject(gallery).FindProperty("forestWarriorPortrait").objectReferenceValue == null)
+            {
+                result.AddError($"Scene '{sceneName}' requires one enabled hero gallery on a canvas with the starter portrait.");
+            }
+
+            if (sceneName != "Lobby")
+                return;
+
+            HeroSelectionStation[] stations = FindComponentsInScene<HeroSelectionStation>(scene).ToArray();
+            if (stations.Length != 1)
+            {
+                result.AddError("Lobby requires exactly one hero selection station.");
+                return;
+            }
+
+            HeroSelectionStation station = stations[0];
+            Collider2D trigger = station.GetComponent<Collider2D>();
+            if (!station.enabled || !station.gameObject.activeInHierarchy ||
+                trigger == null || !trigger.enabled || !trigger.isTrigger ||
+                gallery == null || new SerializedObject(station).FindProperty("selectionUI").objectReferenceValue != gallery)
+            {
+                result.AddError("Lobby hero selection station requires an enabled trigger and a reference to its hero gallery.", station);
+            }
+        }
+
         private static void ValidateHuntingPopulation(Scene scene, string sceneName,
             MapManager manager, ProjectValidationResult result)
         {
@@ -402,7 +526,16 @@ namespace TopDownGame.EditorTools
             IReadOnlyDictionary<string, string> scenes,
             ISet<string> enabledBuildScenes, ProjectValidationResult result)
         {
-            foreach (MapDoor door in FindComponentsInScene<MapDoor>(scene))
+            MapDoor[] doors = FindComponentsInScene<MapDoor>(scene).ToArray();
+            int campaignExitCount = doors.Count(door => door.CompletesCampaign && door.DestinationScene == "Lobby");
+            bool isFinalMap = sceneName == CampaignSummaryUI.FinalMap;
+            if (campaignExitCount != (isFinalMap ? 1 : 0) ||
+                doors.Any(door => door.CompletesCampaign &&
+                    (!isFinalMap || door.name != "MapDoor" || door.DestinationScene != "Lobby")))
+                result.AddError("Only the final Rift exit should complete the campaign.");
+            if (sceneName == "Lobby" && FindComponentsInScene<CampaignSummaryUI>(scene).Count() != 1)
+                result.AddError("Lobby must have one campaign summary.");
+            foreach (MapDoor door in doors)
             {
                 string target = ReadStringProperty(door, "nextScene");
                 ValidateSceneTarget("MapDoor", sceneName, target, scenes,

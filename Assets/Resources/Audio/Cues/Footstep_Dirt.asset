@@ -12,11 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9dbfe5dca56f89e4aa59194f4303fa7c, type: 3}
   m_Name: Footstep_Dirt
   m_EditorClassIdentifier: TopDownGame.Runtime::TopDownGame.Audio.AudioCue
-  clips: []
+  clips:
+  - {fileID: 8300000, guid: 19e23ef2ed9e4bc09adad6fabcf6bdfa, type: 3}
+  - {fileID: 8300000, guid: f4d06b302a25ca423b8ebc5ca7f61cf0, type: 3}
   bus: 2
-  volume: 1
-  pitchRange: {x: 0.96, y: 1.04}
-  maxConcurrent: 3
-  spatial: 1
-  minimumDistance: 1.5
-  maximumDistance: 14
+  volume: 0.18
+  pitchRange: {x: 0.95, y: 1.05}
+  maxConcurrent: 1
+  spatial: 0
+  minimumDistance: 3
+  maximumDistance: 13

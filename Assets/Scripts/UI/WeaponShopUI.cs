@@ -549,10 +549,23 @@ namespace TopDownGame.UI
             Transform stock = F.Frame(window, "Stock", 420, 122, 730, 724, F.Panel);
             catalogTitle = F.Text(stock, "StockTitle", "HÀNG HÓA", 20, 19, 688, 36, 24);
             tabs.Clear();
-            for (int i = 0; i < 5; i++)
+            EquipmentSlot[] slots = (EquipmentSlot[])Enum.GetValues(typeof(EquipmentSlot));
+            float tabX = 20f;
+            for (int i = 0; i < slots.Length; i++)
             {
-                EquipmentSlot slot = (EquipmentSlot)i;
-                tabs.Add(F.Button(stock, "Tab" + slot, F.SlotLabel(slot).ToUpperInvariant(), 20 + i * 139, 72, 131, 40, () => SelectSlot(slot)));
+                EquipmentSlot slot = slots[i];
+                float tabWidth = slot switch
+                {
+                    EquipmentSlot.Weapon => 102f,
+                    EquipmentSlot.Helmet => 90f,
+                    EquipmentSlot.Armor => 94f,
+                    EquipmentSlot.Pants => 96f,
+                    EquipmentSlot.Necklace => 142f,
+                    _ => 138f
+                };
+                tabs.Add(F.Button(stock, "Tab" + slot, F.SlotLabel(slot).ToUpperInvariant(),
+                    tabX, 72, tabWidth, 40, () => SelectSlot(slot)));
+                tabX += tabWidth + 6;
             }
             shopScroll = F.Grid(stock, "CatalogViewport", 20, 132, 692, 506, new Vector2(162, 242), 4, out cardsRoot);
             emptyText = F.Text(stock, "Empty", "Chưa có hàng trong nhóm này.", 40, 280, 650, 90, 23, F.Gold, TextAlignmentOptions.Center);

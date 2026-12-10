@@ -1,4 +1,6 @@
 using System;
+using TopDownGame.Audio;
+using TopDownGame.Core;
 using TopDownGame.Equipment;
 using TopDownGame.Save;
 using UnityEngine;
@@ -13,9 +15,13 @@ namespace TopDownGame.Player
         Haste
     }
 
+    /// <summary>Combines saved progression with equipment, potential and optional development-only demo vitals.</summary>
     public sealed class PlayerStats : MonoBehaviour
     {
         public const float DefaultMoveSpeed = 3f;
+        public const float DefaultMaxHealth = 100f;
+        public const float DefaultMaxMana = 100f;
+        public const float DefaultManaRegeneration = 8f;
         public const float VitalityHealthPerPoint = 8f;
         public const float PowerDamagePerPoint = 1.5f;
         public const float GuardArmorPerPoint = 1.25f;
@@ -23,12 +29,13 @@ namespace TopDownGame.Player
         public const float ExperimentalMaxHealth = 50000f;
         public const float ExperimentalMaxMana = 25000f;
         public const float ExperimentalManaRegeneration = 400f;
+        internal const float ExperimentalHealthBonus = ExperimentalMaxHealth - DefaultMaxHealth;
 
         [Header("Testing")]
         [SerializeField] private bool experimentalVitals;
 
         [Header("Primary")]
-        [SerializeField, Min(1f)] private float maxHealth = 100f;
+        [SerializeField, Min(1f)] private float maxHealth = DefaultMaxHealth;
         [SerializeField, Min(0f)] private float baseDamage = 20f;
         [SerializeField, Min(0.1f)] private float moveSpeed = DefaultMoveSpeed;
         [SerializeField, Min(0f)] private float armor = 5f;
@@ -36,8 +43,8 @@ namespace TopDownGame.Player
         [SerializeField, Min(1f)] private float criticalMultiplier = 1.75f;
 
         [Header("Mana")]
-        [SerializeField, Min(0f)] private float maxMana = 100f;
-        [SerializeField, Min(0f)] private float manaRegeneration = 8f;
+        [SerializeField, Min(0f)] private float maxMana = DefaultMaxMana;
+        [SerializeField, Min(0f)] private float manaRegeneration = DefaultManaRegeneration;
 
         [Header("Utility")]
         [SerializeField, Min(0.1f)] private float cooldownRate = 1f;
@@ -60,6 +67,9 @@ namespace TopDownGame.Player
 
         private float currentMana;
         private EquipmentInventory equipmentInventory;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        private bool demoVitals;
+#endif
 
         public event Action<float, float> ManaChanged;
         public event Action<int> GoldChanged;
@@ -70,12 +80,22 @@ namespace TopDownGame.Player
         private EquipmentInventory Equipment =>
             equipmentInventory ??= GetComponent<EquipmentInventory>();
 
-        public bool UsesExperimentalVitals => experimentalVitals;
-        public float PersistentMaxHealth => experimentalVitals
-            ? Mathf.Max(maxHealth, ExperimentalMaxHealth)
-            : maxHealth;
-        public float MaxHealth => PersistentMaxHealth + vitalityPoints * VitalityHealthPerPoint +
+        public bool UsesExperimentalVitals
+        {
+            get
+            {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+                return demoVitals || experimentalVitals;
+#else
+                return false;
+#endif
+            }
+        }
+
+        public float PersistentMaxHealth => maxHealth;
+        internal float CampaignMaxHealth => PersistentMaxHealth + vitalityPoints * VitalityHealthPerPoint +
             (Equipment?.BonusMaxHealth ?? 0f);
+        public float MaxHealth => CampaignMaxHealth + (UsesExperimentalVitals ? ExperimentalHealthBonus : 0f);
         public float BaseDamage => baseDamage + powerPoints * PowerDamagePerPoint +
             (Equipment?.BonusDamage ?? 0f);
         public float MoveSpeed => Mathf.Max(0.1f, moveSpeed);
@@ -85,7 +105,8 @@ namespace TopDownGame.Player
         public float CriticalChance => Mathf.Clamp01(
             criticalChance + (Equipment?.BonusCriticalChance ?? 0f));
         public float CriticalMultiplier => criticalMultiplier;
-        public float MaxMana => experimentalVitals
+        internal float CampaignMaxMana => maxMana;
+        public float MaxMana => UsesExperimentalVitals
             ? Mathf.Max(maxMana, ExperimentalMaxMana)
             : maxMana;
         public float CurrentMana => currentMana;
@@ -118,19 +139,23 @@ namespace TopDownGame.Player
         private void Awake()
         {
             equipmentInventory = GetComponent<EquipmentInventory>();
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            demoVitals = GamePreferences.DemoVitalsEnabled;
+#endif
             currentMana = MaxMana;
         }
 
         private void Update()
         {
             float maximumMana = MaxMana;
-            if (currentMana >= maximumMana || manaRegeneration <= 0f)
+            float regeneration = UsesExperimentalVitals ? ExperimentalManaRegeneration : manaRegeneration;
+            if (currentMana >= maximumMana || regeneration <= 0f)
             {
                 return;
             }
 
             currentMana = Mathf.Min(maximumMana,
-                currentMana + manaRegeneration * Time.deltaTime);
+                currentMana + regeneration * Time.deltaTime);
             ManaChanged?.Invoke(currentMana, maximumMana);
         }
 
@@ -199,6 +224,7 @@ namespace TopDownGame.Player
             }
 
             experience += amount;
+            int previousLevel = level;
             while (experience >= ExperienceToNextLevel)
             {
                 int required = ExperienceToNextLevel;
@@ -211,6 +237,7 @@ namespace TopDownGame.Player
                 GetComponent<PlayerHealth>()?.Heal(MaxHealth);
                 LevelChanged?.Invoke(level);
             }
+            if (level > previousLevel) GameAudioManager.PlayCue("Player_LevelUp", transform.position);
 
             ProgressionChanged?.Invoke(level, experience, ExperienceToNextLevel);
             PotentialChanged?.Invoke();
@@ -268,15 +295,13 @@ namespace TopDownGame.Player
             float savedBaseDamage, float savedArmor, float savedCooldownRate,
             int savedLevel, int savedExperience)
         {
-            maxHealth = experimentalVitals
-                ? Mathf.Max(ExperimentalMaxHealth, savedMaxHealth)
-                : Mathf.Max(1f, savedMaxHealth);
+            maxHealth = Mathf.Max(1f, savedMaxHealth);
             baseDamage = Mathf.Max(0f, savedBaseDamage);
             armor = Mathf.Max(0f, savedArmor);
             cooldownRate = Mathf.Max(0.1f, savedCooldownRate);
             level = Mathf.Max(1, savedLevel);
             experience = Mathf.Clamp(savedExperience, 0, ExperienceToNextLevel - 1);
-            currentMana = experimentalVitals
+            currentMana = UsesExperimentalVitals
                 ? MaxMana
                 : Mathf.Clamp(savedMana, 0f, MaxMana);
             gold = Mathf.Max(0, savedGold);

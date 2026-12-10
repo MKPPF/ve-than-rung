@@ -1,5 +1,22 @@
 # Nhận diện cử chỉ tay cho Unity
 
+Trên Windows, bấm hình bàn tay ở thanh dưới sảnh rồi chọn **Bật camera**.
+Lần đầu trong phiên chơi, chọn **Cho phép** để game dùng camera nhận cử chỉ,
+hoặc **Để sau** để giữ camera tắt.
+Có thể mở cùng bảng ở menu chính. Webcam xem trước nằm trong Unity và phiên
+nhận diện được giữ khi chuyển vùng. Sau khi đồng ý, dùng F8 để bật hoặc tắt camera.
+Bảng báo tên camera và chỉ hiện nút đổi khi Unity nhận nhiều thiết bị.
+Hãy chọn **Cho phép** nếu Windows hiển thị yêu cầu quyền. Khi Windows từ chối,
+bấm **Cài đặt quyền**, kiểm tra quyền truy cập camera cho ứng dụng máy tính,
+rồi quay lại và bấm **Bật camera**.
+Để dùng notebook riêng, bật bộ nhận ngoài bằng Shift + F8 khi camera đang tắt.
+
+Bản game Windows x64 mang theo Python nhúng, thư viện nhận diện và hai model
+trong thư mục `HandGestures` cạnh `VeThanRung.exe`. Giải nén cả thư mục rồi
+mở game và bật camera. Người chơi dùng được camera ngoại tuyến sau khi Windows
+cấp quyền. Khi build trên Unity, máy làm build cần chạy `setup` một lần và có
+`models/gesture_mlp.npz`. Unity tự đóng gói môi trường nhận diện khi build.
+
 Mã thu dữ liệu, huấn luyện MLP từ khởi tạo ngẫu nhiên, đánh giá và chạy webcam.
 Tài liệu đầy đủ: [Docs/Design/HAND_GESTURE_CONTROL.md](../../Docs/Design/HAND_GESTURE_CONTROL.md).
 
@@ -35,7 +52,7 @@ tư thế. Mỗi người dùng ID riêng; giữ ID đó qua các buổi. Thu c�
 
 ## Chơi bằng hai tay — V2
 
-1. Unity: Play, vào game, bật nút **TAY [F8]** dưới **TỰ NHẶT**, click Game View.
+1. Unity: Play, vào game, nhấn **Shift + F8** trong Game View, click Game View.
 2. Notebook: dừng camera cũ bằng Esc/Interrupt, reload file từ ổ đĩa rồi chạy
    **8.1 — Nạp model** → **8.2 — Chạy model trên camera**. Ô 8.1 tự đọc lại
    các hàm trong notebook, in file NPZ, kiến trúc, nhãn và SHA256; chạy được
@@ -73,8 +90,22 @@ Terminal tương đương (đọc code trực tiếp từ notebook):
 & .\Tools\HandGestures\Run.ps1 -Action play -MoveHand Auto -MovementStyle both
 ```
 
-Model nằm ở `models/gesture_mlp.npz`, dữ liệu ở `data/`, biểu đồ và chỉ số ở
-`reports/latest/`. Những thư mục này và môi trường `.venv` được bỏ qua bởi Git.
+Trọng số đã huấn luyện nằm ở `models/gesture_mlp.npz` và đi kèm mã nguồn.
+SHA-256 của trọng số đi kèm là
+`94478dfd4fbdca7bafd15a7d495ea2077c7d1547ef6a706e838036ff3faa7cdf`.
+Dữ liệu, báo cáo cục bộ, model lấy landmark và môi trường `.venv` được bỏ qua bởi Git.
+Bộ kiểm tra landmark tĩnh có 2.500 mẫu thuộc năm lớp, chia theo người với tập huấn
+luyện. Trọng số đi kèm phân loại đúng 2.478 mẫu (99,12%). Chất lượng và độ trễ khi
+chơi qua webcam cần đo riêng.
+
+Sau khi chạy `setup`, có thể kiểm tra pipeline bằng lệnh sau.
+
+```powershell
+& ./Tools/HandGestures/.venv/Scripts/python.exe ./Tools/HandGestures/run_pipeline.py doctor
+```
+
+`doctor` kiểm tra việc nạp model và chạy nhận diện trên khung hình thử mà không mở camera.
+
 Hàm `prepare_data` trong notebook tải **tọa độ đã gán nhãn** từ HaGRID, không tải ảnh; đây là dữ liệu
 công khai thật, không phải dữ liệu giả. Model MediaPipe lấy điểm bàn tay là model
 đã train sẵn của Google, còn MLP phân loại năm cử chỉ được train bằng mã này.

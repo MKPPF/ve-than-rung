@@ -38,3 +38,60 @@
 - Builder không thay đổi nên không chạy lại hai lần; validator kiểm tra content hiện có.
 - Console có cảnh báo kết nối MCP khi tải lại domain và importer TMP fallback
   trong quá trình chạy lần đầu; đây không phải lỗi biên dịch giao diện.
+
+## Linh Thể nguyên tố — 09/12/2026
+
+- Linh Thể là ô trang bị ngoại hình riêng. Cửa hàng bán năm hệ Lửa, Băng,
+  Sét, Mộc, Hư Không với giá gốc 320–480 vàng. Ô trang bị và bộ lọc
+  Phụ kiện trong Hành trang cho phép đổi, tháo hoặc cất vào rương.
+- Danh mục do Build Complete MVP sinh. Bản lưu giữ ID món đang đeo, cùng
+  cơ chế lưu sở hữu và trang bị của lò rèn.
+- Dùng ImageGen tích hợp tạo `Assets/Art/Generated/EquipmentIcons/ElementalSpiritAtlas.png`.
+  Lời nhắc yêu cầu năm lõi phép 2D tách biệt trên nền alpha, theo bảng
+  3 × 2. Nét chính là ngọn lửa vàng cam, tinh thể xanh lạnh, tia chớp vàng,
+  mầm xanh cuốn lá và xoáy tím có đốm sao. Builder cắt hình cho thẻ đồ.
+
+### Hiệu ứng bao quanh toàn thân
+
+- Hai dải sáng nghiêng giao nhau và quét từ ngang chân lên trên vai. Mỗi
+  dải chia tại điểm đổi chiều sâu để lướt sau lưng rồi đi qua phía trước
+  nhân vật. Dải sáng có lõi màu rõ, mép mờ và đuôi thu nhỏ dần.
+- Lửa có lưỡi lửa cuộn lên và dải đuôi lúc nở lúc thu. Băng có vệt lạnh
+  lấp lánh, mảnh băng có mặt sáng tối và bông tuyết. Sét gấp khúc, rẽ nhánh
+  vàng tím và lóe theo nhịp. Mộc có đường uốn như dây leo, lá có gân và
+  hoa vàng. Hư Không có dải tím chuyển sắc, trăng lưỡi liềm quay và bụi sao.
+- Bài PlayMode kiểm tra đầu dải đi qua hai bên, xuống ngang chân, lên ngang
+  vai, và có đoạn nằm trước và sau nhân vật trong cùng một khung hình.
+  Kiểm tra đổi đúng hạt chính và hình điểm nhấn của từng hệ, lưu khi tải lại
+  Sảnh và tắt hiệu ứng khi tháo đồ.
+- Validate Project đạt. EditMode có 110 bài đạt và 1 bài tích hợp đám mây
+  bỏ qua vì chưa cấu hình dịch vụ kiểm thử. Cả 12 bài PlayMode trọng tâm đạt,
+  gồm bài ghi hình đủ năm hệ.
+- PlayMode toàn dự án có 224 bài đạt, 1 bài bỏ qua và 4 bài lỗi. Cả bốn lỗi
+  trùng với lần chạy trước, khi dòng hướng dẫn điều khiển của HUD vượt khung
+  trong các bài render HUD, Vệ Thần Rừng và Map03.
+- So sánh trên nền đá sáng bằng camera chạy trong Sảnh. Video 3,5 giây ghép
+  cùng tỉ lệ để thấy quỹ đạo và kiểu hạt của mỗi hệ. Ảnh góc nhìn bình thường
+  giữ nguyên kích thước nhân vật trên màn hình và cắt phần giữa khung hình.
+  Trong lượt quay, tạm ẩn lữ khách để dễ quan sát nhân vật đeo Linh Thể.
+  [Video năm hệ](../../Assets/Screenshots/LinhThe_NamNguyenTo.mp4)
+  · [Ảnh năm hệ](../../Assets/Screenshots/LinhThe_NamNguyenTo.png)
+  · [Góc nhìn bình thường](../../Assets/Screenshots/LinhThe_NamNguyenTo_TrongSanh.png)
+  · [Lò Rèn](../../Assets/Screenshots/LinhThe_LoRen.png).
+
+### Luồng sáng bốc lên
+
+- Lớp hạt mới đi từ gần chân, tách dần sang hai bên rồi tan trên đầu.
+  Hạt sáng lóe ngắn ở các độ cao khác nhau. Vệt sáng trắng chạy dọc theo
+  mép dải quỹ đạo, cùng với các hạt đặc trưng của từng nguyên tố.
+- Bài kiểm thử trang bị theo dõi một hạt trong suốt nhiều nhịp sáng, kiểm
+  tra hạt hiện từ dưới eo đến trên vai. Kiểm tra hiệu ứng xuất hiện khi
+  tải lại Sảnh và biến mất khi tháo Linh Thể.
+- Cả 12 bài PlayMode trọng tâm đạt. Cảnh quay kiểm tra điểm thấp, cao và
+  lớp trước/sau của cả năm hệ. Đoạn nhân vật chạy giữ góc nhìn mặc định
+  trong Sảnh để đối chiếu độ rõ khi chơi.
+  [Video năm hệ và cảnh di chuyển](../../Assets/Screenshots/LinhThe_AnhSangBocLen.mp4)
+  · [Ảnh năm hệ](../../Assets/Screenshots/LinhThe_AnhSangBocLen.png)
+  · [Ảnh góc nhìn chơi thường](../../Assets/Screenshots/LinhThe_DiChuyen.png).
+- Validate Project đạt. EditMode có 110 bài đạt và 1 bài tích hợp đám mây
+  bỏ qua vì dịch vụ kiểm thử chưa được cấu hình.

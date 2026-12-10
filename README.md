@@ -1,14 +1,16 @@
 # Vệ Thần Rừng — game hành động 2D
 
-Kho bài tập nhóm (private): https://github.com/MKPPF/ve-than-rung
-Người tải phải đăng nhập GitHub bằng tài khoản đã được mời và đã chấp nhận lời
-mời. Chỉ gửi đường link là chưa đủ; người chưa có quyền có thể thấy trang 404.
-Để cùng phát triển: nhận lời mời, clone mã nguồn, làm trên nhánh riêng và gửi
-Pull Request theo CONTRIBUTING.md. Bản Windows chỉ dùng chơi thử, không sửa dự án.
+Kho mã nguồn công khai tại [MKPPF/ve-than-rung](https://github.com/MKPPF/ve-than-rung).
+Thành viên có quyền ghi làm trên nhánh riêng và gửi Pull Request theo
+[hướng dẫn phát triển cùng nhóm](CONTRIBUTING.md).
 
 Game top-down bằng Unity: khám phá vùng săn, chiến đấu, học kỹ năng, thu thập
 và cường hóa trang bị. Đây là bản demo đồ án đang phát triển, không phải release
 đã cân bằng hoàn chỉnh.
+
+Bản 5.3.0 hỗ trợ Android và Windows gặp nhau trong Trạm nghỉ Tán Rừng qua
+máy chủ Docker. Người chơi thấy nhân vật của nhau, nhắn riêng và thách đấu.
+[Hướng dẫn trình diễn](Docs/DEMO-ANDROID-WINDOWS.md) · [Hồ sơ kiểm tra đồ án](Docs/Verification/SUBMISSION_VERIFICATION.md)
 
 ## Tải về để tiếp tục phát triển
 
@@ -28,8 +30,9 @@ Release để tiếp tục phát triển.
 
 ## Chỉ muốn chơi, không cài Unity
 
-Sau khi người quản lý kho đăng bản phát hành, mở mục **Releases** của kho và tải
-**VeThanRung-Windows-x64.zip**. Không chọn `Source code.zip` nếu chỉ muốn chơi.
+Bộ nộp 5.2.1 dùng `TanTichNhatThuc-5.2.1-Windows-x64.zip` cho Windows và
+`TanTichNhatThuc-5.2.1-Android.apk` cho Android. Mở hướng dẫn để xem yêu cầu và
+cách cài trên điện thoại. [Bản Android](Docs/PLAY-ANDROID.md)
 
 1. Giải nén toàn bộ ZIP vào một thư mục.
 2. Mở `VeThanRung/VeThanRung.exe`.
@@ -68,7 +71,7 @@ build game; các package hỗ trợ Editor hiện vẫn giữ theo cấu hình d
 ### Nếu máy khác chưa mở được
 
 - Trang GitHub báo 404 hoặc clone báo `Repository not found`: kiểm tra tài khoản
-  và lời mời vào kho private; không chia sẻ mật khẩu hay token.
+  và đường dẫn kho. Thành viên cần quyền ghi riêng để push vào kho nhóm.
 - Unity báo thiếu Editor: cài đúng phiên bản trong `ProjectVersion.txt`, không
   chọn nâng/hạ phiên bản dự án chỉ để bỏ qua thông báo.
 - Package Manager báo không tìm thấy Git: cài Git, đóng rồi mở lại Unity Hub và
@@ -93,9 +96,10 @@ Kết quả và giới hạn kiểm tra bản tải mới: [DOWNLOAD_READINESS.m
 | Hành trang / tiềm năng / kỹ năng | I / P / K |
 | Đóng bảng, tạm dừng | Esc |
 
-Mở Hướng dẫn trong menu chính hoặc Pause. Tiếp tục đưa người chơi về Lobby và
-khôi phục tiến trình; Chơi mới thay thế save sau khi xác nhận. Save nằm trong
-PlayerPrefs trên từng máy, không nằm trong kho Git. Không chia sẻ save cá nhân.
+Mở **Hướng dẫn** trong menu chính hoặc Pause. **Tiếp tục** khôi phục tiến trình
+từ trạm nghỉ. Với **Chơi mới**, chọn nhân vật rồi bấm **Vào hành trình** để bắt đầu
+bản lưu mới. Trong vùng săn, dùng **Về trạm nghỉ** gần điểm xuất phát để lưu và
+quay lại sảnh. Bản lưu trên từng máy dùng PlayerPrefs.
 
 ## Dựng nội dung và kiểm thử
 
@@ -128,8 +132,8 @@ Chỉ package một bản đã build xong và chơi thử. Script không build h
 
 ## Giới hạn và quyền sử dụng
 
-- Nhân vật vẫn dùng cấu hình thử nghiệm 50.000 HP / 25.000 mana; chưa coi là bản
-  cân bằng chính thức. Một số phần của roadmap còn chưa triển khai.
+- Chiến dịch dùng chỉ số cơ bản. Cần thêm lượt chơi xuyên chiến dịch để cân
+  bằng độ khó, tài nguyên và tiến trình.
 - Windows build có cảnh báo từ package/shader; chưa cam kết hết warning hoặc
   chạy tốt trên mọi máy. Nên chơi thử trên máy trình diễn.
 - Thư mục ảnh tham chiếu, backup, cache và công cụ upscale cục bộ không cần để chạy

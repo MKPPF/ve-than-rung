@@ -1,3 +1,4 @@
+using TopDownGame.Audio;
 using TopDownGame.Core;
 using TopDownGame.Player;
 using UnityEngine;
@@ -47,6 +48,7 @@ namespace TopDownGame.Skills
             projectile.OwnRuntimeMaterial(trailMaterial);
             projectile.Initialize(direction, projectileSpeed, ScaledDamage(), explosionRadius,
                 enemyLayers, collisionLayers, gameObject);
+            GameAudioManager.PlayCue("Skill_FireballLaunch", projectileObject.transform.position);
             SkillEffect.SpawnBurst(transform.position, Data.EffectColor, 0.6f, 0.16f);
         }
     }

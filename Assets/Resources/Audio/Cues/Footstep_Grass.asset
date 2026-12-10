@@ -12,11 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9dbfe5dca56f89e4aa59194f4303fa7c, type: 3}
   m_Name: Footstep_Grass
   m_EditorClassIdentifier: TopDownGame.Runtime::TopDownGame.Audio.AudioCue
-  clips: []
+  clips:
+  - {fileID: 8300000, guid: a7d11f0c53ad22143c10fcadfdfca70b, type: 3}
+  - {fileID: 8300000, guid: d30eba075addc5934bdf5f53e8441d5b, type: 3}
   bus: 2
-  volume: 1
-  pitchRange: {x: 0.96, y: 1.04}
-  maxConcurrent: 3
-  spatial: 1
-  minimumDistance: 1.5
-  maximumDistance: 14
+  volume: 0.17
+  pitchRange: {x: 0.95, y: 1.05}
+  maxConcurrent: 1
+  spatial: 0
+  minimumDistance: 3
+  maximumDistance: 13

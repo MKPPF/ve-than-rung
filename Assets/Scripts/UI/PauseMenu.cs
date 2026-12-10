@@ -91,11 +91,16 @@ namespace TopDownGame.UI
 
             FantasyEquipmentUI.Line(frame, 40, 704, 700);
 
-            FantasyEquipmentUI.Text(frame, "SaveHint",
-                "Mẹo: Bạn có thể rút về Sảnh Chờ để an toàn cất đồ, nâng cấp trang bị hoặc đổi nhân vật.",
-                50, 718, 680, 46, 16, FantasyEquipmentUI.Muted, TextAlignmentOptions.Center);
-            FantasyEquipmentUI.Text(frame, "KeyHint", "ESC: Tiếp tục chơi   •   ENTER: Chọn hành động",
-                50, 772, 680, 26, 15, FantasyEquipmentUI.Muted, TextAlignmentOptions.Center);
+            if (MobileInputState.Enabled)
+                FantasyEquipmentUI.Button(frame, "PauseOnlineButton", "LƯU VÀ MỞ TÀI KHOẢN ONLINE", 50, 722, 680, 56, OpenOnlineFromPause);
+            else
+            {
+                FantasyEquipmentUI.Text(frame, "SaveHint",
+                    "Mẹo: Bạn có thể rút về Sảnh Chờ để an toàn cất đồ, nâng cấp trang bị hoặc đổi nhân vật.",
+                    50, 718, 680, 46, 16, FantasyEquipmentUI.Muted, TextAlignmentOptions.Center);
+                FantasyEquipmentUI.Text(frame, "KeyHint", "ESC: Tiếp tục chơi   •   ENTER: Chọn hành động",
+                    50, 772, 680, 26, 15, FantasyEquipmentUI.Muted, TextAlignmentOptions.Center);
+            }
 
             foreach (Button button in frame.GetComponentsInChildren<Button>())
             {
@@ -186,6 +191,13 @@ namespace TopDownGame.UI
             SceneManager.LoadScene("MainMenu");
         }
 
+        private void OpenOnlineFromPause()
+        {
+            if (GameplayState.IsBlockedByOther(this)) return;
+            MainMenuController.OpenOnlineOnNextMenu = true;
+            ReturnToMenu();
+        }
+
         private void RefreshRunSummary()
         {
             GameObject player = GameObject.FindGameObjectWithTag("Player");
@@ -198,7 +210,6 @@ namespace TopDownGame.UI
             {
                 heroText.text = activeHero switch
                 {
-                    HeroCharacterId.Koalaoke => "Anh hùng: <color=#FF77B4>Koalaoke (Ca Sĩ Koala Úc)</color>",
                     HeroCharacterId.AnDuongVuong => "Anh hùng: <color=#F59E0B>An Dương Vương (Nỏ Thần Cổ Loa)</color>",
                     HeroCharacterId.ThanhGiong => "Anh hùng: <color=#F5D259>Thánh Gióng (Phù Đổng)</color>",
                     HeroCharacterId.SonTinh => "Anh hùng: <color=#6EE7A8>Sơn Tinh (Tản Viên Sơn Thánh)</color>",

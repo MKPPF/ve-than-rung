@@ -1,9 +1,11 @@
 using System.Collections;
 using TMPro;
 using TopDownGame.Maps;
+using TopDownGame.Core;
 using TopDownGame.Enemies.Bosses;
 using TopDownGame.Enemies;
 using TopDownGame.Enemies.Progression;
+using TopDownGame.Equipment;
 using TopDownGame.Player;
 using TopDownGame.Save;
 using TopDownGame.Skills;
@@ -24,7 +26,6 @@ namespace TopDownGame.UI
         [SerializeField] private Slider experienceBar;
         [SerializeField] private TMP_Text levelUpText;
         [SerializeField] private TMP_Text promptText;
-        [SerializeField] private TMP_Text controlsText;
         [SerializeField] private TMP_Text[] skillTexts = new TMP_Text[4];
         [SerializeField] private Image[] skillBoxes = new Image[4];
         [SerializeField] private Image[] skillIconImages = new Image[4];
@@ -33,6 +34,14 @@ namespace TopDownGame.UI
         [SerializeField] private TMP_Text bossText;
         [SerializeField] private TMP_Text huntNoticeText;
 
+        internal const float CompactStatusWidth = 360;
+        internal const float CompactStatusHeight = 160;
+        private const float CompactSkillHeight = 174;
+        private const float SkillBottomMargin = 16;
+
+        private Canvas canvas;
+        private MiniMapController minimap;
+        private RectTransform playerStatus, skillStrip, interactionHint;
         private PlayerHealth health;
         private PlayerStats stats;
         private PlayerInteraction interaction;
@@ -41,7 +50,10 @@ namespace TopDownGame.UI
         private EnemyHealth bossHealth;
         private Coroutine levelUpRoutine;
         private Coroutine huntNoticeRoutine;
-
+        private float nextRewardGroup;
+        private long recentExperience, recentGold, recentEssence;
+        private EquipmentData recentLoot;
+        private int recentLootCount;
 
         private float nextHuntHudRefresh;
         private TMP_Text healthValue, manaValue, recommendation;
@@ -123,20 +135,16 @@ namespace TopDownGame.UI
                 nextHuntHudRefresh = Time.unscaledTime + 0.2f;
                 int active = MapManager.Instance.RemainingEnemies;
                 int target = MapManager.Instance.TargetEnemyCount;
-                enemyCountText.text = "Quái đang có: " + active + " / " + target;
                 MapData data = MapManager.Instance.Data;
-                mapText.text = data != null
-                    ? data.DisplayName
-                    : UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
-
+                string population = "Quái " + active + " / " + target;
                 int nextMin = MapManager.Instance.NextRequiredLevel;
-                string goal = "";
-                if (nextMin > 0)
-                {
-                    bool reached = stats != null && stats.Level >= nextMin;
-                    goal = reached ? "  •  Cổng đã mở" : "  •  Mở cổng: Cấp " + nextMin;
-                }
-                recommendation.text = data != null ? "Cấp đề nghị: " + data.RecommendedLevelLabel.Replace("Lv. ", "") + goal : string.Empty;
+                string goal = nextMin <= 0 ? "" : stats != null && stats.Level >= nextMin
+                    ? "  •  Cổng đã mở" : "  •  Cổng cấp " + nextMin;
+                string area = data != null ? "Đề nghị " + data.RecommendedLevelLabel.Replace("Lv. ", "") + goal : "";
+                if (minimap != null) minimap.SetCombatStatus(area, population);
+                if (mapText != null) mapText.text = data != null ? data.DisplayName : gameObject.scene.name;
+                if (recommendation != null) recommendation.text = area;
+                if (enemyCountText != null) enemyCountText.text = population;
             }
 
             promptText.text = interaction != null ? interaction.CurrentPrompt : string.Empty;
@@ -199,11 +207,7 @@ namespace TopDownGame.UI
                         if (data != null)
                         {
                             Color c = data.EffectColor;
-                            // Border sáng và đẹp theo màu skill
-                            skillBoxes[i].color = new Color(
-                                Mathf.Clamp01(c.r * 0.8f + 0.1f),
-                                Mathf.Clamp01(c.g * 0.8f + 0.1f),
-                                Mathf.Clamp01(c.b * 0.8f + 0.1f), 1f);
+                            skillBoxes[i].color = Color.Lerp(FantasyEquipmentUI.Edge, c, 0.45f);
                         }
                         else
                         {
@@ -290,24 +294,40 @@ namespace TopDownGame.UI
 
         private void ShowHuntReward(HuntRewardNotice notice)
         {
-            string message = notice.Experience > 0 || notice.Gold > 0
-                ? "+" + notice.Experience + " XP   +" + notice.Gold + " vàng"
-                : "Đã nhặt chiến lợi phẩm";
-            Color color = new Color(0.72f, 1f, 0.62f);
+            if (Time.unscaledTime > nextRewardGroup)
+            {
+                recentExperience = recentGold = recentEssence = 0;
+                recentLoot = null;
+                recentLootCount = 0;
+            }
+            nextRewardGroup = Time.unscaledTime + 0.75f;
+            recentExperience += notice.Experience;
+            recentGold += notice.Gold;
+            recentEssence += notice.HunterEssence;
             if (notice.Loot != null)
             {
-                message += "\n" + notice.Loot.RarityLabel + ": " +
-                    notice.Loot.DisplayName;
-                color = notice.Loot.RarityColor;
+                recentLoot = notice.Loot;
+                recentLootCount++;
             }
-            if (notice.HunterEssence > 0 && notice.SalvagedLoot != null)
+
+            string message = recentExperience > 0 ? "+" + recentExperience.ToString("N0") + " XP" : "";
+            if (recentGold > 0)
+                message += (message.Length == 0 ? "" : "   ") + "+" + recentGold.ToString("N0") + " vàng";
+            if (message.Length == 0) message = "Đã nhặt chiến lợi phẩm";
+            Color color = new Color(0.72f, 1f, 0.62f);
+            if (recentLoot != null)
             {
-                message += "\nPhân rã " + notice.SalvagedLoot.DisplayName +
-                    "   +" + notice.HunterEssence + " Tinh hoa";
-                color = new Color(0.48f, 0.9f, 1f);
+                message += "\n" + recentLoot.RarityLabel + ": " + recentLoot.DisplayName;
+                if (recentLootCount > 1) message += "  (+" + (recentLootCount - 1) + " món)";
+                color = recentLoot.RarityColor;
+            }
+            if (recentEssence > 0)
+            {
+                message += "\nPhân rã đồ trùng   +" + recentEssence.ToString("N0") + " Tinh hoa";
+                if (recentLoot == null) color = new Color(0.48f, 0.9f, 1f);
             }
             ShowHuntNotice(message, color,
-                notice.Loot != null || notice.HunterEssence > 0 ? 3.2f : 1.6f);
+                recentLoot != null || recentEssence > 0 ? 3.2f : 1.6f);
         }
 
         private void ShowEliteSpawned(EnemyRuntimeProfile profile)
@@ -406,103 +426,102 @@ namespace TopDownGame.UI
 
         private void EnsureLabels()
         {
-            Canvas canvas = GetComponentInParent<Canvas>();
+            canvas = GetComponentInParent<Canvas>();
             if (canvas == null) return;
+            bool desktop = !MobileInputState.Enabled;
+            minimap = canvas.GetComponent<MiniMapController>();
             RectTransform root = FantasyEquipmentUI.Rect(canvas.transform, "CombatHUDRoot", 0, 0, 0, 0);
             root.anchorMin = Vector2.zero;
             root.anchorMax = Vector2.one;
             root.offsetMin = root.offsetMax = Vector2.zero;
             root.SetAsFirstSibling();
             displayRoot = root.gameObject;
+            if (!desktop) MobileSafeArea.Fit(root);
 
-            // Nút Menu / Tạm dừng ký hiệu mp3 (❚❚) ở góc trên cùng bên trái màn hình
-            Transform pauseFrame = FantasyEquipmentUI.Frame(root, "TopLeftPauseButton", 22, 22, 56, 56, FantasyEquipmentUI.Ink);
-            Button pauseBtn = pauseFrame.gameObject.AddComponent<Button>();
-            Image pauseFace = pauseFrame.Find("Inset").GetComponent<Image>();
-            pauseFrame.GetComponent<Image>().raycastTarget = true;
-            pauseBtn.targetGraphic = pauseFace;
-            EquipmentPanelLayout.StyleButton(pauseBtn);
-            pauseBtn.onClick.AddListener(() =>
-            {
-                PauseMenu pauseMenu = Object.FindAnyObjectByType<PauseMenu>();
-                if (pauseMenu != null) pauseMenu.Toggle();
-            });
-            TMP_Text pauseIcon = FantasyEquipmentUI.Text(pauseFrame, "PauseSymbol", "||", 0, 6, 56, 44, 26, FantasyEquipmentUI.Gold, TextAlignmentOptions.Center);
-            pauseIcon.fontStyle = FontStyles.Bold;
+            BuildPlayerStatus(root, desktop);
 
-            Transform card = FantasyEquipmentUI.Frame(root, "PlayerStatus", 86, 22, 340, 280, FantasyEquipmentUI.Ink);
-            mapText = Label(card, "Map", "", 14, 10, 312, 48, 24, FantasyEquipmentUI.Gold);
-            recommendation = Label(card, "RecommendedLevel", "", 14, 60, 312, 24, 20, FantasyEquipmentUI.Muted);
-            enemyCountText = Label(card, "Enemies", "", 14, 87, 312, 26, 21);
-            healthBar = ResourceBar(card, "HealthBar", 14, 120, 312, 28, new Color(0.64f,0.17f,0.21f));
-            healthValue = Label(healthBar.transform, "Value", "", 8, 0, 296, 28, 21);
-            manaBar = ResourceBar(card, "ManaBar", 14, 154, 312, 28, new Color(0.12f,0.38f,0.57f));
-            manaValue = Label(manaBar.transform, "Value", "", 8, 0, 296, 28, 21);
-            levelText = Label(card, "Level", "", 14, 190, 312, 26, 21, FantasyEquipmentUI.Gold);
-            experienceBar = ResourceBar(card, "ExperienceBar", 14, 221, 312, 6, FantasyEquipmentUI.Gold);
-            goldText = Label(card, "Gold", "", 14, 236, 312, 28, 21);
-
-            Transform hints = FantasyEquipmentUI.Frame(root, "ControlHints", 86, 310, 340, 96, FantasyEquipmentUI.Ink);
-            controlsText = Label(hints, "Controls", "WASD / Chuột trái: Di chuyển\nJ / Chuột phải: Đánh  •  E: Tương tác\nI: Túi  •  K: Kỹ năng  •  H: Nhân vật  •  Esc: Tạm dừng", 12, 8, 316, 80, 18);
-
-            Transform pauseCard = FantasyEquipmentUI.Frame(root, "HUDPauseCard", 22, 530, 400, 48, FantasyEquipmentUI.Ink);
-            Button pauseButton = FantasyEquipmentUI.Button(pauseCard, "HUDPauseButton", "|| TẠM DỪNG & LƯU TIẾN TRÌNH", 4, 4, 392, 40, () =>
-            {
-                PauseMenu pause = Object.FindAnyObjectByType<PauseMenu>();
-                if (pause != null) pause.Toggle();
-            });
-            TMP_Text pauseBtnText = pauseButton.GetComponentInChildren<TMP_Text>();
-            if (pauseBtnText != null)
-            {
-                pauseBtnText.fontSize = 17f;
-                pauseBtnText.color = FantasyEquipmentUI.Gold;
-            }
-            Transform dodgeCard = canvas.transform.Find("DodgeCard");
-            if (dodgeCard != null) ((RectTransform)dodgeCard).anchoredPosition = new Vector2(22,-310);
-
-            RectTransform strip = FantasyEquipmentUI.Rect(root, "SkillStrip", 0, 0, 596, 180);
-            strip.anchorMin = strip.anchorMax = strip.pivot = new Vector2(0.5f,0);
-            strip.anchoredPosition = new Vector2(0,16);
+            skillStrip = (RectTransform)FantasyEquipmentUI.Frame(root, "SkillStrip", 0, 0, 582, CompactSkillHeight, FantasyEquipmentUI.Ink);
+            skillStrip.anchorMin = skillStrip.anchorMax = skillStrip.pivot = new Vector2(0.5f, 0);
+            skillStrip.anchoredPosition = new Vector2(0, SkillBottomMargin);
+            skillStrip.gameObject.SetActive(desktop);
             skillTexts = new TMP_Text[4];
             skillBoxes = new Image[4];
             skillIconImages = new Image[4];
             skillCooldownFills = new Image[4];
             for (int i = 0; i < 4; i++)
             {
-                Transform slot = FantasyEquipmentUI.Frame(strip, "Skill" + i + "Box", i * 152, 0, 140, 180, FantasyEquipmentUI.Ink);
+                Transform slot = FantasyEquipmentUI.Frame(skillStrip, "Skill" + i + "Box", 7 + i * 143, 6, 139, 162, FantasyEquipmentUI.Panel);
                 skillBoxes[i] = slot.Find("Brass").GetComponent<Image>();
-                skillIconImages[i] = FantasyEquipmentUI.Icon(slot, "Icon", null, 30, 8, 80, 80);
-                skillCooldownFills[i] = FantasyEquipmentUI.Box(slot, "Cooldown", 30, 8, 80, 80, new Color(0,0,0,0.72f));
-                skillCooldownFills[i].sprite = TopDownGame.Core.RuntimeSpriteFactory.WhiteSprite;
+                skillIconImages[i] = FantasyEquipmentUI.Icon(slot, "Icon", null, 34, 7, 70, 70);
+                skillCooldownFills[i] = FantasyEquipmentUI.Box(slot, "Cooldown", 34, 7, 70, 70, new Color(0, 0, 0, 0.72f));
+                skillCooldownFills[i].sprite = RuntimeSpriteFactory.WhiteSprite;
                 skillCooldownFills[i].type = Image.Type.Filled;
                 skillCooldownFills[i].fillMethod = Image.FillMethod.Radial360;
                 skillCooldownFills[i].fillOrigin = 2;
                 skillCooldownFills[i].fillClockwise = false;
-                FantasyEquipmentUI.Box(slot, "KeyBadge", 7, 7, 30, 30, FantasyEquipmentUI.Ink);
-                skillTexts[i] = Label(slot, "Label", SkillKeyLabels[i], 7, 7, 30, 30, 25, FantasyEquipmentUI.TextColor, TextAlignmentOptions.Center);
-                skillNames[i] = Label(slot, "Name", "", 8, 90, 124, 56, 21, FantasyEquipmentUI.TextColor, TextAlignmentOptions.Center);
-                skillStates[i] = Label(slot, "State", "", 6, 151, 128, 23, 20, FantasyEquipmentUI.Green, TextAlignmentOptions.Center);
+                FantasyEquipmentUI.Box(slot, "KeyBadge", 6, 6, 29, 29, FantasyEquipmentUI.Ink);
+                skillTexts[i] = Label(slot, "Label", SkillKeyLabels[i], 6, 6, 29, 29, 23, FantasyEquipmentUI.Gold, TextAlignmentOptions.Center);
+                skillNames[i] = Label(slot, "Name", "", 5, 78, 129, 50, 21, FantasyEquipmentUI.TextColor, TextAlignmentOptions.Center);
+                skillStates[i] = Label(slot, "State", "", 5, 128, 129, 28, 20, FantasyEquipmentUI.Green, TextAlignmentOptions.Center);
             }
 
             Transform boss = FantasyEquipmentUI.Frame(root, "BossStatus", 0, 0, 500, 78, FantasyEquipmentUI.Ink);
             RectTransform bossRect = (RectTransform)boss;
             bossRect.anchorMin = bossRect.anchorMax = bossRect.pivot = new Vector2(0.5f,1);
-            bossRect.anchoredPosition = new Vector2(0,-22);
+            bossRect.anchoredPosition = new Vector2(0, desktop ? -22 : -148);
             bossText = Label(boss, "BossName", "VỆ THẦN RỪNG", 16, 8, 468, 28, 23, FantasyEquipmentUI.Gold, TextAlignmentOptions.Center);
             bossBar = ResourceBar(boss, "BossHealth", 16, 42, 468, 24, new Color(0.64f,0.17f,0.21f));
             Label(bossBar.transform, "Value", "", 0, 0, 468, 24, 20, FantasyEquipmentUI.TextColor, TextAlignmentOptions.Center);
-            Transform hint = FantasyEquipmentUI.Frame(root, "InteractionHint", 0, 0, 720, 76, FantasyEquipmentUI.Ink);
-            RectTransform hintRect = (RectTransform)hint;
-            hintRect.anchorMin = hintRect.anchorMax = hintRect.pivot = new Vector2(0.5f, 0);
-            hintRect.anchoredPosition = new Vector2(0,198);
+            float promptWidth = desktop ? 720 : 520;
+            Transform hint = FantasyEquipmentUI.Frame(root, "InteractionHint", 0, 0, promptWidth, 76, FantasyEquipmentUI.Ink);
+            interactionHint = (RectTransform)hint;
+            interactionHint.anchorMin = interactionHint.anchorMax = interactionHint.pivot = new Vector2(0.5f, 0);
+            interactionHint.anchoredPosition = new Vector2(0, desktop ? SkillBottomMargin + CompactSkillHeight + 8 : 18);
             promptBackdrop = hint.gameObject;
             promptBackdrop.SetActive(false);
-            promptText = FloatingLabel(root, "Prompt", new Vector2(0.5f,0), new Vector2(0,206), 680, 60, 23);
-            levelUpText = FloatingLabel(root, "LevelUp", new Vector2(0.5f,1), new Vector2(0,-116), 700, 50, 32);
+            promptText = FloatingLabel(root, "Prompt", new Vector2(0.5f,0), interactionHint.anchoredPosition + new Vector2(0, 8), promptWidth - 40, 60, 23);
+            levelUpText = FloatingLabel(root, "LevelUp", new Vector2(0.5f,1), new Vector2(0, desktop ? -116 : -235), 700, 50, 32);
             levelUpText.color = FantasyEquipmentUI.Gold;
             levelUpText.gameObject.SetActive(false);
-            huntNoticeText = FloatingLabel(root, "HuntNotice", new Vector2(0.5f,1), new Vector2(0,-178), 660, 88, 23);
+            huntNoticeText = FloatingLabel(root, "HuntNotice", new Vector2(0.5f,1), new Vector2(0, desktop ? -178 : -284), 660, 88, 23);
             huntNoticeText.gameObject.SetActive(false);
+        }
+
+        private void BuildPlayerStatus(Transform root, bool desktop)
+        {
+            float width = desktop ? CompactStatusWidth : 310;
+            float height = desktop ? CompactStatusHeight : 230;
+            float resourceWidth = width - 28;
+            float barsTop = desktop ? 12 : 83;
+            playerStatus = (RectTransform)FantasyEquipmentUI.Frame(root, "PlayerStatus", 22, 22, width, height, FantasyEquipmentUI.Ink);
+            if (!desktop)
+            {
+                mapText = Label(playerStatus, "Map", "", 14, 8, resourceWidth, 27, 22, FantasyEquipmentUI.Gold);
+                recommendation = Label(playerStatus, "RecommendedLevel", "", 14, 35, resourceWidth, 23, 18, FantasyEquipmentUI.Muted);
+                enemyCountText = Label(playerStatus, "Enemies", "", 14, 57, resourceWidth, 24, 19);
+            }
+            healthBar = ResourceBar(playerStatus, "HealthBar", 14, barsTop, resourceWidth, 28, new Color(0.64f, 0.17f, 0.21f));
+            healthValue = Label(healthBar.transform, "Value", "", 8, 0, resourceWidth - 16, 28, 21);
+            manaBar = ResourceBar(playerStatus, "ManaBar", 14, barsTop + 34, resourceWidth, 28, new Color(0.12f, 0.38f, 0.57f));
+            manaValue = Label(manaBar.transform, "Value", "", 8, 0, resourceWidth - 16, 28, 21);
+            levelText = Label(playerStatus, "Level", "", 14, barsTop + 70, resourceWidth, 26, 21, FantasyEquipmentUI.Gold);
+            experienceBar = ResourceBar(playerStatus, "ExperienceBar", 14, barsTop + 99, resourceWidth, 5, FantasyEquipmentUI.Gold);
+            goldText = Label(playerStatus, "Gold", "", 14, barsTop + 110, resourceWidth, 28, 21);
+        }
+
+        private void LateUpdate()
+        {
+            if (canvas == null) return;
+            if (MobileInputState.Enabled)
+            {
+                if (displayRoot != null) MobileSafeArea.Fit((RectTransform)displayRoot.transform);
+                return;
+            }
+            float scale = Mathf.Max(1f, 0.7f / Mathf.Max(0.01f, canvas.scaleFactor));
+            playerStatus.localScale = skillStrip.localScale = Vector3.one * scale;
+            float promptY = SkillBottomMargin + CompactSkillHeight * scale + 8;
+            interactionHint.anchoredPosition = new Vector2(0, promptY);
+            promptText.rectTransform.anchoredPosition = new Vector2(0, promptY + 8);
         }
 
         private static TMP_Text Label(Transform parent, string name, string value, float x, float y, float width, float height,
@@ -551,7 +570,6 @@ namespace TopDownGame.UI
             DisableRaycast(enemyCountText);
             DisableRaycast(levelText);
             DisableRaycast(promptText);
-            DisableRaycast(controlsText);
             DisableRaycast(bossText);
             DisableRaycast(huntNoticeText);
 

@@ -1632,6 +1632,107 @@ namespace TopDownGame.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator RiftSealStaysAtItsWarnedPosition()
+        {
+            EnemyData data = CreateCombatEnemyData("rift_seal_test",
+                EnemyArchetype.Mage, 120f, 16f, 1.8f, 7.5f);
+            SetPrivateField(data, "signatureSkill", EnemySignatureSkill.RiftSeal);
+            MageEnemy mage = CreateMageProbe(data);
+            Vector2 originalPosition = new Vector2(4f, 0f);
+            GameObject player = CreateDamageTargetProbe("RiftSealTargetProbe",
+                originalPosition, out PlayerHealth health);
+            yield return null;
+
+            SetEnemyTarget(mage, player.transform);
+            EnemySignatureAbility signature = mage.GetComponent<EnemySignatureAbility>();
+            SetPrivateField(signature, "nextReadyTime", 0f);
+            float healthBefore = health.CurrentHealth;
+            yield return null;
+            Assert.That(signature.IsPerforming, Is.True);
+            Assert.That(signature.Skill, Is.EqualTo(EnemySignatureSkill.RiftSeal));
+
+            player.transform.position = originalPosition + Vector2.right * 2f;
+            yield return new WaitForSeconds(0.9f);
+            Assert.That(health.CurrentHealth, Is.EqualTo(healthBefore));
+
+            yield return new WaitForSeconds(0.4f);
+            player.transform.position = originalPosition;
+            SetPrivateField(signature, "nextReadyTime", 0f);
+            yield return null;
+            yield return new WaitForSeconds(0.3f);
+            Assert.That(health.CurrentHealth, Is.EqualTo(healthBefore));
+            yield return new WaitForSeconds(0.55f);
+            Assert.That(health.CurrentHealth, Is.LessThan(healthBefore));
+
+            Object.Destroy(player);
+            Object.Destroy(mage.gameObject);
+            Object.Destroy(data);
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator ObsidianFaultCancelsPendingPulsesWhenCasterDies()
+        {
+            EnemyData data = CreateCombatEnemyData("obsidian_fault_test",
+                EnemyArchetype.Tank, 180f, 22f, 1.2f, 1.7f);
+            SetPrivateField(data, "signatureSkill", EnemySignatureSkill.ObsidianFault);
+            TankEnemy golem = CreateTankProbe(data);
+            GameObject player = CreateDamageTargetProbe("ObsidianFaultTargetProbe",
+                new Vector2(4.5f, 0f), out PlayerHealth health);
+            yield return null;
+
+            SetEnemyTarget(golem, player.transform);
+            EnemySignatureAbility signature = golem.GetComponent<EnemySignatureAbility>();
+            SetPrivateField(signature, "nextReadyTime", 0f);
+            float healthBefore = health.CurrentHealth;
+            yield return null;
+            Assert.That(signature.IsPerforming, Is.True);
+            Assert.That(signature.Skill, Is.EqualTo(EnemySignatureSkill.ObsidianFault));
+
+            yield return new WaitForSeconds(0.85f);
+            Assert.That(health.CurrentHealth, Is.EqualTo(healthBefore));
+            golem.GetComponent<EnemyHealth>().TakeDamage(new DamageInfo(10000f,
+                player, golem.transform.position, Vector2.left));
+            yield return new WaitForSeconds(0.55f);
+            Assert.That(health.CurrentHealth, Is.EqualTo(healthBefore));
+
+            Object.Destroy(player);
+            Object.Destroy(data);
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator VoidReaverCannotCompleteTwinSlashAfterDeath()
+        {
+            EnemyData data = CreateCombatEnemyData("void_reaver_test",
+                EnemyArchetype.VoidReaver, 160f, 20f, 2f, 2.2f);
+            GameObject enemy = CreateEnemyProbeRoot("VoidReaverCombatProbe");
+            enemy.AddComponent<SpriteRenderer>();
+            VoidReaverEnemy reaver = enemy.AddComponent<VoidReaverEnemy>();
+            ConfigureEnemyProbe(reaver, data);
+            enemy.SetActive(true);
+            GameObject player = CreateDamageTargetProbe("VoidReaverTargetProbe",
+                Vector2.right, out PlayerHealth health);
+            yield return null;
+
+            SetEnemyTarget(reaver, player.transform);
+            SetNextAttackTime(reaver, 0f);
+            float healthBefore = health.CurrentHealth;
+            yield return null;
+            Assert.That(enemy.GetComponent<EnemyCharacterAnimator>().CurrentActionPhase,
+                Is.EqualTo(EnemyActionPhase.Windup));
+
+            enemy.GetComponent<EnemyHealth>().TakeDamage(new DamageInfo(10000f,
+                player, enemy.transform.position, Vector2.left));
+            yield return new WaitForSeconds(0.65f);
+            Assert.That(health.CurrentHealth, Is.EqualTo(healthBefore));
+
+            Object.Destroy(player);
+            Object.Destroy(data);
+            yield return null;
+        }
+
+        [UnityTest]
         public IEnumerator DeepForestEnemiesUseFootworkAndOrganicTelegraphs()
         {
             EnemyData goblinData = CreateCombatEnemyData(
@@ -1741,6 +1842,9 @@ namespace TopDownGame.Tests.PlayMode
             SpriteRenderer renderer = enemy.AddComponent<SpriteRenderer>();
             renderer.sprite = sheet;
             EnemyMovement movement = enemy.AddComponent<EnemyMovement>();
+            // Supply the presented displacement explicitly. A default dynamic
+            // Rigidbody2D can fall before the first LateUpdate in a batch run.
+            enemy.GetComponent<Rigidbody2D>().simulated = false;
             EnemyCharacterAnimator animator =
                 enemy.GetComponent<EnemyCharacterAnimator>();
             if (animator == null)
@@ -1756,6 +1860,11 @@ namespace TopDownGame.Tests.PlayMode
 
             SetPrivateField(movement, "currentVelocity", Vector2.right * 3f);
             SetPrivateField(animator, "locomotionBlend", 1f);
+            InvokeAnimatorUpdate(animator);
+            Assert.That(animator.CurrentArticulatedFrame, Is.EqualTo(-1),
+                "An enemy blocked by terrain stays planted even if its steering requests motion.");
+
+            enemy.transform.position += Vector3.right * 0.12f;
             InvokeAnimatorUpdate(animator);
             Assert.That(animator.CurrentArticulatedFrame,
                 Is.EqualTo(0).Or.EqualTo(1),
@@ -1789,7 +1898,7 @@ namespace TopDownGame.Tests.PlayMode
         private static void InvokeAnimatorUpdate(EnemyCharacterAnimator animator)
         {
             MethodInfo update = typeof(EnemyCharacterAnimator).GetMethod(
-                "Update", BindingFlags.Instance | BindingFlags.NonPublic);
+                "LateUpdate", BindingFlags.Instance | BindingFlags.NonPublic);
             Assert.That(update, Is.Not.Null);
             update.Invoke(animator, null);
         }
@@ -2412,6 +2521,10 @@ namespace TopDownGame.Tests.PlayMode
                 "Enemy Lingering Hazard",
                 "SignatureSlimeCombatProbe",
                 "SignatureSlimeTargetProbe",
+                "RiftSealTargetProbe",
+                "ObsidianFaultTargetProbe",
+                "VoidReaverCombatProbe",
+                "VoidReaverTargetProbe",
                 "ForestGoblinFootworkProbe",
                 "ForestArcherFootworkProbe",
                 "DeepForestTargetProbe",

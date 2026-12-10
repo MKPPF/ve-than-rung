@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using System.Reflection;
 using NUnit.Framework;
 using TopDownGame.Combat;
@@ -28,9 +29,13 @@ namespace TopDownGame.Tests.PlayMode
         private const BindingFlags PrivateInstance = BindingFlags.Instance |
             BindingFlags.NonPublic;
         private string originalProgress;
-        private string originalSave;
-        private bool hadSave;
+        private readonly Dictionary<string, (bool exists, string value)> saveRecords =
+            new Dictionary<string, (bool, string)>();
         private bool originalApplied;
+        private ProgressLoadStatus originalLoadStatus;
+        private string heroKey;
+        private int originalHero;
+        private bool hadHero;
         private const string SaveKey = "TopDownGame.Tests.Progress.v1";
 
         [UnitySetUp]
@@ -42,8 +47,14 @@ namespace TopDownGame.Tests.PlayMode
                 new GameObject(nameof(GameProgressManager)).AddComponent<GameProgressManager>();
             originalProgress = JsonUtility.ToJson(GameProgressManager.Instance);
             originalApplied = (bool)typeof(GameProgressManager).GetField("playerProgressApplied", PrivateInstance).GetValue(GameProgressManager.Instance);
-            hadSave = PlayerPrefs.HasKey(SaveKey);
-            originalSave = PlayerPrefs.GetString(SaveKey, "");
+            originalLoadStatus = GameProgressManager.Instance.LoadStatus;
+            foreach (string key in new[] { SaveKey, SaveKey + ".Backup", SaveKey + ".Unreadable" })
+                saveRecords[key] = (PlayerPrefs.HasKey(key), PlayerPrefs.GetString(key, ""));
+            heroKey = GamePreferences.Key("TopDownGame.SelectedHero");
+            hadHero = PlayerPrefs.HasKey(heroKey);
+            originalHero = PlayerPrefs.GetInt(heroKey);
+            GameProgressManager.Instance.BeginNewGame();
+            GameProgressManager.Instance.CompleteTutorial();
             yield return null;
         }
 
@@ -63,8 +74,16 @@ namespace TopDownGame.Tests.PlayMode
             {
                 JsonUtility.FromJsonOverwrite(originalProgress, GameProgressManager.Instance);
                 typeof(GameProgressManager).GetField("playerProgressApplied", PrivateInstance).SetValue(GameProgressManager.Instance, originalApplied);
-                if (hadSave) PlayerPrefs.SetString(SaveKey, originalSave);
-                else PlayerPrefs.DeleteKey(SaveKey);
+                typeof(GameProgressManager).GetField("loadStatus", PrivateInstance)
+                    .SetValue(GameProgressManager.Instance, originalLoadStatus);
+                foreach (var record in saveRecords)
+                {
+                    if (record.Value.exists) PlayerPrefs.SetString(record.Key, record.Value.value);
+                    else PlayerPrefs.DeleteKey(record.Key);
+                }
+                if (hadHero) PlayerPrefs.SetInt(heroKey, originalHero);
+                else PlayerPrefs.DeleteKey(heroKey);
+                PlayerPrefs.Save();
             }
         }
 

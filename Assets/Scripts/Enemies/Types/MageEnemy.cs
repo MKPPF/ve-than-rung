@@ -136,6 +136,7 @@ namespace TopDownGame.Enemies
                 yield break;
             }
 
+            PlayAttackCue("Enemy_MagicRelease", lockedPosition);
             EnemyCombatVfx.Burst(lockedPosition, radius,
                 greaterRune ? new Color(0.92f, 0.28f, 1f, 0.94f) :
                     new Color(0.7f, 0.22f, 1f, 0.88f),

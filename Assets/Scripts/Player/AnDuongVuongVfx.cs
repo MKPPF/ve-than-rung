@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
+using TopDownGame.Core;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace TopDownGame.Player
 {
@@ -14,7 +16,86 @@ namespace TopDownGame.Player
     /// </summary>
     public sealed class AnDuongVuongVfx : MonoBehaviour
     {
+        private static readonly AnimationCurve WakeWidth = new AnimationCurve(
+            new Keyframe(0f, 1f), new Keyframe(0.33f, 0.68f), new Keyframe(1f, 0f));
+        private static Material bronzeWakeMaterial;
         private readonly List<GameObject> spawnedChildren = new List<GameObject>();
+
+        internal static void AddBronzeWake(Transform parent, Vector3 localPoint, int sortOrder,
+            float width, float lifetime, Color tint)
+        {
+            if (bronzeWakeMaterial == null)
+            {
+                Shader shader = Shader.Find("Sprites/Default");
+                if (shader == null)
+                    return;
+                bronzeWakeMaterial = new Material(shader) { hideFlags = HideFlags.HideAndDontSave };
+            }
+
+            Color copper = Color.Lerp(tint, new Color(0.88f, 0.27f, 0.035f), 0.60f);
+            AddWakeLayer(parent, localPoint, "BronzeWake", sortOrder, width, lifetime, copper, tint, 0.71f);
+            Color whiteGold = new Color(1f, 0.98f, 0.82f);
+            AddWakeLayer(parent, localPoint, "IvoryWake", sortOrder + 1, width * 0.38f, lifetime * 0.81f,
+                tint, whiteGold, 0.94f);
+        }
+
+        private static void AddWakeLayer(Transform parent, Vector3 localPoint, string label, int order, float width,
+            float lifetime, Color tail, Color head, float opacity)
+        {
+            var part = new GameObject(label);
+            part.transform.SetParent(parent, false);
+            part.transform.localPosition = localPoint;
+            var wake = part.AddComponent<TrailRenderer>();
+            wake.sharedMaterial = bronzeWakeMaterial;
+            wake.sortingOrder = order;
+            wake.widthMultiplier = width;
+            wake.widthCurve = WakeWidth;
+            wake.time = lifetime;
+            wake.minVertexDistance = 0.045f;
+            wake.numCapVertices = 3;
+            wake.numCornerVertices = 2;
+            var fade = new Gradient();
+            fade.SetKeys(
+                new[] { new GradientColorKey(head, 0f), new GradientColorKey(tail, 0.69f) },
+                new[] { new GradientAlphaKey(opacity, 0f), new GradientAlphaKey(opacity * 0.72f, 0.41f),
+                    new GradientAlphaKey(0f, 1f) });
+            wake.colorGradient = fade;
+        }
+
+        internal static void SpawnMuzzleFlash(Transform owner, Vector2 direction, bool piercing)
+        {
+            if (owner == null)
+                return;
+
+            var host = new GameObject("ADV_CrossbowRelease");
+            SceneManager.MoveGameObjectToScene(host, owner.gameObject.scene);
+            host.transform.position = (Vector2)owner.position + direction * 0.44f + Vector2.up * 0.36f;
+            var effect = host.AddComponent<AnDuongVuongVfx>();
+            effect.StartCoroutine(effect.AnimateMuzzleFlash(direction, piercing));
+        }
+
+        private IEnumerator AnimateMuzzleFlash(Vector2 direction, bool piercing)
+        {
+            float heading = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+            var flare = CreateRenderer("BronzeFlash", RuntimeSpriteFactory.SoftGlowSprite, 23, Color.white);
+            flare.transform.localRotation = Quaternion.Euler(0f, 0f, heading);
+            float length = piercing ? 0.95f : 0.60f;
+            const float duration = 0.11f;
+
+            float elapsed = 0f;
+            while (elapsed < duration)
+            {
+                float t = elapsed / duration;
+                flare.transform.localPosition = (Vector3)(direction * (t * length * 0.42f));
+                flare.transform.localScale = new Vector3(Mathf.Lerp(length * 0.86f, length, t),
+                    Mathf.Lerp(piercing ? 0.33f : 0.22f, 0.07f, t), 1f);
+                flare.color = new Color(1f, Mathf.Lerp(0.94f, 0.56f, t), 0.26f, 1f - t);
+                elapsed += Time.deltaTime;
+                yield return null;
+            }
+
+            Destroy(gameObject);
+        }
 
         public static void SpawnNormalArrow(Transform owner, Vector2 direction, float range)
         {
@@ -42,20 +123,23 @@ namespace TopDownGame.Player
             vfx.StartCoroutine(vfx.AnimateSkill2TripleArrows(origin, forwardDir, spreadDeg, range, flightDuration));
         }
 
-        public static void SpawnSkill3FrontalArrowRain(Transform owner, Vector2 zoneCenter, float radius, float duration)
+        internal static AnDuongVuongVfx SpawnSkill3FrontalArrowRain(Transform owner, Vector2 zoneCenter, float radius, float duration)
         {
             GameObject host = new GameObject("ADV_Vfx_Skill3_FrontalArrowRain");
+            SceneManager.MoveGameObjectToScene(host, owner.gameObject.scene);
             host.transform.position = zoneCenter;
             AnDuongVuongVfx vfx = host.AddComponent<AnDuongVuongVfx>();
             vfx.StartCoroutine(vfx.AnimateSkill3FrontalArrowRain(owner, zoneCenter, radius, duration));
+            return vfx;
         }
 
-        public static void SpawnSkill4LongRangeSkyfall(Transform owner, Vector2 zoneCenter, float radius, float duration)
+        internal static void SpawnFocusedSkyfall(Transform owner, Vector2 center, float radius, float fallTime)
         {
-            GameObject host = new GameObject("ADV_Vfx_Skill4_LongRangeSkyfall");
-            host.transform.position = zoneCenter;
+            GameObject host = new GameObject("ADV_FocusedSkyfall");
+            SceneManager.MoveGameObjectToScene(host, owner.gameObject.scene);
+            host.transform.position = center;
             AnDuongVuongVfx vfx = host.AddComponent<AnDuongVuongVfx>();
-            vfx.StartCoroutine(vfx.AnimateSkill4LongRangeSkyfall(owner, zoneCenter, radius, duration));
+            vfx.StartCoroutine(vfx.AnimateFocusedSkyfall(center, radius, fallTime));
         }
 
         // =====================================================================
@@ -207,7 +291,7 @@ namespace TopDownGame.Player
                 {
                     Vector2 randOffset = Random.insideUnitCircle * (radius * 0.85f);
                     Vector3 impactPoint = (Vector3)(zoneCenter + randOffset);
-                    StartCoroutine(AnimateSingleFallingArrow(impactPoint, 0.18f));
+                    StartCoroutine(AnimateSingleFallingArrow(impactPoint, waveInterval));
                 }
 
                 yield return new WaitForSeconds(waveInterval);
@@ -225,70 +309,37 @@ namespace TopDownGame.Player
             Destroy(gameObject);
         }
 
-        private IEnumerator AnimateSkill4LongRangeSkyfall(Transform owner, Vector2 zoneCenter, float radius, float duration)
+        private IEnumerator AnimateFocusedSkyfall(Vector2 center, float radius, float fallTime)
         {
-            // Caster massive skyward beam
-            if (owner != null)
-            {
-                SpriteRenderer casterBeam = CreateRenderer("CasterBeam", AnDuongVuongVisualFactory.GetDongSonAuraRingSprite(), 20, new Color(1f, 0.88f, 0.32f, 0.95f));
-                casterBeam.transform.position = owner.position;
-                casterBeam.transform.localScale = Vector3.one * 1.2f;
-                StartCoroutine(FadeAndScale(casterBeam, 0.5f, 1.2f, 2.2f));
-            }
+            Vector2 start = center + new Vector2(-1.15f, 4.8f);
+            Vector2 heading = center - start;
+            SpriteRenderer bolt = CreateRenderer("DivineBolt",
+                AnDuongVuongVisualFactory.GetBronzeArrowSprite(), 26, new Color(1f, 0.95f, 0.77f));
+            bolt.transform.localScale = Vector3.one * Mathf.Clamp(1f + radius * 0.26f, 1f, 2f);
+            bolt.transform.SetPositionAndRotation(start,
+                Quaternion.Euler(0f, 0f, Mathf.Atan2(heading.y, heading.x) * Mathf.Rad2Deg));
+            AddBronzeWake(bolt.transform, Vector3.zero, 23, 0.49f, 0.13f, new Color(1f, 0.72f, 0.29f));
 
-            // Distant target beacon - expanding Dong Son solar ring
-            SpriteRenderer beacon = CreateRenderer("SkyfallBeacon", AnDuongVuongVisualFactory.GetDongSonAuraRingSprite(), 8, new Color(1f, 0.72f, 0.18f, 0.95f));
-            beacon.transform.position = zoneCenter;
-            float targetScale = (radius * 2f) / 1.28f;
-            beacon.transform.localScale = Vector3.one * 0.2f;
-
-            // Expansion & pulse
-            float expandTime = 0.28f;
+            SpriteRenderer boltLight = CreateRenderer("DivineBoltLight", RuntimeSpriteFactory.SoftGlowSprite, 25,
+                new Color(1f, 0.69f, 0.28f, 0.72f));
+            boltLight.transform.SetParent(bolt.transform, false);
+            boltLight.transform.localPosition = new Vector3(-0.16f, 0f, 0f);
+            SpriteRenderer landingLight = CreateRenderer("DivineBoltLanding", RuntimeSpriteFactory.SoftGlowSprite, 8, Color.clear);
+            landingLight.transform.position = center;
             float elapsed = 0f;
-            while (elapsed < expandTime)
+            while (elapsed < fallTime)
             {
+                float progress = Mathf.Clamp01(elapsed / fallTime);
+                bolt.transform.position = Vector2.Lerp(start, center, progress * progress);
+                boltLight.transform.localScale = new Vector3(1.12f + 0.75f * progress, 0.36f, 1f);
+                float pool = Mathf.Lerp(radius * 0.78f, radius * 0.48f, progress);
+                landingLight.transform.localScale = new Vector3(pool, pool * 0.72f, 1f);
+                landingLight.color = new Color(1f, 0.60f, 0.17f, progress * progress * 0.70f);
                 elapsed += Time.deltaTime;
-                float t = Mathf.Clamp01(elapsed / expandTime);
-                beacon.transform.localScale = Vector3.one * Mathf.Lerp(0.2f, targetScale, t);
                 yield return null;
             }
 
-            // Pre-barrage warning arrows
-            const int preVolleyCount = 8;
-            for (int i = 0; i < preVolleyCount; i++)
-            {
-                Vector2 rOff = Random.insideUnitCircle * (radius * 0.75f);
-                StartCoroutine(AnimateSingleFallingArrow((Vector3)(zoneCenter + rOff), 0.16f));
-                if (i % 2 == 0) yield return new WaitForSeconds(0.04f);
-            }
-
-            yield return new WaitForSeconds(0.12f);
-
-            // FINAL COLOSSAL DIVINE LANCE CRASH
-            Vector3 crashPoint = zoneCenter;
-            SpriteRenderer colossalLance = CreateRenderer("ColossalLance", AnDuongVuongVisualFactory.GetBronzeArrowSprite(), 26, Color.white);
-            colossalLance.transform.localScale = Vector3.one * 2.5f;
-            colossalLance.transform.rotation = Quaternion.Euler(0f, 0f, -90f); // Pointing straight down
-
-            Vector3 lanceStart = crashPoint + new Vector3(0f, 8f, 0f);
-            float plungeTime = 0.14f;
-            elapsed = 0f;
-            while (elapsed < plungeTime)
-            {
-                elapsed += Time.deltaTime;
-                float t = Mathf.Clamp01(elapsed / plungeTime);
-                colossalLance.transform.position = Vector3.Lerp(lanceStart, crashPoint, t * t);
-                yield return null;
-            }
-
-            // Detonation!
-            Destroy(colossalLance.gameObject);
-            SpawnColossalImpactExplosion(crashPoint, radius);
-
-            // Lingering aftershock
-            float remain = Mathf.Max(0.2f, duration - 0.54f);
-            yield return new WaitForSeconds(remain);
-
+            Destroy(bolt.gameObject);
             Destroy(gameObject);
         }
 
@@ -357,48 +408,6 @@ namespace TopDownGame.Player
                     sparks[i].transform.position += (Vector3)(sparkVel[i] * Time.deltaTime);
                     sparks[i].color = new Color(1f, 1f, 1f, 1f - t);
                 }
-
-                yield return null;
-            }
-
-            Destroy(gameObject);
-        }
-
-        private void SpawnColossalImpactExplosion(Vector3 point, float radius)
-        {
-            GameObject blastHost = new GameObject("ADV_ColossalBlast");
-            blastHost.transform.position = point;
-            AnDuongVuongVfx blast = blastHost.AddComponent<AnDuongVuongVfx>();
-            blast.StartCoroutine(blast.AnimateColossalBlast(point, radius));
-        }
-
-        private IEnumerator AnimateColossalBlast(Vector3 point, float radius)
-        {
-            // Colossal golden expanding shockwave
-            SpriteRenderer blastRing = CreateRenderer("BlastRing", AnDuongVuongVisualFactory.GetDongSonAuraRingSprite(), 25, new Color(1f, 0.88f, 0.35f, 1f));
-            blastRing.transform.position = point;
-            blastRing.transform.localScale = Vector3.one * 0.3f;
-
-            // Secondary cyan halo
-            SpriteRenderer cyanHalo = CreateRenderer("CyanHalo", AnDuongVuongVisualFactory.GetDongSonAuraRingSprite(), 24, new Color(0.3f, 0.92f, 1f, 0.85f));
-            cyanHalo.transform.position = point;
-            cyanHalo.transform.localScale = Vector3.one * 0.2f;
-
-            const float duration = 0.42f;
-            float elapsed = 0f;
-            float maxScale = (radius * 2.4f) / 1.28f;
-
-            while (elapsed < duration)
-            {
-                elapsed += Time.deltaTime;
-                float t = Mathf.Clamp01(elapsed / duration);
-                float ease = 1f - Mathf.Pow(1f - t, 3);
-
-                blastRing.transform.localScale = Vector3.one * Mathf.Lerp(0.3f, maxScale, ease);
-                blastRing.color = new Color(1f, 0.88f, 0.35f, (1f - t) * 0.95f);
-
-                cyanHalo.transform.localScale = Vector3.one * Mathf.Lerp(0.2f, maxScale * 0.8f, ease);
-                cyanHalo.color = new Color(0.3f, 0.92f, 1f, (1f - t) * 0.85f);
 
                 yield return null;
             }

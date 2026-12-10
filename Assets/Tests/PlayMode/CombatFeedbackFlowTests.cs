@@ -135,6 +135,48 @@ namespace TopDownGame.Tests.PlayMode
             Assert.That(Time.timeScale,Is.EqualTo(1));
         }
 
+        [UnityTest]
+        public IEnumerator ForestSkillUsesItsPaintedPosesAndStopsOnHeroChange()
+        {
+            var manager = player.GetComponent<SkillManager>();
+            var cast = player.GetComponent<SkillCastController>();
+            var movement = player.GetComponent<PlayerMovement>();
+            var hero = player.GetComponent<ThanhGiongHeroController>();
+            var renderer = movement.VisualRenderer;
+            var restMaterial = renderer.sharedMaterial;
+            var fireball = manager.GetSkillData(0).Presentation;
+
+            Assert.That(manager.TryCastFromGesture(0, Vector2.left), Is.True);
+            Assert.That(renderer.sprite, Is.SameAs(fireball.ActorFrames[0]));
+            Assert.That(renderer.flipX, Is.True);
+
+            float deadline = Time.realtimeSinceStartup + 2f;
+            while (cast.Phase == SkillCastPhase.Windup && Time.realtimeSinceStartup < deadline)
+                yield return null;
+
+            Assert.That(cast.Phase, Is.EqualTo(SkillCastPhase.Recovery));
+            Assert.That(renderer.sprite, Is.SameAs(fireball.ActorFrames[fireball.ReleasePose]));
+
+            hero.SelectHero(HeroCharacterId.SonTinh, false);
+            Assert.That(cast.IsCasting, Is.False);
+            Assert.That(movement.IsMovementLocked, Is.False);
+            Assert.That(renderer.sharedMaterial, Is.SameAs(restMaterial));
+            Assert.That(renderer.sprite.name, Does.StartWith("SonTinh"));
+
+            hero.SelectHero(HeroCharacterId.ForestWarrior, false);
+            Assert.That(manager.GetCooldownRemaining(0), Is.GreaterThan(0f));
+            var sword = player.GetComponent<SwordSpinSkill>().ComboProfile;
+            Assert.That(manager.TryCastFromGesture(2, Vector2.right), Is.True);
+            Assert.That(renderer.sprite, Is.SameAs(sword.ActorFrames[0]));
+
+            hero.SelectHero(HeroCharacterId.SonTinh, false);
+            yield return new WaitForSecondsRealtime(0.35f);
+
+            Assert.That(cast.IsCasting, Is.False);
+            Assert.That(Object.FindFirstObjectByType<SpinningSwordEffect2D>(), Is.Null);
+            Assert.That(renderer.sprite.name, Does.StartWith("SonTinh"));
+        }
+
         private EnemyHealth Enemy()
         {
             enemyObject=new GameObject("FeedbackEnemy",typeof(BoxCollider2D));
@@ -314,18 +356,37 @@ namespace TopDownGame.Tests.PlayMode
             GameplayState.CancelHitstop();follow.ClearShake();
             float before=health.CurrentHealth;
             var routine=(IEnumerator)boss.GetType().GetMethod("SlamRoutine",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(boss,null);
-            boss.StartCoroutine(routine);
-            yield return new WaitForSeconds(0.1f);
-            GameplayState.RequestHitstop(0.065f);
-            owner=new GameObject("BossFeedbackPauseProbe");
-            GameplayState.EnterModal(owner);
-            yield return new WaitForSecondsRealtime(0.75f);
-            Assert.That(health.CurrentHealth,Is.EqualTo(before),"Paused boss windup cannot finish on an unscaled clock.");
-            GameplayState.ExitModal(owner);
-            yield return new WaitForSeconds(0.6f);
-            Assert.That(health.CurrentHealth,Is.LessThan(before));
-            Assert.That(follow.IsShaking,Is.True);
-            Assert.That(Time.timeScale,Is.EqualTo(1));
+            bool shakeAtImpact = false;
+            void ObserveHealth(float current, float maximum)
+            {
+                if (current < before) shakeAtImpact |= follow.IsShaking;
+            }
+
+            health.HealthChanged += ObserveHealth;
+            try
+            {
+                boss.StartCoroutine(routine);
+                yield return new WaitForSeconds(0.1f);
+                GameplayState.RequestHitstop(0.065f);
+                owner = new GameObject("BossFeedbackPauseProbe");
+                GameplayState.EnterModal(owner);
+                yield return new WaitForSecondsRealtime(0.75f);
+                Assert.That(health.CurrentHealth, Is.EqualTo(before),
+                    "Paused boss windup cannot finish on an unscaled clock.");
+                GameplayState.ExitModal(owner);
+                float impactDeadline = Time.realtimeSinceStartup + 1.5f;
+                while (health.CurrentHealth >= before && Time.realtimeSinceStartup < impactDeadline)
+                    yield return null;
+                Assert.That(health.CurrentHealth, Is.LessThan(before),
+                    "The pending slam must land after gameplay resumes.");
+                Assert.That(shakeAtImpact, Is.True,
+                    "The authored slam must request camera feedback when the impact lands.");
+                Assert.That(Time.timeScale, Is.EqualTo(1));
+            }
+            finally
+            {
+                health.HealthChanged -= ObserveHealth;
+            }
         }
 
         private IEnumerator RenderSettings(string scene,bool enabled)

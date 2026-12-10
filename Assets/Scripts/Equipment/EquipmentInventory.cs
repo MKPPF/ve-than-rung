@@ -24,6 +24,7 @@ namespace TopDownGame.Equipment
         private EquipmentData equippedArmor;
         private EquipmentData equippedPants;
         private EquipmentData equippedNecklace;
+        private EquipmentData equippedSpirit;
 
         public EquipmentData CurrentEquipment => equippedWeapon;
         public EquipmentData[] Catalog => catalog;
@@ -128,6 +129,7 @@ namespace TopDownGame.Equipment
                 EquipmentSlot.Armor => equippedArmor,
                 EquipmentSlot.Pants => equippedPants,
                 EquipmentSlot.Necklace => equippedNecklace,
+                EquipmentSlot.Spirit => equippedSpirit,
                 _ => equippedWeapon
             };
         }
@@ -200,13 +202,18 @@ namespace TopDownGame.Equipment
 
         public int EffectivePowerScore(EquipmentData item)
         {
-            return item != null ? Mathf.Max(1, Mathf.RoundToInt(item.PowerScore *
+            return item != null && !item.IsCosmetic ? Mathf.Max(1, Mathf.RoundToInt(item.PowerScore *
                 EnhancementMultiplier(GetEnhancementLevel(item)))) : 0;
         }
 
         public bool TryEnhanceEquipped(EquipmentSlot slot, out string message)
         {
             EquipmentData item = GetEquipped(slot);
+            if (slot == EquipmentSlot.Spirit)
+            {
+                message = "Linh thể là trang bị ngoại hình.";
+                return false;
+            }
             GameProgressManager progress = GameProgressManager.Instance;
             if (item == null || progress == null)
             {
@@ -249,7 +256,8 @@ namespace TopDownGame.Equipment
 
             foreach (EquipmentSlot slot in Enum.GetValues(typeof(EquipmentSlot)))
             {
-                SetEquipped(slot, FindById(progress.GetEquippedItemId(slot)));
+                EquipmentData item = FindById(progress.GetEquippedItemId(slot));
+                SetEquipped(slot, item != null && item.Slot == slot ? item : null);
             }
         }
 
@@ -269,6 +277,9 @@ namespace TopDownGame.Equipment
                 case EquipmentSlot.Necklace:
                     equippedNecklace = item;
                     break;
+                case EquipmentSlot.Spirit:
+                    equippedSpirit = item;
+                    break;
                 default:
                     equippedWeapon = item;
                     break;
@@ -281,7 +292,7 @@ namespace TopDownGame.Equipment
             foreach (EquipmentSlot slot in Enum.GetValues(typeof(EquipmentSlot)))
             {
                 EquipmentData item = GetEquipped(slot);
-                if (item != null)
+                if (item != null && !item.IsCosmetic)
                 {
                     total += selector(item) * EnhancementMultiplier(
                         GetEnhancementLevel(item));

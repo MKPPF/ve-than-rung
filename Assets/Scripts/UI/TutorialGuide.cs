@@ -1,4 +1,5 @@
 using TMPro;
+using TopDownGame.Core;
 using TopDownGame.Save;
 using UnityEngine;
 using UnityEngine.UI;
@@ -37,22 +38,46 @@ namespace TopDownGame.UI
                 "Để rời game, dùng Esc → LƯU VÀ VỀ MÀN HÌNH CHÍNH. Có thể xem lại các bước này từ HƯỚNG DẪN.")
         };
 
+        private static readonly Step[] TouchSteps =
+        {
+            new Step("DI CHUYỂN TRONG THẾ GIỚI", "KÉO CẦN ẢO BÊN TRÁI",
+                "Kéo cần ảo theo hướng muốn đi. Thả tay để dừng. Hãy thử di chuyển quanh sảnh trước khi vào rừng.",
+                "Có thể bỏ qua và xem lại bất cứ lúc nào từ mục Hướng dẫn."),
+            new Step("ĐÁNH VÀ NÉ ĐÒN", "GIỮ ĐÁNH  •  CHẠM NÉ",
+                "Giữ ĐÁNH để đánh thường. Chạm NÉ khi thấy vùng báo đòn. Nếu đứng yên, nhân vật né theo hướng nhìn cuối.",
+                "Chạm TỰ ĐÁNH trên thanh trên cùng để bật hoặc tắt."),
+            new Step("BỐN Ô KỸ NĂNG", "CHẠM Ô KỸ NĂNG BÊN PHẢI",
+                "Chạm kỹ năng đã trang bị để dùng khi đủ mana và hết hồi chiêu. Mở KỸ NĂNG trên thanh trên cùng để đổi kỹ năng.",
+                "Mỗi ô hiện trạng thái hồi chiêu hoặc thiếu mana."),
+            new Step("TƯƠNG TÁC VÀ CHUẨN BỊ", "ĐẾN GẦN RỒI CHẠM TƯƠNG TÁC",
+                "Ghé lò rèn để mua trang bị, hoặc đến kho để cất và lấy đồ. Bạn có 2.500 vàng khi chơi mới.",
+                "Tắt TỰ NHẶT nếu muốn đến gần vật phẩm và tự chọn đồ để nhặt."),
+            new Step("TRANG BỊ VÀ TĂNG SỨC MẠNH", "TÚI ĐỒ  •  TIỀM NĂNG  •  KỸ NĂNG",
+                "Chạm TÚI ĐỒ để đổi trang bị. Khi lên cấp, mở TIỀM NĂNG để phân bổ điểm.",
+                "Chạm nút ĐÓNG khi bạn muốn quay lại điều khiển nhân vật."),
+            new Step("BẮT ĐẦU CHUYẾN PHIÊU LƯU", "TRẬN TRUYỀN TỐNG Ở BÊN PHẢI SẢNH",
+                "Đến vòng đá rồi chạm TƯƠNG TÁC để chọn vùng. Hạ quái, nhặt vàng và XP, mở rương để tiến sâu hơn.",
+                "Khi muốn rời game, chạm TẠM DỪNG rồi chọn LƯU VÀ VỀ MÀN HÌNH CHÍNH.")
+        };
+
         public static void Show(MenuDialog dialog, bool recordCompletion = false)
         {
             if (dialog == null || dialog.IsOpen) return;
+            bool touch = MobileInputState.Enabled;
+            Step[] steps = touch ? TouchSteps : Steps;
             int index = 0;
             TMP_Text count = null, title = null, keys = null, body = null, hint = null;
             Button previous = null, next = null;
             void Refresh()
             {
-                Step step = Steps[index];
-                count.text = "LÀM QUEN VỚI HÀNH TRÌNH  •  " + (index + 1) + " / " + Steps.Length;
+                Step step = steps[index];
+                count.text = "LÀM QUEN VỚI HÀNH TRÌNH  •  " + (index + 1) + " / " + steps.Length;
                 title.text = step.Title;
                 keys.text = step.Keys;
                 body.text = step.Body;
                 hint.text = step.Hint;
                 previous.interactable = index > 0;
-                next.GetComponentInChildren<TMP_Text>().text = index == Steps.Length - 1 ? "BẮT ĐẦU PHIÊU LƯU" : "TIẾP THEO  ›";
+                next.GetComponentInChildren<TMP_Text>().text = index == steps.Length - 1 ? "BẮT ĐẦU PHIÊU LƯU" : "TIẾP THEO  ›";
                 next.Select();
             }
             dialog.ShowContent("HƯỚNG DẪN TỪNG BƯỚC", frame =>
@@ -72,11 +97,11 @@ namespace TopDownGame.UI
                 next = FantasyEquipmentUI.Button(frame, "NextTutorial", "", 365, 665, 640, 60, () =>
                 {
                     if (!dialog.IsOpen) return;
-                    if (index == Steps.Length - 1) { dialog.Dismiss(); return; }
+                    if (index == steps.Length - 1) { dialog.Dismiss(); return; }
                     index++;
                     Refresh();
                 }, true);
-            }, "BỎ QUA  •  ESC", onDismiss: () =>
+            }, touch ? "BỎ QUA" : "BỎ QUA  •  ESC", onDismiss: () =>
             {
                 if (recordCompletion) GameProgressManager.Instance?.CompleteTutorial();
             });

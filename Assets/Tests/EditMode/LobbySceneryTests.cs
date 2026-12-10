@@ -34,7 +34,7 @@ namespace TopDownGame.Tests.EditMode
         }
 
         [Test]
-        public void LobbyHasAuthoredArtworkBoundariesAndAllThreeStations()
+        public void LobbyHasAuthoredArtworkBoundariesAndAllSixStationSigns()
         {
             Scene scene = EditorSceneManager.OpenScene("Assets/Scenes/Lobby.unity", OpenSceneMode.Additive);
             try
@@ -63,7 +63,8 @@ namespace TopDownGame.Tests.EditMode
                 Assert.That(gardenData.FindProperty("flowerBeds").arraySize,Is.EqualTo(3));
                 Assert.That(gardenData.FindProperty("birdPerches").arraySize,Is.EqualTo(3));
                 Assert.That(garden.transform.lossyScale,Is.EqualTo(Vector3.one));
-                var visitors=roots.SelectMany(r=>r.GetComponentsInChildren<LobbyVisitor>(true)).ToArray();
+                var visitors=roots.SelectMany(r=>r.GetComponentsInChildren<LobbyVisitor>(true))
+                    .Where(visitor => !visitor.TryGetComponent<LobbyShopCustomer>(out _)).ToArray();
                 Assert.That(visitors.Length,Is.EqualTo(3));
                 foreach(var visitor in visitors)
                 {
@@ -75,10 +76,17 @@ namespace TopDownGame.Tests.EditMode
                     Assert.That(renderer.sharedMaterial.shader.isSupported,Is.True);
                 }
                 Assert.That(transforms.Count(t=>t.name=="TravelSupplies"),Is.EqualTo(2));
-                Assert.That(roots.SelectMany(r => r.GetComponentsInChildren<LobbyStationSign>(true)).Count(), Is.EqualTo(3));
-                foreach (string name in new[] { "WeaponMerchant", "StorageChest", "BattlePortal" })
+                var signStations = roots.SelectMany(r => r.GetComponentsInChildren<LobbyStationSign>(true))
+                    .Select(sign => new SerializedObject(sign).FindProperty("station").objectReferenceValue)
+                    .ToArray();
+                Assert.That(signStations.Length, Is.EqualTo(6));
+                foreach (string name in new[]
+                {
+                    "WeaponMerchant", "StorageChest", "BattlePortal", "PotionMerchant", "RewardWheel", "MountStable"
+                })
                 {
                     Transform station = transforms.Single(t => t.name == name);
+                    Assert.That(signStations, Does.Contain(station), name);
                     Assert.That(station.GetComponent<Collider2D>().isTrigger, Is.True, name);
                     if(name=="BattlePortal")
                     {
@@ -96,7 +104,7 @@ namespace TopDownGame.Tests.EditMode
                         Assert.That(beam, Is.Not.Null);
                         Assert.That(beam.isSupported, Is.True);
                     }
-                    else Assert.That(station.GetComponent<SpriteRenderer>().sprite, Is.Not.Null, name);
+                    else Assert.That(station.GetComponentInChildren<SpriteRenderer>()?.sprite, Is.Not.Null, name);
                 }
                 CameraFollow2D camera = roots.SelectMany(r => r.GetComponentsInChildren<CameraFollow2D>()).Single();
                 var serialized = new SerializedObject(camera);

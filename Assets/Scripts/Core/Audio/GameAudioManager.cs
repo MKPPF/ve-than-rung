@@ -49,6 +49,8 @@ namespace TopDownGame.Audio
         private readonly LoopChannel musicChannel = new LoopChannel();
         private readonly LoopChannel ambientChannel = new LoopChannel();
         private readonly HashSet<ulong> missingClipWarnings = new HashSet<ulong>();
+        private readonly Dictionary<string, AudioCue> sceneAndEventCues = new Dictionary<string, AudioCue>();
+        private Transform listenerCamera;
 
         public static GameAudioManager Instance => instance;
         public float MasterVolume { get; private set; } = 1f;
@@ -122,6 +124,7 @@ namespace TopDownGame.Audio
             voice.Bus = cue.Bus;
             voice.FadeGain = 1f;
             voice.Counted = true;
+            if (cue.Spatial && listenerCamera != null) position.z = listenerCamera.position.z;
             voice.Source.transform.position = position;
             voice.Source.clip = clip;
             voice.Source.pitch = cue.RandomPitch;
@@ -137,6 +140,17 @@ namespace TopDownGame.Audio
             cueVoiceCounts[cueId] = count + 1;
             voice.Source.Play();
             return voice.Source;
+        }
+
+        public static void PlayCue(string cueName, Vector3 position)
+        {
+#if UNITY_EDITOR
+            // EditMode callers can exercise gameplay logic without a persistent audio object.
+            if (!Application.isPlaying) return;
+#endif
+            if (string.IsNullOrEmpty(cueName)) return;
+            GameAudioManager audio = EnsureExists();
+            audio.Play(audio.LoadCue(cueName), position);
         }
 
         public void CrossfadeMusic(AudioCue cue, float duration = 1.5f)
@@ -161,7 +175,8 @@ namespace TopDownGame.Audio
         private void BeginLoop(LoopChannel channel, AudioBus bus, AudioCue cue, float duration)
         {
             AudioClip clip = cue != null ? cue.RandomClip : null;
-            if (clip == null) { if (cue != null) WarnMissingClip(cue); return; }
+            if (cue != null && clip == null) { WarnMissingClip(cue); return; }
+            if (cue == null && channel.Current == null) return;
             // Requests for the active theme retain playback position, including
             // requests received before its fade has finished.
             if (channel.Current != null && channel.Current.Cue == cue &&
@@ -170,8 +185,8 @@ namespace TopDownGame.Audio
             channel.Transition = null;
             Release(channel.Outgoing);
             channel.Outgoing = null;
-            Voice voice = AcquireVoice();
-            if (voice == null)
+            Voice voice = clip != null ? AcquireLoopVoice() : null;
+            if (clip != null && voice == null)
             {
                 if (channel.Current != null)
                 {
@@ -180,19 +195,23 @@ namespace TopDownGame.Audio
                 }
                 return;
             }
-            AudioSource next = voice.Source;
-            next.clip = clip;
-            next.pitch = 1f;
-            next.loop = true;
-            next.spatialBlend = 0f;
-            next.outputAudioMixerGroup = GroupFor(bus);
-            next.volume = 0f;
-            voice.Cue = cue;
-            voice.Bus = bus;
-            voice.FadeGain = 0f;
-            voice.Counted = false;
-            voice.EndTime = float.PositiveInfinity;
-            next.Play();
+            if (voice != null)
+            {
+                AudioSource next = voice.Source;
+                next.clip = clip;
+                next.pitch = 1f;
+                next.loop = true;
+                next.spatialBlend = 0f;
+                next.outputAudioMixerGroup = GroupFor(bus);
+                next.priority = 48;
+                next.volume = 0f;
+                voice.Cue = cue;
+                voice.Bus = bus;
+                voice.FadeGain = 0f;
+                voice.Counted = false;
+                voice.EndTime = float.PositiveInfinity;
+                next.Play();
+            }
             channel.Outgoing = channel.Current;
             channel.Current = voice;
             channel.Transition = StartCoroutine(CrossfadeLoop(channel, duration));
@@ -209,8 +228,11 @@ namespace TopDownGame.Audio
             {
                 elapsed += Time.unscaledDeltaTime;
                 float t = Mathf.Clamp01(elapsed / duration);
-                next.FadeGain = t;
-                ApplyVolume(next);
+                if (next != null)
+                {
+                    next.FadeGain = t;
+                    ApplyVolume(next);
+                }
                 if (previous != null)
                 {
                     previous.FadeGain = Mathf.Lerp(start, 0f, t);
@@ -218,8 +240,11 @@ namespace TopDownGame.Audio
                 }
                 yield return null;
             }
-            next.FadeGain = 1f;
-            ApplyVolume(next);
+            if (next != null)
+            {
+                next.FadeGain = 1f;
+                ApplyVolume(next);
+            }
             Release(previous);
             channel.Outgoing = null;
             channel.Transition = null;
@@ -239,6 +264,22 @@ namespace TopDownGame.Audio
             Voice created = CreateVoice();
             created.Source.gameObject.SetActive(true);
             return created;
+        }
+
+        private Voice AcquireLoopVoice()
+        {
+            Voice available = AcquireVoice();
+            if (available != null) return available;
+            Voice endingSoonest = null;
+            foreach (Voice voice in voices)
+            {
+                if (!voice.Counted || (endingSoonest != null && voice.EndTime >= endingSoonest.EndTime)) continue;
+                endingSoonest = voice;
+            }
+            if (endingSoonest == null) return null;
+            Release(endingSoonest);
+            endingSoonest.Source.gameObject.SetActive(true);
+            return endingSoonest;
         }
 
         private Voice CreateVoice()
@@ -265,6 +306,7 @@ namespace TopDownGame.Audio
             voice.Source.Stop();
             voice.Source.clip = null;
             voice.Source.loop = false;
+            voice.Source.priority = 128;
             voice.Source.gameObject.SetActive(false);
             voice.Cue = null;
             voice.EndTime = 0f;
@@ -305,16 +347,31 @@ namespace TopDownGame.Audio
 
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
-            AudioCue music = Resources.Load<AudioCue>(
-                "Audio/Cues/Music_Exploration");
-            AudioCue ambient = Resources.Load<AudioCue>(scene.name.StartsWith(
-                "Cave", System.StringComparison.OrdinalIgnoreCase)
-                    ? "Audio/Cues/Ambient_Cave"
-                    : "Audio/Cues/Ambient_Forest");
-            if (music != null)
-                CrossfadeMusic(music, 1.6f);
-            if (ambient != null)
-                CrossfadeAmbient(ambient, 1.6f);
+            if (mode == LoadSceneMode.Additive) return;
+            listenerCamera = Camera.main != null ? Camera.main.transform : null;
+            (string music, string ambient) = scene.name switch
+            {
+                "MainMenu" => ("Music_Menu", null),
+                "Lobby" => ("Music_Lobby", "Ambient_Forest"),
+                "Map01" or "Map02" or "Map03" => ("Music_Exploration", "Ambient_Forest"),
+                "BossMap01" => ("Music_Boss", "Ambient_Forest"),
+                "CaveMap01" => ("Music_Cave", "Ambient_Cave"),
+                "RiftMap01" => ("Music_Rift", "Ambient_Rift"),
+                _ => (null, null)
+            };
+            CrossfadeMusic(LoadCue(music), 2f);
+            CrossfadeAmbient(LoadCue(ambient), 2.2f);
+        }
+
+        private AudioCue LoadCue(string cueName)
+        {
+            if (cueName == null) return null;
+            if (!sceneAndEventCues.TryGetValue(cueName, out AudioCue cue))
+            {
+                cue = Resources.Load<AudioCue>("Audio/Cues/" + cueName);
+                sceneAndEventCues.Add(cueName, cue);
+            }
+            return cue;
         }
 
         private float VolumeFor(AudioBus bus)
@@ -357,7 +414,7 @@ namespace TopDownGame.Audio
         private void WarnMissingClip(AudioCue cue)
         {
             if (missingClipWarnings.Add(EntityId.ToULong(cue.GetEntityId())))
-                Debug.LogWarning("Audio cue '" + cue.name + "' has no playable clip; see Assets/Audio/README_MISSING_AUDIO.md.", cue);
+                Debug.LogWarning("Audio cue '" + cue.name + "' has no playable clip.", cue);
         }
     }
 }

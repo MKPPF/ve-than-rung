@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using TopDownGame.Audio;
 using TopDownGame.Core;
 
 namespace TopDownGame.Player
@@ -183,6 +184,7 @@ namespace TopDownGame.Player
         private Rigidbody2D body;
         private PlayerInput playerInput;
         private PlayerStats stats;
+        private PlayerMount travelMount;
         private InputAction moveAction;
         private ContactFilter2D movementFilter;
         private readonly List<RaycastHit2D> movementHits =
@@ -197,6 +199,11 @@ namespace TopDownGame.Player
         private Vector2 currentVelocity;
         private Vector2 impulseVelocity;
         private Vector2 observedVelocity;
+        private Vector2 observedLocomotionVelocity;
+        private ThanhGiongHeroController heroController;
+        private HeroCharacterId locomotionHero;
+        private HeroLocomotionProfile locomotionProfile = HeroLocomotionProfile.For(HeroCharacterId.ForestWarrior);
+        private string footstepCue;
         private Vector2 clickDestination;
         private Vector2 requestedClickDestination;
         private bool hasClickDestination;
@@ -211,7 +218,6 @@ namespace TopDownGame.Player
         private SpriteRenderer visualRenderer;
         private Vector3 visualRestPosition;
         private Vector3 visualRestScale;
-        private bool useLeftFoot;
         private float gaitPhase;
         private float gaitStepStart;
         private float gaitStepAdvance;
@@ -229,7 +235,13 @@ namespace TopDownGame.Player
         public Vector2 MoveDirection => moveDirection;
         public Vector2 CurrentVelocity => observedVelocity;
         public float NormalizedSpeed => Mathf.Clamp01(observedVelocity.magnitude /
-            Mathf.Max(0.1f, stats != null ? stats.MoveSpeed : moveSpeed));
+            Mathf.Max(0.1f, EffectiveMoveSpeed));
+        internal Vector2 ObservedLocomotionVelocity => observedLocomotionVelocity;
+        internal HeroLocomotionProfile LocomotionProfile => locomotionProfile;
+        internal float LocomotionSpeedRatio => Mathf.Clamp01(observedLocomotionVelocity.magnitude /
+            Mathf.Max(0.1f, EffectiveMoveSpeed));
+        private float EffectiveMoveSpeed => (stats != null ? stats.MoveSpeed : moveSpeed) *
+            locomotionProfile.TopSpeedScale * (travelMount != null ? travelMount.SpeedMultiplier : 1f);
         public bool IsMoving => moveDirection.sqrMagnitude > 0.001f;
         public bool IsFollowingClickPath => hasClickDestination;
         public bool IsAutoCombatMoving => autoCombatMoveDirection.sqrMagnitude > 0.001f;
@@ -243,6 +255,7 @@ namespace TopDownGame.Player
                     return true;
                 }
 
+                if (MobileInputState.Enabled) return MobileInputState.Movement.sqrMagnitude > 0.001f;
                 if (GestureInputState.Movement.sqrMagnitude > 0.001f) return true;
 
                 Vector2 rawInput = moveAction != null
@@ -279,6 +292,7 @@ namespace TopDownGame.Player
         /// <summary>Preserves eight-way intent for actions while normal walking remains cardinal.</summary>
         public Vector2 ReadInputDirection()
         {
+            if (MobileInputState.Enabled) return MobileInputState.Movement;
             Vector2 raw = moveAction != null ? moveAction.ReadValue<Vector2>() : Vector2.zero;
             if (raw.sqrMagnitude <= 0.001f) raw = ReadKeyboardDirection();
             if (raw.sqrMagnitude <= 0.001f && GestureInputState.IsActive) raw = GestureInputState.Movement;
@@ -291,6 +305,14 @@ namespace TopDownGame.Player
             body = GetComponent<Rigidbody2D>();
             playerInput = GetComponent<PlayerInput>();
             stats = GetComponent<PlayerStats>();
+            travelMount = GetComponent<PlayerMount>();
+            heroController = GetComponent<ThanhGiongHeroController>();
+            footstepCue = gameObject.scene.name switch
+            {
+                "Lobby" => "Footstep_Dirt",
+                "Map03" or "BossMap01" or "CaveMap01" or "RiftMap01" => "Footstep_Stone",
+                _ => "Footstep_Grass"
+            };
             if (dodge == null) dodge = GetComponent<PlayerDodge>();
             ConfigureKinematicBody();
             RebuildMovementFilter();
@@ -315,7 +337,7 @@ namespace TopDownGame.Player
             autoCombatMoveDirection = Vector2.zero;
             currentVelocity = Vector2.zero;
             impulseVelocity = Vector2.zero;
-            observedVelocity = Vector2.zero;
+            observedVelocity = observedLocomotionVelocity = Vector2.zero;
             CancelClickMovement();
             inputAxis = MovementAxis.None;
             previousRawInput = Vector2.zero;
@@ -335,7 +357,7 @@ namespace TopDownGame.Player
             {
                 moveDirection = Vector2.zero;
                 autoCombatMoveDirection = Vector2.zero;
-                currentVelocity = observedVelocity = Vector2.zero;
+                currentVelocity = observedVelocity = observedLocomotionVelocity = Vector2.zero;
                 locomotionSpeed = 0f;
                 gaitStepAdvance = 0f;
                 CancelClickMovement();
@@ -353,18 +375,10 @@ namespace TopDownGame.Player
                 return;
             }
 
-            Vector2 rawInput = moveAction != null
-                ? moveAction.ReadValue<Vector2>()
-                : Vector2.zero;
-            if (rawInput.sqrMagnitude <= 0.001f)
-            {
-                rawInput = ReadKeyboardDirection();
-            }
-            if (GestureInputState.IsActive)
+            Vector2 rawInput = ReadInputDirection();
+            if (GestureInputState.IsActive || MobileInputState.Enabled)
             {
                 CancelClickMovement();
-                if (rawInput.sqrMagnitude <= 0.001f)
-                    rawInput = GestureInputState.Movement;
             }
 
             // For manual player control, preserve smooth multi-directional movement (including diagonals)
@@ -380,7 +394,8 @@ namespace TopDownGame.Player
                 moveDirection = Vector2.zero;
             }
 
-            if (moveDirection.sqrMagnitude <= 0.001f && clickToMove && Mouse.current != null &&
+            if (!MobileInputState.Enabled && moveDirection.sqrMagnitude <= 0.001f &&
+                clickToMove && Mouse.current != null &&
                 Mouse.current.leftButton.wasPressedThisFrame &&
                 (EventSystem.current == null || !EventSystem.current.IsPointerOverGameObject()))
             {
@@ -446,7 +461,7 @@ namespace TopDownGame.Player
                 {
                     moveDirection = Vector2.zero;
                     currentVelocity = Vector2.zero;
-                    observedVelocity = Vector2.zero;
+                    observedVelocity = observedLocomotionVelocity = Vector2.zero;
                     locomotionSpeed = 0f;
                 }
             }
@@ -683,7 +698,7 @@ namespace TopDownGame.Player
             autoCombatMoveDirection = Vector2.zero;
             currentVelocity = Vector2.zero;
             impulseVelocity = Vector2.zero;
-            observedVelocity = Vector2.zero;
+            observedVelocity = observedLocomotionVelocity = Vector2.zero;
             CancelClickMovement();
             inputAxis = MovementAxis.None;
             previousRawInput = Vector2.zero;
@@ -709,7 +724,7 @@ namespace TopDownGame.Player
             moveDirection = Vector2.zero;
             autoCombatMoveDirection = Vector2.zero;
             currentVelocity = Vector2.zero;
-            observedVelocity = Vector2.zero;
+            observedVelocity = observedLocomotionVelocity = Vector2.zero;
             CancelClickMovement();
             inputAxis = MovementAxis.None;
             previousRawInput = Vector2.zero;
@@ -750,14 +765,15 @@ namespace TopDownGame.Player
             Vector2 targetPosition = ResolveSurfaceSliding(startPosition,
                 displacement);
             body.MovePosition(targetPosition);
-            float effectiveSpeed = stats != null ? stats.MoveSpeed : moveSpeed;
-            SampleResolvedMotion(startPosition, targetPosition - startPosition,
-                effectiveSpeed);
+            Vector2 resolvedDisplacement = targetPosition - startPosition;
+            SampleResolvedMotion(startPosition, resolvedDisplacement, EffectiveMoveSpeed,
+                locomotionProfile.HasDistinctGait ? Vector2.zero : resolvedDisplacement);
             return targetPosition;
         }
 
         private void FixedUpdate()
         {
+            RefreshHeroLocomotion();
             if (dodge != null && dodge.IsDodging && !GameplayState.IsInputBlocked && Time.timeScale > 0f)
             {
                 locomotionSpeed = 0f;
@@ -765,7 +781,7 @@ namespace TopDownGame.Player
                 MoveKinematically(dodge.Direction * dodge.Speed * Time.fixedDeltaTime);
                 return;
             }
-            float effectiveSpeed = stats != null ? stats.MoveSpeed : moveSpeed;
+            float effectiveSpeed = EffectiveMoveSpeed;
             Vector2 previousPosition = body.position;
 
             if (IsMovementLocked || GameplayState.IsInputBlocked)
@@ -776,11 +792,18 @@ namespace TopDownGame.Player
             else if (smoothLocomotion)
             {
                 bool hasIntent = moveDirection.sqrMagnitude > 0.001f;
-                // Smooth only speed. Keep one axis and retain speed through
-                // click-path corners rather than braking at every waypoint.
+                // Manual reversals plant a foot before regaining speed. Routes
+                // keep their current speed through waypoints.
+                if (hasIntent && locomotionProfile.HasDistinctGait &&
+                    !hasClickDestination && !IsAutoCombatMoving &&
+                    Vector2.Dot(lastLocomotionDirection.normalized, moveDirection.normalized) < -0.5f)
+                {
+                    locomotionSpeed *= locomotionProfile.ReversalSpeedScale;
+                }
+                float rate = hasIntent ? acceleration * locomotionProfile.AccelerationScale
+                    : deceleration * locomotionProfile.DecelerationScale;
                 locomotionSpeed = Mathf.MoveTowards(locomotionSpeed,
-                    hasIntent ? effectiveSpeed : 0f,
-                    (hasIntent ? acceleration : deceleration) * Time.fixedDeltaTime);
+                    hasIntent ? effectiveSpeed : 0f, rate * Time.fixedDeltaTime);
                 if (hasIntent) lastLocomotionDirection = moveDirection;
                 currentVelocity = lastLocomotionDirection * locomotionSpeed;
             }
@@ -834,6 +857,7 @@ namespace TopDownGame.Player
                 targetPosition = ResolveSurfaceSliding(previousPosition,
                     locomotionDisplacement);
             }
+            Vector2 resolvedLocomotion = targetPosition - previousPosition;
             targetPosition = ResolveSurfaceSliding(targetPosition,
                 impulseVelocity * Time.fixedDeltaTime);
             body.MovePosition(targetPosition);
@@ -871,8 +895,8 @@ namespace TopDownGame.Player
                 blockedAutoCombatPhysicsSteps = 0;
             }
 
-            SampleResolvedMotion(previousPosition,
-                resolvedDisplacement, effectiveSpeed);
+            SampleResolvedMotion(previousPosition, resolvedDisplacement, effectiveSpeed,
+                locomotionProfile.HasDistinctGait ? resolvedLocomotion : resolvedDisplacement);
             if (smoothLocomotion && locomotionDisplacement.sqrMagnitude > 0.000001f &&
                 resolvedDisplacement.sqrMagnitude < locomotionDisplacement.sqrMagnitude * 0.01f)
                 locomotionSpeed = 0f;
@@ -1645,8 +1669,22 @@ namespace TopDownGame.Player
             return targetPosition;
         }
 
+        private void RefreshHeroLocomotion()
+        {
+            if (heroController == null)
+                TryGetComponent(out heroController);
+
+            HeroCharacterId hero = heroController != null ? heroController.CurrentHero : HeroCharacterId.ForestWarrior;
+            if (hero == locomotionHero)
+                return;
+
+            locomotionHero = hero;
+            locomotionProfile = HeroLocomotionProfile.For(hero);
+            gaitPhase = gaitStepStart = gaitStepAdvance = 0f;
+        }
+
         private void SampleResolvedMotion(Vector2 startPosition,
-            Vector2 physicalDisplacement, float effectiveSpeed)
+            Vector2 physicalDisplacement, float effectiveSpeed, Vector2 locomotionDisplacement)
         {
             float movedDistance = physicalDisplacement.magnitude;
             float teleportThreshold = Mathf.Max(1f,
@@ -1655,37 +1693,45 @@ namespace TopDownGame.Player
             gaitStepAdvance = 0f;
             if (movedDistance > teleportThreshold)
             {
-                observedVelocity = Vector2.zero;
+                observedVelocity = observedLocomotionVelocity = Vector2.zero;
                 return;
             }
 
             observedVelocity = Time.fixedDeltaTime > 0f
                 ? physicalDisplacement / Time.fixedDeltaTime
                 : Vector2.zero;
+            observedLocomotionVelocity = Time.fixedDeltaTime > 0f
+                ? locomotionDisplacement / Time.fixedDeltaTime
+                : Vector2.zero;
 
-            if (movedDistance > 0.0001f && observedVelocity.sqrMagnitude > 0.0025f)
+            if (locomotionDisplacement.sqrMagnitude > 0.00000001f && observedLocomotionVelocity.sqrMagnitude > 0.0025f)
             {
                 // Drive the animation from the distance actually travelled so
                 // feet do not slide when speed changes. Two foot plants happen
                 // in every complete gait cycle.
                 float previousGaitPhase = gaitPhase;
-                gaitStepAdvance = movedDistance * gaitCyclesPerUnit;
+                gaitStepAdvance = locomotionDisplacement.magnitude * gaitCyclesPerUnit;
                 float unwrappedGaitPhase = previousGaitPhase + gaitStepAdvance;
                 gaitPhase = Mathf.Repeat(unwrappedGaitPhase, 1f);
                 int previousContact = Mathf.FloorToInt(previousGaitPhase * 2f);
                 int currentContact = Mathf.FloorToInt(unwrappedGaitPhase * 2f);
                 if (currentContact > previousContact)
                 {
-                    FootstepEffect.Spawn(startPosition + physicalDisplacement,
-                        observedVelocity, useLeftFoot);
-                    useLeftFoot = !useLeftFoot;
+                    Vector2 footPosition = startPosition + physicalDisplacement;
+                    GameAudioManager.PlayCue(travelMount != null && travelMount.IsMounted
+                        ? "Skill_HoofImpact" : footstepCue, footPosition);
                 }
             }
         }
 
+        internal void ClampTravelSpeed()
+        {
+            locomotionSpeed = Mathf.Min(locomotionSpeed, EffectiveMoveSpeed);
+        }
+
         private void ResetMotionSample()
         {
-            observedVelocity = Vector2.zero;
+            observedVelocity = observedLocomotionVelocity = Vector2.zero;
             gaitStepStart = gaitPhase;
             gaitStepAdvance = 0f;
         }

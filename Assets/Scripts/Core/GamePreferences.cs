@@ -7,6 +7,23 @@ namespace TopDownGame.Core
     /// <summary>Separates automated settings checks from the user's persisted preferences.</summary>
     public static class GamePreferences
     {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        private static readonly bool DemoVitalsRequested = Array.Exists(Environment.GetCommandLineArgs(),
+            argument => string.Equals(argument, "-topDownDemoVitals", StringComparison.OrdinalIgnoreCase));
+#endif
+
+        public static bool DemoVitalsEnabled
+        {
+            get
+            {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+                return DemoVitalsRequested && !IsAutomatedTestRun;
+#else
+                return false;
+#endif
+            }
+        }
+
         public static bool IsAutomatedTestRun
         {
             get
@@ -22,6 +39,13 @@ namespace TopDownGame.Core
             }
         }
 
-        public static string Key(string key) => IsAutomatedTestRun ? key.Replace("TopDownGame.", "TopDownGame.Tests.") : key;
+        public static string Key(string key)
+        {
+            if (IsAutomatedTestRun) return key.Replace("TopDownGame.", "TopDownGame.Tests.");
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if (DemoVitalsRequested) return key.Replace("TopDownGame.", "TopDownGame.Demo.");
+#endif
+            return key;
+        }
     }
 }

@@ -7,6 +7,8 @@
 - Unity, TextMesh Pro, URP, Input System và các dependency khác được Unity Package
   Manager tải theo manifest/lockfile. Điều khoản của từng package vẫn áp dụng;
   không đưa bản sao PackageCache vào kho.
+- Nhạc, âm môi trường và hiệu ứng gồm tác phẩm CC0 1.0 cùng hiệu ứng
+  CC BY 4.0 của JC Sounds đã qua biên tập. [Nguồn và giấy phép](Tools/GameAudio/README.md)
 - Công cụ upscale và mã bên thứ ba trong `Tools/ArtRestoration` không nằm trong
   bản chia sẻ nguồn này. Game dùng tài nguyên đã xuất trong Assets.
 

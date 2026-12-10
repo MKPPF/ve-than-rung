@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TopDownGame.Audio;
 using TopDownGame.Combat;
 using TopDownGame.Core;
 using UnityEngine;
@@ -88,6 +89,9 @@ namespace TopDownGame.Skills
             if (indicator != null) Object.Destroy(indicator);
 
             // ── Phase 2: Sét đánh + gây sát thương ──
+            if (this == null) yield break;
+
+            GameAudioManager.PlayCue("Skill_LightningStrike", targetPosition);
             DealAreaDamage(targetPosition);
             SpellVfx.Spawn(Data.Presentation,SpellVfxStage.Impact,targetPosition,radius*2,0.55f);
             if(Data.Presentation!=null && Data.Presentation.HasPaintedArt) yield break;

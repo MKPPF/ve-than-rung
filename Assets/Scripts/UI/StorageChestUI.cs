@@ -132,7 +132,8 @@ namespace TopDownGame.UI
             });
             int enhancement = inventory.GetEnhancementLevel(item);
             FantasyEquipmentUI.Text(frame, "Name", item.DisplayName + (enhancement > 0 ? "  +" + enhancement : ""), 16, 12, 328, 34, 23, item.RarityColor);
-            FantasyEquipmentUI.Text(frame, "Rarity", item.RarityLabel + "  •  Sức mạnh " + inventory.EffectivePowerScore(item),
+            FantasyEquipmentUI.Text(frame, "Rarity", item.IsCosmetic ? "Linh thể  •  Ngoại hình" :
+                item.RarityLabel + "  •  Sức mạnh " + inventory.EffectivePowerScore(item),
                 16, 48, 328, 26, 17, FantasyEquipmentUI.Muted);
             FantasyEquipmentUI.Icon(frame, "Icon", item.Icon, 18, 90, 86, 86);
             FantasyEquipmentUI.Text(frame, "Stats", item.BuildDetailedStatSummary(EquipmentInventory.EnhancementMultiplier(enhancement)), 118, 84, 226, 104, 17,

@@ -1,0 +1,3965 @@
+fileFormatVersion: 2
+guid: ebc589ab2a2212a45b5b310692fefcc0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4450099867393749549
+    second: ThanhGiongWalk_0
+  - first:
+      213: 6108452394630455149
+    second: ThanhGiongWalk_1
+  - first:
+      213: 2897421665437288282
+    second: ThanhGiongWalk_2
+  - first:
+      213: 2254191798275310660
+    second: ThanhGiongWalk_3
+  - first:
+      213: -277589170719816247
+    second: ThanhGiongWalk_4
+  - first:
+      213: -75475000012194279
+    second: ThanhGiongWalk_5
+  - first:
+      213: -7676435260394242936
+    second: ThanhGiongWalk_6
+  - first:
+      213: 6543203589921344297
+    second: ThanhGiongWalk_7
+  - first:
+      213: -6150224873845587855
+    second: ThanhGiongWalk_8
+  - first:
+      213: -6485414998351716273
+    second: ThanhGiongWalk_9
+  - first:
+      213: 2974028989807925502
+    second: ThanhGiongWalk_10
+  - first:
+      213: -2653823858710973456
+    second: ThanhGiongWalk_11
+  - first:
+      213: 8072017997257445164
+    second: ThanhGiongWalk_12
+  - first:
+      213: 7630429519305563348
+    second: ThanhGiongWalk_13
+  - first:
+      213: 4016678411632265674
+    second: ThanhGiongWalk_14
+  - first:
+      213: 5141126304443477001
+    second: ThanhGiongWalk_15
+  - first:
+      213: -8897978308652808645
+    second: ThanhGiongWalk_16
+  - first:
+      213: -5889852180385313661
+    second: ThanhGiongWalk_17
+  - first:
+      213: 7464373482156174429
+    second: ThanhGiongWalk_18
+  - first:
+      213: -6496474000632941207
+    second: ThanhGiongWalk_19
+  - first:
+      213: 3775273356507591109
+    second: ThanhGiongWalk_20
+  - first:
+      213: 1559765077689663280
+    second: ThanhGiongWalk_21
+  - first:
+      213: 5693393209728775123
+    second: ThanhGiongWalk_22
+  - first:
+      213: 9161462539827479885
+    second: ThanhGiongWalk_23
+  - first:
+      213: -5059945633764729931
+    second: ThanhGiongWalk_24
+  - first:
+      213: -2039311572046770913
+    second: ThanhGiongWalk_25
+  - first:
+      213: -504298668513956102
+    second: ThanhGiongWalk_26
+  - first:
+      213: 2786982998320264170
+    second: ThanhGiongWalk_27
+  - first:
+      213: 997870830475323855
+    second: ThanhGiongWalk_28
+  - first:
+      213: 6318034661205397327
+    second: ThanhGiongWalk_29
+  - first:
+      213: -1536960410154654724
+    second: ThanhGiongWalk_30
+  - first:
+      213: -6853366937489430348
+    second: ThanhGiongWalk_31
+  - first:
+      213: -7238292295098132973
+    second: ThanhGiongWalk_32
+  - first:
+      213: 8950503496630140078
+    second: ThanhGiongWalk_33
+  - first:
+      213: -5739199686629758126
+    second: ThanhGiongWalk_34
+  - first:
+      213: -3139195765306702647
+    second: ThanhGiongWalk_35
+  - first:
+      213: 8351116871391073904
+    second: ThanhGiongWalk_36
+  - first:
+      213: 7653437214585729997
+    second: ThanhGiongWalk_37
+  - first:
+      213: 4692287820478088985
+    second: ThanhGiongWalk_38
+  - first:
+      213: 6608326239157784111
+    second: ThanhGiongWalk_39
+  - first:
+      213: -6936525809875833832
+    second: ThanhGiongWalk_40
+  - first:
+      213: 1563788587326898053
+    second: ThanhGiongWalk_41
+  - first:
+      213: -2283007361568504752
+    second: ThanhGiongWalk_42
+  - first:
+      213: -5261838278538835772
+    second: ThanhGiongWalk_43
+  - first:
+      213: -3700509935057672818
+    second: ThanhGiongWalk_44
+  - first:
+      213: 3470356001752767222
+    second: ThanhGiongWalk_45
+  - first:
+      213: 8049356009903906314
+    second: ThanhGiongWalk_46
+  - first:
+      213: -2466060601633942036
+    second: ThanhGiongWalk_47
+  - first:
+      213: -7089365657975813578
+    second: ThanhGiongWalk_48
+  - first:
+      213: 3587040935951179848
+    second: ThanhGiongWalk_49
+  - first:
+      213: 693237752555237788
+    second: ThanhGiongWalk_50
+  - first:
+      213: -2353028214841461678
+    second: ThanhGiongWalk_51
+  - first:
+      213: -1968812659219662936
+    second: ThanhGiongWalk_52
+  - first:
+      213: -7356137791590333509
+    second: ThanhGiongWalk_53
+  - first:
+      213: -4943180638740931338
+    second: ThanhGiongWalk_54
+  - first:
+      213: 1887575822577734089
+    second: ThanhGiongWalk_55
+  - first:
+      213: -3484322990327714845
+    second: ThanhGiongWalk_56
+  - first:
+      213: 456553797607164352
+    second: ThanhGiongWalk_57
+  - first:
+      213: -7360697877492579649
+    second: ThanhGiongWalk_58
+  - first:
+      213: -9061704207460775624
+    second: ThanhGiongWalk_59
+  - first:
+      213: -2250020498465026691
+    second: ThanhGiongWalk_60
+  - first:
+      213: 7308297893148164384
+    second: ThanhGiongWalk_61
+  - first:
+      213: 5690518118336488880
+    second: ThanhGiongWalk_62
+  - first:
+      213: -6397689705366156367
+    second: ThanhGiongWalk_63
+  - first:
+      213: -1087531912290060347
+    second: ThanhGiongWalk_64
+  - first:
+      213: -8605268230252079145
+    second: ThanhGiongWalk_65
+  - first:
+      213: 1021241479657212594
+    second: ThanhGiongWalk_66
+  - first:
+      213: -5793079166870730072
+    second: ThanhGiongWalk_67
+  - first:
+      213: 848172569638775651
+    second: ThanhGiongWalk_68
+  - first:
+      213: -7973515921709155748
+    second: ThanhGiongWalk_69
+  - first:
+      213: 9016970077754832670
+    second: ThanhGiongWalk_70
+  - first:
+      213: -6556962530465141011
+    second: ThanhGiongWalk_71
+  - first:
+      213: 6628917785774166056
+    second: ThanhGiongWalk_72
+  - first:
+      213: -5169334573462341324
+    second: ThanhGiongWalk_73
+  - first:
+      213: 3834755939542535474
+    second: ThanhGiongWalk_74
+  - first:
+      213: 3212135360780474418
+    second: ThanhGiongWalk_75
+  - first:
+      213: -7018847073519361382
+    second: ThanhGiongWalk_76
+  - first:
+      213: -4733972079698917214
+    second: ThanhGiongWalk_77
+  - first:
+      213: -532837560563042262
+    second: ThanhGiongWalk_78
+  - first:
+      213: 1691614257929392831
+    second: ThanhGiongWalk_79
+  - first:
+      213: -6766321403856289875
+    second: ThanhGiongWalk_80
+  - first:
+      213: 2556634998104782072
+    second: ThanhGiongWalk_81
+  - first:
+      213: 6815916113136342326
+    second: ThanhGiongWalk_82
+  - first:
+      213: -5343945591014326341
+    second: ThanhGiongWalk_83
+  - first:
+      213: 7010971844161425084
+    second: ThanhGiongWalk_84
+  - first:
+      213: 7759394740481328188
+    second: ThanhGiongWalk_85
+  - first:
+      213: 3384642472383128681
+    second: ThanhGiongWalk_86
+  - first:
+      213: 7373989883175528006
+    second: ThanhGiongWalk_87
+  - first:
+      213: 6031442183237292149
+    second: ThanhGiongWalk_88
+  - first:
+      213: 7956743258497259111
+    second: ThanhGiongWalk_89
+  - first:
+      213: -4360533691716501382
+    second: ThanhGiongWalk_90
+  - first:
+      213: 8919484030640372214
+    second: ThanhGiongWalk_91
+  - first:
+      213: -484629937307306711
+    second: ThanhGiongWalk_92
+  - first:
+      213: 2097540000948761128
+    second: ThanhGiongWalk_93
+  - first:
+      213: 7564785229263066680
+    second: ThanhGiongWalk_94
+  - first:
+      213: -1160789060831512380
+    second: ThanhGiongWalk_95
+  - first:
+      213: -2873897960619789434
+    second: ThanhGiongWalk_96
+  - first:
+      213: -2883802972046780345
+    second: ThanhGiongWalk_97
+  - first:
+      213: 973866734681648674
+    second: ThanhGiongWalk_98
+  - first:
+      213: 5983256018869917481
+    second: ThanhGiongWalk_99
+  - first:
+      213: -8514885929699618272
+    second: ThanhGiongWalk_100
+  - first:
+      213: 6232871463540392568
+    second: ThanhGiongWalk_101
+  - first:
+      213: 623055197125753978
+    second: ThanhGiongWalk_102
+  - first:
+      213: 2337003738932425543
+    second: ThanhGiongWalk_103
+  - first:
+      213: -1900335027864410836
+    second: ThanhGiongWalk_104
+  - first:
+      213: 6034655991694020185
+    second: ThanhGiongWalk_105
+  - first:
+      213: -1738106765299354766
+    second: ThanhGiongWalk_106
+  - first:
+      213: -3732467672128458684
+    second: ThanhGiongWalk_107
+  - first:
+      213: -6370386960025806717
+    second: ThanhGiongWalk_108
+  - first:
+      213: 2856635595255896290
+    second: ThanhGiongWalk_109
+  - first:
+      213: 985988304390926332
+    second: ThanhGiongWalk_110
+  - first:
+      213: 7294611625850389387
+    second: ThanhGiongWalk_111
+  - first:
+      213: 3689952556394250307
+    second: ThanhGiongWalk_112
+  - first:
+      213: 7374190668391915576
+    second: ThanhGiongWalk_113
+  - first:
+      213: -2775804608547509948
+    second: ThanhGiongWalk_114
+  - first:
+      213: 2386934789976911382
+    second: ThanhGiongWalk_115
+  - first:
+      213: 7681153354916192242
+    second: ThanhGiongWalk_116
+  - first:
+      213: 6360257909891999546
+    second: ThanhGiongWalk_117
+  - first:
+      213: 1648843611521235813
+    second: ThanhGiongWalk_118
+  - first:
+      213: 1990707294023066015
+    second: ThanhGiongWalk_119
+  - first:
+      213: -3295078293885601935
+    second: ThanhGiongWalk_120
+  - first:
+      213: -3682726052297656207
+    second: ThanhGiongWalk_121
+  - first:
+      213: -6386882249114468455
+    second: ThanhGiongWalk_122
+  - first:
+      213: -375694633382548221
+    second: ThanhGiongWalk_123
+  - first:
+      213: 5458569534849701099
+    second: ThanhGiongWalk_124
+  - first:
+      213: -3472280703775142405
+    second: ThanhGiongWalk_125
+  - first:
+      213: -4988465506678940196
+    second: ThanhGiongWalk_126
+  - first:
+      213: 8024654847070758038
+    second: ThanhGiongWalk_127
+  - first:
+      213: -1547611883667112956
+    second: ThanhGiongWalk_128
+  - first:
+      213: -3039453038796004104
+    second: ThanhGiongWalk_129
+  - first:
+      213: -2352879423252252785
+    second: ThanhGiongWalk_130
+  - first:
+      213: 6361525459533180923
+    second: ThanhGiongWalk_131
+  - first:
+      213: -6032797873905176139
+    second: ThanhGiongWalk_132
+  - first:
+      213: -1205753164537957372
+    second: ThanhGiongWalk_133
+  - first:
+      213: -5932067603192066972
+    second: ThanhGiongWalk_134
+  - first:
+      213: -516824092998731261
+    second: ThanhGiongWalk_135
+  - first:
+      213: 5145792194977197218
+    second: ThanhGiongWalk_136
+  - first:
+      213: 1851285028146589747
+    second: ThanhGiongWalk_137
+  - first:
+      213: -290346484333812695
+    second: ThanhGiongWalk_138
+  - first:
+      213: -2584867239147515490
+    second: ThanhGiongWalk_139
+  - first:
+      213: -7394844685142439067
+    second: ThanhGiongWalk_140
+  - first:
+      213: 1564421419019874902
+    second: ThanhGiongWalk_141
+  - first:
+      213: 4882443897876174467
+    second: ThanhGiongWalk_142
+  - first:
+      213: 4362336504484090114
+    second: ThanhGiongWalk_143
+  - first:
+      213: 8607303561708910332
+    second: ThanhGiongWalk_144
+  - first:
+      213: -2668826805168457261
+    second: ThanhGiongWalk_145
+  - first:
+      213: 7271892575373805451
+    second: ThanhGiongWalk_146
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ThanhGiongWalk_0
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 883
+        width: 49
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dd8bfc8fb11e32c0800000000000000
+      internalID: -4450099867393749549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_1
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 883
+        width: 50
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6f1555c61595c450800000000000000
+      internalID: 6108452394630455149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_2
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 883
+        width: 50
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5709ec47a5b53820800000000000000
+      internalID: 2897421665437288282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_3
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 883
+        width: 50
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4448ccf4f7f784f10800000000000000
+      internalID: 2254191798275310660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_4
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 884
+        width: 50
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c500c5be1ec52cf0800000000000000
+      internalID: -277589170719816247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_5
+      rect:
+        serializedVersion: 2
+        x: 503
+        y: 884
+        width: 50
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91eb9da23ebd3fef0800000000000000
+      internalID: -75475000012194279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_6
+      rect:
+        serializedVersion: 2
+        x: 599
+        y: 884
+        width: 50
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88cfaea5dc2d77590800000000000000
+      internalID: -7676435260394242936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_7
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 883
+        width: 50
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92b82566ff02eca50800000000000000
+      internalID: 6543203589921344297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_8
+      rect:
+        serializedVersion: 2
+        x: 791
+        y: 883
+        width: 49
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17089a1001306aaa0800000000000000
+      internalID: -6150224873845587855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_9
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 883
+        width: 50
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4061429b6d2ff5a0800000000000000
+      internalID: -6485414998351716273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_10
+      rect:
+        serializedVersion: 2
+        x: 982
+        y: 883
+        width: 50
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef81731fb9fd54920800000000000000
+      internalID: 2974028989807925502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_11
+      rect:
+        serializedVersion: 2
+        x: 1078
+        y: 883
+        width: 50
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f37315d249bb2bd0800000000000000
+      internalID: -2653823858710973456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_12
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 884
+        width: 50
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2f0713e991950070800000000000000
+      internalID: 8072017997257445164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_13
+      rect:
+        serializedVersion: 2
+        x: 1270
+        y: 884
+        width: 50
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dcdcd5583bb4e960800000000000000
+      internalID: 7630429519305563348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_14
+      rect:
+        serializedVersion: 2
+        x: 1366
+        y: 884
+        width: 50
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac9425eebbb1eb730800000000000000
+      internalID: 4016678411632265674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_15
+      rect:
+        serializedVersion: 2
+        x: 1462
+        y: 883
+        width: 50
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90c25c19223f85740800000000000000
+      internalID: 5141126304443477001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_16
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 786
+        width: 51
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b364e9d2fd7048480800000000000000
+      internalID: -8897978308652808645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_17
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 786
+        width: 51
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38cc290d5aa034ea0800000000000000
+      internalID: -5889852180385313661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_18
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 786
+        width: 51
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5ca3c25228c69760800000000000000
+      internalID: 7464373482156174429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_19
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 786
+        width: 51
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96576b3f053e7d5a0800000000000000
+      internalID: -6496474000632941207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_20
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 786
+        width: 51
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c1b1a09d17746430800000000000000
+      internalID: 3775273356507591109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_21
+      rect:
+        serializedVersion: 2
+        x: 501
+        y: 786
+        width: 51
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03f70ccf21665a510800000000000000
+      internalID: 1559765077689663280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_22
+      rect:
+        serializedVersion: 2
+        x: 597
+        y: 786
+        width: 51
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d3318895fef20f40800000000000000
+      internalID: 5693393209728775123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_23
+      rect:
+        serializedVersion: 2
+        x: 693
+        y: 786
+        width: 51
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d450775f3ad042f70800000000000000
+      internalID: 9161462539827479885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_24
+      rect:
+        serializedVersion: 2
+        x: 789
+        y: 786
+        width: 51
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bb1aac314677c9b0800000000000000
+      internalID: -5059945633764729931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_25
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 786
+        width: 52
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1d0fc11ee8e2b3e0800000000000000
+      internalID: -2039311572046770913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_26
+      rect:
+        serializedVersion: 2
+        x: 980
+        y: 787
+        width: 52
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afee58a680f5009f0800000000000000
+      internalID: -504298668513956102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_27
+      rect:
+        serializedVersion: 2
+        x: 1076
+        y: 787
+        width: 52
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae3bee9554a5da620800000000000000
+      internalID: 2786982998320264170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_28
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 787
+        width: 52
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc9a43ebb3629dd00800000000000000
+      internalID: 997870830475323855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_29
+      rect:
+        serializedVersion: 2
+        x: 1268
+        y: 787
+        width: 52
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4fc0cbcc0b2ea750800000000000000
+      internalID: 6318034661205397327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_30
+      rect:
+        serializedVersion: 2
+        x: 1364
+        y: 787
+        width: 52
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf3a4ee66ae9baae0800000000000000
+      internalID: -1536960410154654724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_31
+      rect:
+        serializedVersion: 2
+        x: 1460
+        y: 787
+        width: 52
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b8298fb413f3e0a0800000000000000
+      internalID: -6853366937489430348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_32
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 692
+        width: 48
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3169a3af18b6c8b90800000000000000
+      internalID: -7238292295098132973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_33
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 692
+        width: 49
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eacf7852283963c70800000000000000
+      internalID: 8950503496630140078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_34
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 692
+        width: 49
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25b6667ea444a50b0800000000000000
+      internalID: -5739199686629758126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_35
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 692
+        width: 49
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c4cb7865165f64d0800000000000000
+      internalID: -3139195765306702647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_36
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 693
+        width: 49
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07659056c8025e370800000000000000
+      internalID: 8351116871391073904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_37
+      rect:
+        serializedVersion: 2
+        x: 503
+        y: 693
+        width: 49
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc33326d898763a60800000000000000
+      internalID: 7653437214585729997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_38
+      rect:
+        serializedVersion: 2
+        x: 599
+        y: 692
+        width: 49
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9170d7379ea5e1140800000000000000
+      internalID: 4692287820478088985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_39
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 691
+        width: 49
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2e84ecb3bd75bb50800000000000000
+      internalID: 6608326239157784111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_40
+      rect:
+        serializedVersion: 2
+        x: 791
+        y: 691
+        width: 48
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81ca507f6828cbf90800000000000000
+      internalID: -6936525809875833832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_41
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 691
+        width: 49
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58ffd635f61b3b510800000000000000
+      internalID: 1563788587326898053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_42
+      rect:
+        serializedVersion: 2
+        x: 982
+        y: 691
+        width: 49
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0548b1a86e02150e0800000000000000
+      internalID: -2283007361568504752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_43
+      rect:
+        serializedVersion: 2
+        x: 1078
+        y: 691
+        width: 49
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c8c32ec6f13af6b0800000000000000
+      internalID: -5261838278538835772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_44
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 692
+        width: 49
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e856519f1d525acc0800000000000000
+      internalID: -3700509935057672818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_45
+      rect:
+        serializedVersion: 2
+        x: 1270
+        y: 692
+        width: 49
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fa5e98956e292030800000000000000
+      internalID: 3470356001752767222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_46
+      rect:
+        serializedVersion: 2
+        x: 1366
+        y: 692
+        width: 49
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0e5af8c4ae05bf60800000000000000
+      internalID: 8049356009903906314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_47
+      rect:
+        serializedVersion: 2
+        x: 1462
+        y: 692
+        width: 49
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce5d505d2fac6cdd0800000000000000
+      internalID: -2466060601633942036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_48
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 595
+        width: 49
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63a8f71ce738d9d90800000000000000
+      internalID: -7089365657975813578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_49
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 595
+        width: 50
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 840a72ee9bab7c130800000000000000
+      internalID: 3587040935951179848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_50
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 596
+        width: 50
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c91f1f12010ee9900800000000000000
+      internalID: 693237752555237788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_51
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 596
+        width: 50
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25437e33e4d585fd0800000000000000
+      internalID: -2353028214841461678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_52
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 597
+        width: 50
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a77be1515f5da4e0800000000000000
+      internalID: -1968812659219662936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_53
+      rect:
+        serializedVersion: 2
+        x: 503
+        y: 597
+        width: 50
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb38e6d27afb9e990800000000000000
+      internalID: -7356137791590333509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_54
+      rect:
+        serializedVersion: 2
+        x: 599
+        y: 598
+        width: 50
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fc124f266b466bb0800000000000000
+      internalID: -4943180638740931338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_55
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 596
+        width: 50
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c19c57b534023a10800000000000000
+      internalID: 1887575822577734089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_56
+      rect:
+        serializedVersion: 2
+        x: 791
+        y: 595
+        width: 49
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3eb2ac673b235afc0800000000000000
+      internalID: -3484322990327714845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_57
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 595
+        width: 50
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c90b3f8241065600800000000000000
+      internalID: 456553797607164352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_58
+      rect:
+        serializedVersion: 2
+        x: 982
+        y: 596
+        width: 50
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb24511774c89d990800000000000000
+      internalID: -7360697877492579649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_59
+      rect:
+        serializedVersion: 2
+        x: 1078
+        y: 596
+        width: 50
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83943a6c80c5e3280800000000000000
+      internalID: -9061704207460775624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_60
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 597
+        width: 50
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7d05ab174256c0e0800000000000000
+      internalID: -2250020498465026691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_61
+      rect:
+        serializedVersion: 2
+        x: 1270
+        y: 597
+        width: 50
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02105d9763a4c6560800000000000000
+      internalID: 7308297893148164384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_62
+      rect:
+        serializedVersion: 2
+        x: 1366
+        y: 598
+        width: 50
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b5ee573418c8fe40800000000000000
+      internalID: 5690518118336488880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_63
+      rect:
+        serializedVersion: 2
+        x: 1462
+        y: 596
+        width: 50
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bb0a700c17d637a0800000000000000
+      internalID: -6397689705366156367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_64
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 498
+        width: 52
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c7bc0edc7f48e0f0800000000000000
+      internalID: -1087531912290060347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_65
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 498
+        width: 51
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d7ded22322f39880800000000000000
+      internalID: -8605268230252079145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_66
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 498
+        width: 52
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2baccd807bd2c2e00800000000000000
+      internalID: 1021241479657212594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_67
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 498
+        width: 52
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8aa44f6d039da9fa0800000000000000
+      internalID: -5793079166870730072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_68
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 498
+        width: 52
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36bac81557055cb00800000000000000
+      internalID: 848172569638775651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_69
+      rect:
+        serializedVersion: 2
+        x: 501
+        y: 498
+        width: 52
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5aba93c381685190800000000000000
+      internalID: -7973515921709155748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_70
+      rect:
+        serializedVersion: 2
+        x: 597
+        y: 498
+        width: 52
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1737e20386b22d70800000000000000
+      internalID: 9016970077754832670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_71
+      rect:
+        serializedVersion: 2
+        x: 693
+        y: 498
+        width: 54
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dee241e915df005a0800000000000000
+      internalID: -6556962530465141011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_72
+      rect:
+        serializedVersion: 2
+        x: 789
+        y: 498
+        width: 55
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 820965aca95aefb50800000000000000
+      internalID: 6628917785774166056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_73
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 498
+        width: 53
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 439b1aff795d248b0800000000000000
+      internalID: -5169334573462341324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_74
+      rect:
+        serializedVersion: 2
+        x: 980
+        y: 499
+        width: 51
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23d80c8a53ac73530800000000000000
+      internalID: 3834755939542535474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_75
+      rect:
+        serializedVersion: 2
+        x: 1076
+        y: 499
+        width: 51
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2389acd871cc39c20800000000000000
+      internalID: 3212135360780474418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_76
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 499
+        width: 51
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a92a61a26cb089e90800000000000000
+      internalID: -7018847073519361382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_77
+      rect:
+        serializedVersion: 2
+        x: 1268
+        y: 499
+        width: 51
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a8cde4a97d8d4eb0800000000000000
+      internalID: -4733972079698917214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_78
+      rect:
+        serializedVersion: 2
+        x: 1364
+        y: 499
+        width: 51
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2877afcf0bfa98f0800000000000000
+      internalID: -532837560563042262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_79
+      rect:
+        serializedVersion: 2
+        x: 1460
+        y: 499
+        width: 52
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb21edc7432d97710800000000000000
+      internalID: 1691614257929392831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_80
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 404
+        width: 48
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daff50f58823912a0800000000000000
+      internalID: -6766321403856289875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_81
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 404
+        width: 49
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f4fd523cfdfa7320800000000000000
+      internalID: 2556634998104782072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_82
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 405
+        width: 49
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6355a56b79ff69e50800000000000000
+      internalID: 6815916113136342326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_83
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 405
+        width: 49
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbf73946ccd76d5b0800000000000000
+      internalID: -5343945591014326341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_84
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 406
+        width: 49
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbec18d1fb9fb4160800000000000000
+      internalID: 7010971844161425084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_85
+      rect:
+        serializedVersion: 2
+        x: 503
+        y: 406
+        width: 49
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c348c6ac768eeab60800000000000000
+      internalID: 7759394740481328188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_86
+      rect:
+        serializedVersion: 2
+        x: 599
+        y: 406
+        width: 49
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 964a812656aa8fe20800000000000000
+      internalID: 3384642472383128681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_87
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 404
+        width: 49
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 646600ccabca55660800000000000000
+      internalID: 7373989883175528006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_88
+      rect:
+        serializedVersion: 2
+        x: 791
+        y: 403
+        width: 48
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5705a2fa5bcf3b350800000000000000
+      internalID: 6031442183237292149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_89
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 403
+        width: 49
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76696b346d70c6e60800000000000000
+      internalID: 7956743258497259111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_90
+      rect:
+        serializedVersion: 2
+        x: 982
+        y: 404
+        width: 49
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a708d12e5b54c73c0800000000000000
+      internalID: -4360533691716501382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_91
+      rect:
+        serializedVersion: 2
+        x: 1078
+        y: 404
+        width: 49
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f9b61ae77f58cb70800000000000000
+      internalID: 8919484030640372214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_92
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 405
+        width: 49
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9253743c3af3649f0800000000000000
+      internalID: -484629937307306711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_93
+      rect:
+        serializedVersion: 2
+        x: 1270
+        y: 405
+        width: 49
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82239b28485fb1d10800000000000000
+      internalID: 2097540000948761128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_94
+      rect:
+        serializedVersion: 2
+        x: 1366
+        y: 406
+        width: 49
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 836d85806148bf860800000000000000
+      internalID: 7564785229263066680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_95
+      rect:
+        serializedVersion: 2
+        x: 1462
+        y: 405
+        width: 49
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c87af1df7c04efe0800000000000000
+      internalID: -1160789060831512380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_96
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 307
+        width: 49
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 683b988080ddd18d0800000000000000
+      internalID: -2873897960619789434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_97
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 307
+        width: 50
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7489fe8d97caaf7d0800000000000000
+      internalID: -2883802972046780345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_98
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 308
+        width: 50
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22ee44ba2aed38d00800000000000000
+      internalID: 973866734681648674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_99
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 309
+        width: 50
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92795f406abc80350800000000000000
+      internalID: 5983256018869917481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_100
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 310
+        width: 50
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02258495c5c05d980800000000000000
+      internalID: -8514885929699618272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_101
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 311
+        width: 50
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8728efaa29b9f7650800000000000000
+      internalID: 6232871463540392568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_102
+      rect:
+        serializedVersion: 2
+        x: 599
+        y: 311
+        width: 50
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7c3424966985a800800000000000000
+      internalID: 623055197125753978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_103
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 309
+        width: 50
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 743b3d1c484be6020800000000000000
+      internalID: 2337003738932425543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_104
+      rect:
+        serializedVersion: 2
+        x: 791
+        y: 307
+        width: 49
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c25e8ed4c57a0a5e0800000000000000
+      internalID: -1900335027864410836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_105
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 307
+        width: 50
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95eca96c6a76fb350800000000000000
+      internalID: 6034655991694020185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_106
+      rect:
+        serializedVersion: 2
+        x: 982
+        y: 308
+        width: 50
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 273f0a81b1101e7e0800000000000000
+      internalID: -1738106765299354766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_107
+      rect:
+        serializedVersion: 2
+        x: 1077
+        y: 309
+        width: 50
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 440772b7d6c933cc0800000000000000
+      internalID: -3732467672128458684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_108
+      rect:
+        serializedVersion: 2
+        x: 1173
+        y: 310
+        width: 50
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38891e5cfc6d797a0800000000000000
+      internalID: -6370386960025806717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_109
+      rect:
+        serializedVersion: 2
+        x: 1269
+        y: 311
+        width: 50
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e8d6f350fec4a720800000000000000
+      internalID: 2856635595255896290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_110
+      rect:
+        serializedVersion: 2
+        x: 1366
+        y: 311
+        width: 50
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cff29eb832feead00800000000000000
+      internalID: 985988304390926332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_111
+      rect:
+        serializedVersion: 2
+        x: 1462
+        y: 309
+        width: 50
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b834f3d00aaab3560800000000000000
+      internalID: 7294611625850389387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_112
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 210
+        width: 57
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3408ce1cc48553330800000000000000
+      internalID: 3689952556394250307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_113
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 210
+        width: 54
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 830208fb753665660800000000000000
+      internalID: 7374190668391915576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_114
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 210
+        width: 52
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44922a55a6c5a79d0800000000000000
+      internalID: -2775804608547509948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_115
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 210
+        width: 51
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61e68928b88102120800000000000000
+      internalID: 2386934789976911382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_116
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 210
+        width: 51
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ff5411a740f89a60800000000000000
+      internalID: 7681153354916192242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_117
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 210
+        width: 51
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a372bf6fedc244850800000000000000
+      internalID: 6360257909891999546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_118
+      rect:
+        serializedVersion: 2
+        x: 597
+        y: 210
+        width: 55
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56b35ea578ed1e610800000000000000
+      internalID: 1648843611521235813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_119
+      rect:
+        serializedVersion: 2
+        x: 693
+        y: 210
+        width: 59
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9126089cb960ab10800000000000000
+      internalID: 1990707294023066015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_120
+      rect:
+        serializedVersion: 2
+        x: 789
+        y: 210
+        width: 60
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17739d1ffb78542d0800000000000000
+      internalID: -3295078293885601935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_121
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 211
+        width: 57
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 178b8b7da2454ecc0800000000000000
+      internalID: -3682726052297656207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_122
+      rect:
+        serializedVersion: 2
+        x: 980
+        y: 211
+        width: 53
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99fb84ffe6c3d57a0800000000000000
+      internalID: -6386882249114468455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_123
+      rect:
+        serializedVersion: 2
+        x: 1075
+        y: 211
+        width: 52
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30d6631b8b349caf0800000000000000
+      internalID: -375694633382548221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_124
+      rect:
+        serializedVersion: 2
+        x: 1171
+        y: 211
+        width: 52
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be45c7a321cb0cb40800000000000000
+      internalID: 5458569534849701099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_125
+      rect:
+        serializedVersion: 2
+        x: 1267
+        y: 211
+        width: 52
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfd0a0bc81bffcfc0800000000000000
+      internalID: -3472280703775142405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_126
+      rect:
+        serializedVersion: 2
+        x: 1364
+        y: 211
+        width: 53
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdddc1c3d0965cab0800000000000000
+      internalID: -4988465506678940196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_127
+      rect:
+        serializedVersion: 2
+        x: 1460
+        y: 211
+        width: 57
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 694e4c4211d4d5f60800000000000000
+      internalID: 8024654847070758038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_128
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 116
+        width: 48
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40c39dff037c58ae0800000000000000
+      internalID: -1547611883667112956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_129
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 116
+        width: 49
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f4251f9091b1d5d0800000000000000
+      internalID: -3039453038796004104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_130
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 117
+        width: 49
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8739b171a4e85fd0800000000000000
+      internalID: -2352879423252252785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_131
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 118
+        width: 49
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bff241d53bda84850800000000000000
+      internalID: 6361525459533180923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_132
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 119
+        width: 49
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b1762cfb42374ca0800000000000000
+      internalID: -6032797873905176139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_133
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 120
+        width: 49
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40479ec92ed444fe0800000000000000
+      internalID: -1205753164537957372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_134
+      rect:
+        serializedVersion: 2
+        x: 599
+        y: 119
+        width: 49
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46c4220c1ff0dada0800000000000000
+      internalID: -5932067603192066972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_135
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 117
+        width: 49
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30a7275c93fd3d8f0800000000000000
+      internalID: -516824092998731261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_136
+      rect:
+        serializedVersion: 2
+        x: 791
+        y: 115
+        width: 48
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ace79ddcb6896740800000000000000
+      internalID: 5145792194977197218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_137
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 115
+        width: 49
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3303da0bce511b910800000000000000
+      internalID: 1851285028146589747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_138
+      rect:
+        serializedVersion: 2
+        x: 982
+        y: 116
+        width: 49
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 924ef7b296b78fbf0800000000000000
+      internalID: -290346484333812695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_139
+      rect:
+        serializedVersion: 2
+        x: 1077
+        y: 117
+        width: 49
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e915113f0f4b02cd0800000000000000
+      internalID: -2584867239147515490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_140
+      rect:
+        serializedVersion: 2
+        x: 1173
+        y: 118
+        width: 49
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56b46ec30fb306990800000000000000
+      internalID: -7394844685142439067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_141
+      rect:
+        serializedVersion: 2
+        x: 1269
+        y: 119
+        width: 49
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65231bfedf0f5b510800000000000000
+      internalID: 1564421419019874902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_142
+      rect:
+        serializedVersion: 2
+        x: 1366
+        y: 120
+        width: 49
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 386dea85bdce1c340800000000000000
+      internalID: 4882443897876174467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_143
+      rect:
+        serializedVersion: 2
+        x: 1462
+        y: 118
+        width: 49
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2015e7c20f12a8c30800000000000000
+      internalID: 4362336504484090114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_144
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 19
+        width: 49
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf63d956cf8437770800000000000000
+      internalID: 8607303561708910332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_145
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 18
+        width: 51
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d9b4e6292c66fad0800000000000000
+      internalID: -2668826805168457261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThanhGiongWalk_146
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 19
+        width: 48
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b87c4f7e4c3fae460800000000000000
+      internalID: 7271892575373805451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ThanhGiongWalk_0: -4450099867393749549
+      ThanhGiongWalk_1: 6108452394630455149
+      ThanhGiongWalk_10: 2974028989807925502
+      ThanhGiongWalk_100: -8514885929699618272
+      ThanhGiongWalk_101: 6232871463540392568
+      ThanhGiongWalk_102: 623055197125753978
+      ThanhGiongWalk_103: 2337003738932425543
+      ThanhGiongWalk_104: -1900335027864410836
+      ThanhGiongWalk_105: 6034655991694020185
+      ThanhGiongWalk_106: -1738106765299354766
+      ThanhGiongWalk_107: -3732467672128458684
+      ThanhGiongWalk_108: -6370386960025806717
+      ThanhGiongWalk_109: 2856635595255896290
+      ThanhGiongWalk_11: -2653823858710973456
+      ThanhGiongWalk_110: 985988304390926332
+      ThanhGiongWalk_111: 7294611625850389387
+      ThanhGiongWalk_112: 3689952556394250307
+      ThanhGiongWalk_113: 7374190668391915576
+      ThanhGiongWalk_114: -2775804608547509948
+      ThanhGiongWalk_115: 2386934789976911382
+      ThanhGiongWalk_116: 7681153354916192242
+      ThanhGiongWalk_117: 6360257909891999546
+      ThanhGiongWalk_118: 1648843611521235813
+      ThanhGiongWalk_119: 1990707294023066015
+      ThanhGiongWalk_12: 8072017997257445164
+      ThanhGiongWalk_120: -3295078293885601935
+      ThanhGiongWalk_121: -3682726052297656207
+      ThanhGiongWalk_122: -6386882249114468455
+      ThanhGiongWalk_123: -375694633382548221
+      ThanhGiongWalk_124: 5458569534849701099
+      ThanhGiongWalk_125: -3472280703775142405
+      ThanhGiongWalk_126: -4988465506678940196
+      ThanhGiongWalk_127: 8024654847070758038
+      ThanhGiongWalk_128: -1547611883667112956
+      ThanhGiongWalk_129: -3039453038796004104
+      ThanhGiongWalk_13: 7630429519305563348
+      ThanhGiongWalk_130: -2352879423252252785
+      ThanhGiongWalk_131: 6361525459533180923
+      ThanhGiongWalk_132: -6032797873905176139
+      ThanhGiongWalk_133: -1205753164537957372
+      ThanhGiongWalk_134: -5932067603192066972
+      ThanhGiongWalk_135: -516824092998731261
+      ThanhGiongWalk_136: 5145792194977197218
+      ThanhGiongWalk_137: 1851285028146589747
+      ThanhGiongWalk_138: -290346484333812695
+      ThanhGiongWalk_139: -2584867239147515490
+      ThanhGiongWalk_14: 4016678411632265674
+      ThanhGiongWalk_140: -7394844685142439067
+      ThanhGiongWalk_141: 1564421419019874902
+      ThanhGiongWalk_142: 4882443897876174467
+      ThanhGiongWalk_143: 4362336504484090114
+      ThanhGiongWalk_144: 8607303561708910332
+      ThanhGiongWalk_145: -2668826805168457261
+      ThanhGiongWalk_146: 7271892575373805451
+      ThanhGiongWalk_15: 5141126304443477001
+      ThanhGiongWalk_16: -8897978308652808645
+      ThanhGiongWalk_17: -5889852180385313661
+      ThanhGiongWalk_18: 7464373482156174429
+      ThanhGiongWalk_19: -6496474000632941207
+      ThanhGiongWalk_2: 2897421665437288282
+      ThanhGiongWalk_20: 3775273356507591109
+      ThanhGiongWalk_21: 1559765077689663280
+      ThanhGiongWalk_22: 5693393209728775123
+      ThanhGiongWalk_23: 9161462539827479885
+      ThanhGiongWalk_24: -5059945633764729931
+      ThanhGiongWalk_25: -2039311572046770913
+      ThanhGiongWalk_26: -504298668513956102
+      ThanhGiongWalk_27: 2786982998320264170
+      ThanhGiongWalk_28: 997870830475323855
+      ThanhGiongWalk_29: 6318034661205397327
+      ThanhGiongWalk_3: 2254191798275310660
+      ThanhGiongWalk_30: -1536960410154654724
+      ThanhGiongWalk_31: -6853366937489430348
+      ThanhGiongWalk_32: -7238292295098132973
+      ThanhGiongWalk_33: 8950503496630140078
+      ThanhGiongWalk_34: -5739199686629758126
+      ThanhGiongWalk_35: -3139195765306702647
+      ThanhGiongWalk_36: 8351116871391073904
+      ThanhGiongWalk_37: 7653437214585729997
+      ThanhGiongWalk_38: 4692287820478088985
+      ThanhGiongWalk_39: 6608326239157784111
+      ThanhGiongWalk_4: -277589170719816247
+      ThanhGiongWalk_40: -6936525809875833832
+      ThanhGiongWalk_41: 1563788587326898053
+      ThanhGiongWalk_42: -2283007361568504752
+      ThanhGiongWalk_43: -5261838278538835772
+      ThanhGiongWalk_44: -3700509935057672818
+      ThanhGiongWalk_45: 3470356001752767222
+      ThanhGiongWalk_46: 8049356009903906314
+      ThanhGiongWalk_47: -2466060601633942036
+      ThanhGiongWalk_48: -7089365657975813578
+      ThanhGiongWalk_49: 3587040935951179848
+      ThanhGiongWalk_5: -75475000012194279
+      ThanhGiongWalk_50: 693237752555237788
+      ThanhGiongWalk_51: -2353028214841461678
+      ThanhGiongWalk_52: -1968812659219662936
+      ThanhGiongWalk_53: -7356137791590333509
+      ThanhGiongWalk_54: -4943180638740931338
+      ThanhGiongWalk_55: 1887575822577734089
+      ThanhGiongWalk_56: -3484322990327714845
+      ThanhGiongWalk_57: 456553797607164352
+      ThanhGiongWalk_58: -7360697877492579649
+      ThanhGiongWalk_59: -9061704207460775624
+      ThanhGiongWalk_6: -7676435260394242936
+      ThanhGiongWalk_60: -2250020498465026691
+      ThanhGiongWalk_61: 7308297893148164384
+      ThanhGiongWalk_62: 5690518118336488880
+      ThanhGiongWalk_63: -6397689705366156367
+      ThanhGiongWalk_64: -1087531912290060347
+      ThanhGiongWalk_65: -8605268230252079145
+      ThanhGiongWalk_66: 1021241479657212594
+      ThanhGiongWalk_67: -5793079166870730072
+      ThanhGiongWalk_68: 848172569638775651
+      ThanhGiongWalk_69: -7973515921709155748
+      ThanhGiongWalk_7: 6543203589921344297
+      ThanhGiongWalk_70: 9016970077754832670
+      ThanhGiongWalk_71: -6556962530465141011
+      ThanhGiongWalk_72: 6628917785774166056
+      ThanhGiongWalk_73: -5169334573462341324
+      ThanhGiongWalk_74: 3834755939542535474
+      ThanhGiongWalk_75: 3212135360780474418
+      ThanhGiongWalk_76: -7018847073519361382
+      ThanhGiongWalk_77: -4733972079698917214
+      ThanhGiongWalk_78: -532837560563042262
+      ThanhGiongWalk_79: 1691614257929392831
+      ThanhGiongWalk_8: -6150224873845587855
+      ThanhGiongWalk_80: -6766321403856289875
+      ThanhGiongWalk_81: 2556634998104782072
+      ThanhGiongWalk_82: 6815916113136342326
+      ThanhGiongWalk_83: -5343945591014326341
+      ThanhGiongWalk_84: 7010971844161425084
+      ThanhGiongWalk_85: 7759394740481328188
+      ThanhGiongWalk_86: 3384642472383128681
+      ThanhGiongWalk_87: 7373989883175528006
+      ThanhGiongWalk_88: 6031442183237292149
+      ThanhGiongWalk_89: 7956743258497259111
+      ThanhGiongWalk_9: -6485414998351716273
+      ThanhGiongWalk_90: -4360533691716501382
+      ThanhGiongWalk_91: 8919484030640372214
+      ThanhGiongWalk_92: -484629937307306711
+      ThanhGiongWalk_93: 2097540000948761128
+      ThanhGiongWalk_94: 7564785229263066680
+      ThanhGiongWalk_95: -1160789060831512380
+      ThanhGiongWalk_96: -2873897960619789434
+      ThanhGiongWalk_97: -2883802972046780345
+      ThanhGiongWalk_98: 973866734681648674
+      ThanhGiongWalk_99: 5983256018869917481
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

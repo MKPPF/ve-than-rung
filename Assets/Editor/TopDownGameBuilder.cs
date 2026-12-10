@@ -49,8 +49,10 @@ namespace TopDownGame.EditorTools
             CharacterArtRoot + "/PlayerV10Horizontal";
         private const string PropsArtRoot = Root + "/Art/Generated/Props";
         private const string SkillIconArtRoot = Root + "/Art/Generated/SkillIcons";
+        private const string SkillHudAtlasPath = SkillIconArtRoot + "/SkillIconsPaintedV4.png";
         private const string EnvironmentArtRoot = Root + "/Art/Generated/Environment";
         private const string EquipmentIconArtRoot = Root + "/Art/Generated/EquipmentIcons";
+        private const string SpiritAtlasPath = EquipmentIconArtRoot + "/ElementalSpiritAtlas.png";
         private const string EquipmentUIArtRoot = Root + "/Art/Generated/UI";
         private const string LobbyArtRoot = Root + "/Art/Generated/Lobby";
         private const string RestoredLobbyArt = LobbyArtRoot + "/WoodlandWaystation_RestoredV1.png";
@@ -252,6 +254,7 @@ namespace TopDownGame.EditorTools
             EnsureFolders();
             PrepareVietnameseFont();
             PrepareGeneratedArt();
+            CreateRegionalAudio();
             SkillData[] skills = CreateSkills();
             EquipmentData[] equipment = CreateEquipmentCatalog();
             EnemyData slime = CreateEnemy("Slime", EnemyArchetype.Slime, 90f, 8f, 2f, 1.2f, 1.1f, 3, new Color(0.25f, 0.9f, 0.35f));
@@ -269,11 +272,13 @@ namespace TopDownGame.EditorTools
             Set(voidReaver, "displayName", "Đao Phủ Hư Không");
             EnemyData riftMage = CreateEnemy("RiftMage",
                 EnemyArchetype.Mage, 245f, 24f, 2.05f, 5.2f,
-                7.5f, 18, new Color(0.62f, 0.18f, 1f), 9f);
+                7.5f, 18, new Color(0.62f, 0.18f, 1f), 9f,
+                EnemySignatureSkill.RiftSeal);
             Set(riftMage, "displayName", "Pháp Sư Khe Nứt");
             EnemyData obsidianGolem = CreateEnemy("ObsidianGolem",
                 EnemyArchetype.Tank, 680f, 34f, 1.25f, 2.2f,
-                1.7f, 32, new Color(0.28f, 0.12f, 0.42f), 34f);
+                1.7f, 32, new Color(0.28f, 0.12f, 0.42f), 34f,
+                EnemySignatureSkill.ObsidianFault);
             Set(obsidianGolem, "displayName", "Vệ Binh Hắc Diện");
             EnemyData boss = CreateEnemy("Forest Guardian", EnemyArchetype.Boss, 1200f, 35f, 1.1f, 5f, 2.3f, 100, new Color(0.7f, 0.15f, 0.2f));
 
@@ -295,11 +300,11 @@ namespace TopDownGame.EditorTools
                 voidReaver, typeof(VoidReaverEnemy),
                 new Color(0.56f, 0.18f, 1f));
             GameObject riftMagePrefab = CreateEnemyPrefab("RiftMage",
-                riftMage, typeof(MageEnemy), new Color(0.62f, 0.28f, 1f),
+                riftMage, typeof(MageEnemy), new Color(0.72f, 0.5f, 1f),
                 "Mage", true);
             GameObject obsidianGolemPrefab = CreateEnemyPrefab("ObsidianGolem",
                 obsidianGolem, typeof(TankEnemy),
-                new Color(0.42f, 0.2f, 0.62f), "Tank", true);
+                new Color(0.72f, 0.55f, 0.87f), "Tank", true);
             GameObject bossPrefab = CreateEnemyPrefab("ForestGuardian", boss, typeof(ForestGuardianBoss), new Color(0.7f, 0.15f, 0.2f));
 
             MapData map01 = CreateMap("Map01", "Đầm Lầy Dịch Xanh",
@@ -320,6 +325,7 @@ namespace TopDownGame.EditorTools
                 riftMagePrefab, skills, forestRelic, "Lobby",
                 obsidianGolemPrefab, 3);
             CreateLobbyScene(skills, equipment);
+            CreateOnlineArenaScene();
             CreateMainMenu();
 
             EditorBuildSettings.scenes = new[]
@@ -331,7 +337,8 @@ namespace TopDownGame.EditorTools
                 new EditorBuildSettingsScene(SceneRoot + "/Map03.unity", true),
                 new EditorBuildSettingsScene(SceneRoot + "/BossMap01.unity", true),
                 new EditorBuildSettingsScene(SceneRoot + "/CaveMap01.unity", true),
-                new EditorBuildSettingsScene(SceneRoot + "/RiftMap01.unity", true)
+                new EditorBuildSettingsScene(SceneRoot + "/RiftMap01.unity", true),
+                new EditorBuildSettingsScene(SceneRoot + "/DuelArena.unity", true)
             };
 
             AssetDatabase.SaveAssets();
@@ -638,7 +645,7 @@ namespace TopDownGame.EditorTools
                     id==SkillId.Healing || id==SkillId.Shield || id==SkillId.VoidPulse ? 4 : 2);
             }
             Set(asset,"presentation",visual);
-            Set(asset,"icon",CreatePaintedAtlas(SkillIconArtRoot+"/SkillIconsPaintedV4.png","SkillIconV4",3,3,false)[(int)id]);
+            Set(asset,"icon",CreatePaintedAtlas(SkillHudAtlasPath,"SkillIconV4",3,3,false)[(int)id]);
             return asset;
         }
 
@@ -651,14 +658,22 @@ namespace TopDownGame.EditorTools
                 importer.filterMode=FilterMode.Bilinear;importer.wrapMode=TextureWrapMode.Clamp;importer.SaveAndReimport();
             }
             var texture=AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+            if (texture == null)
+                throw new InvalidOperationException("The atlas must import as a 2D texture: " + path);
             float width=texture.width/(float)columns,height=texture.height/(float)rows;
             var frames=new Sprite[columns*rows];
+            float actorGroundOffset = actor ? PlayerActorGroundOffset() : 0f;
+            // Source cells are 512 px high. The matte extends to the edges, so
+            // these measurements mark the visible boot in each painted pose.
+            float[] actorBootInsets = { 45f, 44f, 44f, 119f, 119f, 118f };
+            float[] actorCenters = { 0.5f, 0.4f, 0.36f, 0.5f, 0.42f, 0.29f };
             for(int i=0;i<frames.Length;i++)
             {
                 string assetPath="Assets/Settings/"+name+"_"+i+".asset";
                 float ppu=actor ? 260 : 200;
-                float[] centers={.5f,.4f,.36f,.5f,.42f,.29f};
-                Vector2 pivot=actor ? new Vector2(centers[i],(i<3?.09f:.23f)+.52f*ppu/height) : Vector2.one*.5f;
+                Vector2 pivot = actor
+                    ? new Vector2(actorCenters[i], actorBootInsets[i] / 512f - actorGroundOffset * ppu / height)
+                    : Vector2.one * 0.5f;
                 var sprite=Sprite.Create(texture,new Rect((i%columns)*width,(rows-1-i/columns)*height,width,height),pivot,ppu,0,SpriteMeshType.FullRect);
                 sprite.name=name+"_"+i;
                 frames[i]=AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
@@ -670,6 +685,7 @@ namespace TopDownGame.EditorTools
 
         private static EquipmentData[] CreateEquipmentCatalog()
         {
+            Sprite[] spirits = CreateSpiritAtlas();
             return new[]
             {
                 CreateEquipment("steel_sword", "Kiếm Thép", WeaponType.Sword,
@@ -763,14 +779,57 @@ namespace TopDownGame.EditorTools
                 CreateEquipmentPiece("gold_necklace", "Dây Chuyền Vàng", EquipmentSlot.Necklace,
                     "Phụ kiện quý giá tăng công, thủ và độ linh hoạt.", "GoldNecklace", 800, 5f, 4f, 30f, 0.05f, 0.03f, 0f, "GoldHelmet"),
                 CreateEquipmentPiece("divine_necklace", "Dây Chuyền Thần", EquipmentSlot.Necklace,
-                    "Thánh vật tối thượng cộng hưởng mọi sức mạnh.", "DivineNecklace", 950, 8f, 6f, 50f, 0.1f, 0.04f, 0.05f, "DivineHelmet")
+                    "Thánh vật tối thượng cộng hưởng mọi sức mạnh.", "DivineNecklace", 950, 8f, 6f, 50f, 0.1f, 0.04f, 0.05f, "DivineHelmet"),
+                CreateSpirit("fire", "Lửa", "Ngọn lửa xoay quanh người, rải tàn than vàng.", SpiritElement.Fire, 320, spirits[0]),
+                CreateSpirit("ice", "Băng", "Tinh thể băng lướt quanh người, để lại bụi tuyết.", SpiritElement.Ice, 360, spirits[1]),
+                CreateSpirit("lightning", "Sét", "Tia sét lượn quanh người và tách thành các đốm điện.", SpiritElement.Lightning, 400, spirits[2]),
+                CreateSpirit("nature", "Mộc", "Mầm xanh bay theo người, cuốn theo lá non.", SpiritElement.Nature, 440, spirits[3]),
+                CreateSpirit("void", "Hư Không", "Xoáy tím bay quanh người cùng những đốm sao.", SpiritElement.Void, 480, spirits[4])
             };
+        }
+
+        private static EquipmentData CreateSpirit(string key, string elementName, string description,
+            SpiritElement element, int price, Sprite art)
+        {
+            EquipmentData item = CreateEquipment("spirit_" + key, "Linh Thể " + elementName,
+                WeaponType.Sword, description, "Spirit_" + element, price,
+                0f, 0f, 0f, 0f, 0f, 0f, art);
+            Set(item, "slot", EquipmentSlot.Spirit);
+            Set(item, "spiritElement", element);
+            return item;
+        }
+
+        private static Sprite[] CreateSpiritAtlas()
+        {
+            if (AssetImporter.GetAtPath(SpiritAtlasPath) is not TextureImporter importer)
+                throw new InvalidOperationException("Missing elemental spirit atlas: " + SpiritAtlasPath);
+
+            if (importer.textureType != TextureImporterType.Default ||
+                importer.textureShape != TextureImporterShape.Texture2D || importer.mipmapEnabled ||
+                importer.npotScale != TextureImporterNPOTScale.None || !importer.alphaIsTransparency ||
+                importer.alphaSource != TextureImporterAlphaSource.FromInput ||
+                importer.filterMode != FilterMode.Bilinear || importer.wrapMode != TextureWrapMode.Clamp ||
+                importer.textureCompression != TextureImporterCompression.Uncompressed || importer.maxTextureSize != 2048)
+            {
+                importer.textureType = TextureImporterType.Default;
+                importer.textureShape = TextureImporterShape.Texture2D;
+                importer.mipmapEnabled = false;
+                importer.npotScale = TextureImporterNPOTScale.None;
+                importer.alphaSource = TextureImporterAlphaSource.FromInput;
+                importer.alphaIsTransparency = true;
+                importer.filterMode = FilterMode.Bilinear;
+                importer.wrapMode = TextureWrapMode.Clamp;
+                importer.textureCompression = TextureImporterCompression.Uncompressed;
+                importer.maxTextureSize = 2048;
+                importer.SaveAndReimport();
+            }
+            return CreatePaintedAtlas(SpiritAtlasPath, "ElementalSpirit", 3, 2, false);
         }
 
         private static EquipmentData CreateEquipment(string itemId, string displayName,
             WeaponType type, string description, string iconName, int price,
             float damage, float armor, float health, float speed,
-            float criticalChance, float cooldownRate)
+            float criticalChance, float cooldownRate, Sprite icon = null)
         {
             string path = DataRoot + "/Equipment/" + iconName + ".asset";
             EquipmentData asset = AssetDatabase.LoadAssetAtPath<EquipmentData>(path);
@@ -785,7 +844,7 @@ namespace TopDownGame.EditorTools
             Set(asset, "slot", EquipmentSlot.Weapon);
             Set(asset, "weaponType", type);
             Set(asset, "description", description);
-            Set(asset, "icon", LoadEquipmentIcon(iconName));
+            Set(asset, "icon", icon != null ? icon : LoadEquipmentIcon(iconName));
             Set(asset, "price", price);
             Set(asset, "bonusDamage", damage);
             Set(asset, "bonusArmor", armor);
@@ -846,7 +905,8 @@ namespace TopDownGame.EditorTools
 
         private static EnemyData CreateEnemy(string fileName, EnemyArchetype archetype,
             float health, float damage, float speed, float attackCooldown, float attackRange,
-            int gold, Color color, float armor = -1f)
+            int gold, Color color, float armor = -1f,
+            EnemySignatureSkill signatureSkill = EnemySignatureSkill.ArchetypeDefault)
         {
             string path = DataRoot + "/Enemies/" + fileName + ".asset";
             EnemyData asset = AssetDatabase.LoadAssetAtPath<EnemyData>(path);
@@ -864,6 +924,7 @@ namespace TopDownGame.EditorTools
                 "Forest Guardian" => "Vệ Thần Rừng", _ => fileName
             });
             Set(asset, "archetype", archetype);
+            Set(asset, "signatureSkill", signatureSkill);
             Set(asset, "maxHealth", health);
             Set(asset, "damage", damage);
             Set(asset, "armor", armor >= 0f ? armor :
@@ -1027,13 +1088,12 @@ namespace TopDownGame.EditorTools
             });
             PlayerStats stats = player.AddComponent<PlayerStats>();
             Set(stats, "moveSpeed", PlayerStats.DefaultMoveSpeed);
-            Set(stats, "experimentalVitals", true);
-            Set(stats, "maxHealth", PlayerStats.ExperimentalMaxHealth);
-            Set(stats, "maxMana", PlayerStats.ExperimentalMaxMana);
-            Set(stats, "manaRegeneration",
-                PlayerStats.ExperimentalManaRegeneration);
+            Set(stats, "maxHealth", PlayerStats.DefaultMaxHealth);
+            Set(stats, "maxMana", PlayerStats.DefaultMaxMana);
+            Set(stats, "manaRegeneration", PlayerStats.DefaultManaRegeneration);
             EquipmentInventory equipmentInventory = player.AddComponent<EquipmentInventory>();
             SetArray(equipmentInventory, "catalog", equipment);
+            player.AddComponent<ElementalSpiritOrbit>();
             PlayerHealth health = player.AddComponent<PlayerHealth>();
             PlayerDodge dodge = player.AddComponent<PlayerDodge>();
             Set(dodge, "movement", movement);
@@ -1066,6 +1126,7 @@ namespace TopDownGame.EditorTools
             SkillManager manager = player.AddComponent<SkillManager>();
             SetArray(manager, "skillDatabase", skills);
             SetInventoryDefaults(inventory);
+            ConfigurePlayerServices(player);
 
             SkillBase[] components =
             {
@@ -1104,8 +1165,8 @@ namespace TopDownGame.EditorTools
             SetArray(profile,"actorFrames",actor);SetArray(profile,"slashFrames",slash);
             Set(profile,"actorMaterial",SwordMaterial("SwordActorV3","SwordActorMatte"));
             Set(profile,"slashMaterial",SwordMaterial("SwordSlashV3","SwordPaintedLight"));
-            Set(profile,"swingCue",CreateSwordSound("SwordSwing",false));
-            Set(profile,"hitCue",CreateSwordSound("SwordContact",true));
+            Set(profile,"swingCue",ConfigureSwordSound("SwordSwing", 0.23f));
+            Set(profile,"hitCue",ConfigureSwordSound("SwordContact", 0.29f));
             return profile;
         }
 
@@ -1128,13 +1189,16 @@ namespace TopDownGame.EditorTools
             int width=texture.width/3,height=texture.height/2;
             var frames=new Sprite[6];
             // Explicit cell rectangles and matched foot pivots. Source sheet is never destructively cut.
-            float[] bottom={.095f,.095f,.095f,.23f,.23f,.23f};
+            float actorGroundOffset = actor ? PlayerActorGroundOffset() : 0f;
+            float[] actorBootInsets = { 45f, 49f, 49f, 118f, 118f, 114f };
             float[] center={.49f,.42f,.35f,.51f,.43f,.39f};
             for(int i=0;i<6;i++)
             {
                 string path="Assets/Settings/"+label+i+".asset";
                 float ppu=actor ? 260f : 200f;
-                Vector2 pivot=actor ? new Vector2(center[i],bottom[i]+.52f*ppu/height) : Vector2.one*.5f;
+                Vector2 pivot = actor
+                    ? new Vector2(center[i], actorBootInsets[i] / 512f - actorGroundOffset * ppu / height)
+                    : Vector2.one * 0.5f;
                 var candidate=Sprite.Create(texture,new Rect((i%3)*width,(1-i/3)*height,width,height),pivot,ppu,0,SpriteMeshType.FullRect);
                 candidate.name=label+i;
                 frames[i]=AssetDatabase.LoadAssetAtPath<Sprite>(path);
@@ -1144,37 +1208,22 @@ namespace TopDownGame.EditorTools
             return frames;
         }
 
-        private static TopDownGame.Audio.AudioCue CreateSwordSound(string name,bool impact)
+        private static TopDownGame.Audio.AudioCue ConfigureSwordSound(string name, float volume)
         {
-            const int rate=22050;
-            int count=Mathf.RoundToInt(rate*(impact?.13f:.18f));
-            string audioPath="Assets/Audio/"+name+"V3.wav";
-            var random=new System.Random(impact?901:417);
-            using(var stream=new MemoryStream())
-            using(var writer=new BinaryWriter(stream))
+            string assetName = name + "V3";
+            AudioClip clip = ImportAuthoredAudio("Assets/Audio/" + assetName + ".wav", false);
+            string cuePath = "Assets/Audio/Cues/" + assetName + ".asset";
+            var cue = AssetDatabase.LoadAssetAtPath<TopDownGame.Audio.AudioCue>(cuePath);
+            if (cue == null)
             {
-                writer.Write(System.Text.Encoding.ASCII.GetBytes("RIFF"));writer.Write(36+count*2);
-                writer.Write(System.Text.Encoding.ASCII.GetBytes("WAVEfmt "));writer.Write(16);writer.Write((short)1);writer.Write((short)1);
-                writer.Write(rate);writer.Write(rate*2);writer.Write((short)2);writer.Write((short)16);
-                writer.Write(System.Text.Encoding.ASCII.GetBytes("data"));writer.Write(count*2);
-                float last=0;
-                for(int i=0;i<count;i++)
-                {
-                    float t=i/(float)count;
-                    float noise=(float)(random.NextDouble()*2-1);
-                    last=Mathf.Lerp(last,noise,impact?.8f:.22f);
-                    float env=impact?Mathf.Exp(-t*9):Mathf.Pow(Mathf.Sin(Mathf.PI*t),1.5f);
-                    float tone=Mathf.Sin(i/(float)rate*2*Mathf.PI*(impact?1150:330)*(1-t*.3f));
-                    writer.Write((short)(Mathf.Clamp((last*.65f+tone*.13f)*env,-1,1)*20000));
-                }
-                File.WriteAllBytes(audioPath,stream.ToArray());
+                cue = ScriptableObject.CreateInstance<TopDownGame.Audio.AudioCue>();
+                AssetDatabase.CreateAsset(cue, cuePath);
             }
-            AssetDatabase.ImportAsset(audioPath,ImportAssetOptions.ForceSynchronousImport);
-            string cuePath="Assets/Audio/Cues/"+name+"V3.asset";
-            var cue=AssetDatabase.LoadAssetAtPath<TopDownGame.Audio.AudioCue>(cuePath);
-            if(cue==null){cue=ScriptableObject.CreateInstance<TopDownGame.Audio.AudioCue>();AssetDatabase.CreateAsset(cue,cuePath);}
-            SetArray(cue,"clips",new[]{AssetDatabase.LoadAssetAtPath<AudioClip>(audioPath)});
-            Set(cue,"volume",impact?.45f:.28f);Set(cue,"maxConcurrent",3);Set(cue,"spatial",false);
+            SetArray(cue, "clips", new[] { clip });
+            Set(cue, "volume", volume);
+            Set(cue, "maxConcurrent", 1);
+            Set(cue, "spatial", false);
+            Set(cue, "pitchRange", new Vector2(0.98f, 1.02f));
             return cue;
         }
 
@@ -1345,12 +1394,13 @@ namespace TopDownGame.EditorTools
 
             if (controller is MageEnemy)
             {
-                Set(controller, "combatPreferredDistance", 5.6f);
-                Set(controller, "combatRetreatDistance", 3.2f);
-                Set(controller, "orbitSpeedMultiplier", 0.68f);
+                bool isRiftMage = data.SignatureSkill == EnemySignatureSkill.RiftSeal;
+                Set(controller, "combatPreferredDistance", isRiftMage ? 6.15f : 5.6f);
+                Set(controller, "combatRetreatDistance", isRiftMage ? 3.7f : 3.2f);
+                Set(controller, "orbitSpeedMultiplier", isRiftMage ? 0.84f : 0.68f);
                 Set(controller, "orbitDirectionSeconds",
-                    new Vector2(1.35f, 2.45f));
-                Set(controller, "recoveryDuration", 0.3f);
+                    isRiftMage ? new Vector2(1.05f, 1.7f) : new Vector2(1.35f, 2.45f));
+                Set(controller, "recoveryDuration", isRiftMage ? 0.38f : 0.3f);
                 Set(controller, "castTime", 0.65f);
                 Set(controller, "areaRadius", 1.5f);
                 Set(controller, "greaterRuneEveryCasts", 3);
@@ -1361,11 +1411,12 @@ namespace TopDownGame.EditorTools
 
             if (controller is TankEnemy)
             {
-                Set(controller, "circleOuterDistance", 2.8f);
-                Set(controller, "circleSpeedMultiplier", 0.52f);
+                bool isObsidianGolem = data.SignatureSkill == EnemySignatureSkill.ObsidianFault;
+                Set(controller, "circleOuterDistance", isObsidianGolem ? 2.35f : 2.8f);
+                Set(controller, "circleSpeedMultiplier", isObsidianGolem ? 0.42f : 0.52f);
                 Set(controller, "circleDirectionSeconds",
                     new Vector2(1.6f, 2.8f));
-                Set(controller, "recoveryDuration", 0.38f);
+                Set(controller, "recoveryDuration", isObsidianGolem ? 0.52f : 0.38f);
                 Set(controller, "bashWindup", 0.42f);
                 Set(controller, "bashImpulse", 7.5f);
                 Set(controller, "slamEveryAttacks", 3);
@@ -1413,6 +1464,8 @@ namespace TopDownGame.EditorTools
             CreateLight();
 
             Canvas canvas = CreateGameplayCanvas(skills, true);
+            canvas.gameObject.AddComponent<CampaignSummaryUI>();
+            CreateLobbyServices(canvas);
             GameObject shopHost = new GameObject("WeaponShopUI");
             shopHost.transform.SetParent(canvas.transform, false);
             WeaponShopUI shop = shopHost.AddComponent<WeaponShopUI>();
@@ -1426,23 +1479,13 @@ namespace TopDownGame.EditorTools
 
             GameObject npc = new GameObject("WeaponMerchant");
             npc.transform.position = LobbyForgePosition;
-            SpriteRenderer npcRenderer = npc.AddComponent<SpriteRenderer>();
-            npcRenderer.sprite = GeneratedCharacterSprite("Tank") ?? BuiltinSprite();
-            npcRenderer.color = npcRenderer.sprite == BuiltinSprite()
-                ? new Color(0.85f, 0.55f, 0.18f)
-                : Color.white;
-            npcRenderer.sortingOrder = 12;
-            // This stationary merchant is painted into the backplate. Keep the
-            // interaction object separate; do not draw the old tank proxy.
-            npcRenderer.enabled = false;
-            float npcScale = 1.15f / Mathf.Max(0.01f, npcRenderer.sprite.bounds.size.y);
-            npc.transform.localScale = Vector3.one * npcScale;
             CircleCollider2D npcCollider = npc.AddComponent<CircleCollider2D>();
-            npcCollider.radius = 0.55f / npcScale;
+            npcCollider.radius = 0.55f;
             npcCollider.isTrigger = true;
             WeaponShopNpc merchant = npc.AddComponent<WeaponShopNpc>();
             Set(merchant, "shop", shop);
             CreateLobbyStationLabel(npc.transform, "MerchantLabel", "LÒ RÈN", new Color(1f, 0.83f, 0.5f));
+            ConfigureSmithActivity(npc);
 
             GameObject storageObject = new GameObject("StorageChest");
             storageObject.transform.position = LobbyStoragePosition;
@@ -1632,6 +1675,7 @@ namespace TopDownGame.EditorTools
             ground.sortingOrder = -20;
             floor.transform.localScale = new Vector3(26f / backdrop.bounds.size.x,
                 15.6f / backdrop.bounds.size.y, 1f);
+            CreateForgeBackdropPatch(ground);
 
             GameObject walls = new GameObject("Walls");
             walls.transform.SetParent(environment.transform, false);
@@ -3198,9 +3242,11 @@ namespace TopDownGame.EditorTools
             }
 
             MapDoor door = CreateDoor(layout.ExitPosition, nextScene);
+            Set(door, "completesCampaign", id == CampaignSummaryUI.FinalMap);
+            MapDoor returnPortal = CreateReturnPortal(layout.PlayerSpawn);
             RewardChest chest = CreateChest(layout.ChestPosition,
                 map.OpensSkillSelection);
-            SetArray(manager, "doors", new[] { door });
+            SetArray(manager, "doors", new[] { door, returnPortal });
             Set(manager, "rewardChest", chest);
             if (item != null)
             {
@@ -3272,7 +3318,8 @@ namespace TopDownGame.EditorTools
             Set(manager, "completionMessage", FindText(canvas, "CompletionMessage"));
             RewardChest chest = CreateChest(layout.ChestPosition, true);
             MapDoor door = CreateDoor(layout.ExitPosition, map.NextScene);
-            SetArray(manager, "doors", new[] { door });
+            MapDoor returnPortal = CreateReturnPortal(layout.PlayerSpawn);
+            SetArray(manager, "doors", new[] { door, returnPortal });
             Set(manager, "rewardChest", chest);
             if (item != null)
             {
@@ -3437,6 +3484,7 @@ namespace TopDownGame.EditorTools
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
             ConfigureGeneratedSprites(CharacterArtRoot, 768f, TextureWrapMode.Clamp,
                 pixelsPerUnitResolver: ResolveCharacterPixelsPerUnit);
+            ConfigureHumanHeroAtlases();
             ConfigureGeneratedSprites(PropsArtRoot, 768f, TextureWrapMode.Clamp);
             ConfigureGeneratedSprites(SkillIconArtRoot, 256f, TextureWrapMode.Clamp,
                 256, TextureImporterCompression.Compressed);
@@ -3489,6 +3537,11 @@ namespace TopDownGame.EditorTools
             foreach (string guid in guids)
             {
                 string path = AssetDatabase.GUIDToAssetPath(guid);
+                if (path == SpiritAtlasPath || path.StartsWith(HumanHeroAtlasRoot + "/", StringComparison.Ordinal))
+                {
+                    continue;
+                }
+
                 TextureImporter importer = AssetImporter.GetAtPath(path) as TextureImporter;
                 if (importer == null)
                 {
@@ -3523,6 +3576,17 @@ namespace TopDownGame.EditorTools
                 importer.textureCompression = compression;
                 importer.wrapMode = wrapMode;
                 importer.maxTextureSize = maxTextureSize;
+                if (path == SkillHudAtlasPath)
+                {
+                    // The generated skill sprites use pixel coordinates in the full atlas.
+                    var atlasSettings = importer.GetDefaultPlatformTextureSettings();
+                    atlasSettings.maxTextureSize = 2048;
+                    atlasSettings.textureCompression = TextureImporterCompression.Uncompressed;
+                    importer.SetPlatformTextureSettings(atlasSettings);
+                    importer.maxTextureSize = atlasSettings.maxTextureSize;
+                    importer.textureCompression = atlasSettings.textureCompression;
+                    importer.filterMode = FilterMode.Bilinear;
+                }
                 // Full-map paintings need room for future higher-resolution
                 // sources. This cap does not upscale today's smaller originals.
                 if (path == EnvironmentArtRoot + "/Map01_EmeraldSanctuaryV7.png" ||
@@ -3627,10 +3691,7 @@ namespace TopDownGame.EditorTools
                 return false;
             }
 
-            Sprite idle = PlayerIdleSprite();
-            string idlePath = CharacterArtRoot + "/PlayerV2/Idle_00.png";
-            if (idle == null || idle.pixelsPerUnit <= 0f ||
-                !TryFindOpaqueBottomRow(idlePath, out int idleBottom, out _) ||
+            if (!TryResolvePlayerIdleGroundOffset(out float idleGroundOffset) ||
                 !TryFindOpaqueBottomRow(path, out int frameBottom, out int frameHeight))
             {
                 return false;
@@ -3640,11 +3701,27 @@ namespace TopDownGame.EditorTools
             // pivot and collider layout. The generated walk canvases leave more
             // transparent pixels below the boots, which otherwise makes the
             // character visibly rise when movement starts.
-            float idleGroundOffset = (idleBottom - idle.pivot.y) /
-                idle.pixelsPerUnit;
             float framePivotY = frameBottom - idleGroundOffset * pixelsPerUnit;
             pivot = new Vector2(0.5f,
                 Mathf.Clamp01(framePivotY / Mathf.Max(1f, frameHeight)));
+            return true;
+        }
+
+        private static float PlayerActorGroundOffset() =>
+            TryResolvePlayerIdleGroundOffset(out float offset) ? offset : -0.52f;
+
+        private static bool TryResolvePlayerIdleGroundOffset(out float offset)
+        {
+            offset = 0f;
+            Sprite idle = PlayerIdleSprite();
+            string idlePath = CharacterArtRoot + "/PlayerV2/Idle_00.png";
+            if (idle == null || idle.pixelsPerUnit <= 0f ||
+                !TryFindOpaqueBottomRow(idlePath, out int idleBottom, out _))
+            {
+                return false;
+            }
+
+            offset = (idleBottom - idle.pivot.y) / idle.pixelsPerUnit;
             return true;
         }
 
@@ -3836,9 +3913,26 @@ namespace TopDownGame.EditorTools
             light.intensity = 1f;
         }
 
-        private static MapDoor CreateDoor(Vector3 position, string nextScene)
+        private static MapDoor CreateReturnPortal(Vector3 entrance)
         {
-            GameObject doorObject = CreateBlock("MapDoor", null, position,
+            // The entrance clearings extend at least three units to the left.
+            // Keep the portal outside the starting interaction circle.
+            Vector3 position = entrance + Vector3.left * 2.2f;
+            MapDoor portal = CreateDoor(position, "Lobby", "ReturnLobbyPortal");
+            BoxCollider2D interactionArea = portal.GetComponent<BoxCollider2D>();
+            interactionArea.size = new Vector2(0.95f, 0.9f);
+            interactionArea.isTrigger = true;
+            Color accent = new Color(0.49f, 0.9f, 1f);
+            Set(portal, "openColor", accent);
+            GameObject sign = CreateWorldLabel("ReturnLobbySign", "VỀ TRẠM NGHỈ",
+                position + new Vector3(0f, -1.36f, 0f), accent, 0.045f);
+            sign.transform.SetParent(portal.transform, true);
+            return portal;
+        }
+
+        private static MapDoor CreateDoor(Vector3 position, string nextScene, string name = "MapDoor")
+        {
+            GameObject doorObject = CreateBlock(name, null, position,
                 new Vector3(0.7f, 2f, 1f), new Color(0.45f, 0.12f, 0.12f), true);
             SpriteRenderer visual = doorObject.GetComponent<SpriteRenderer>();
             Sprite portalSprite = GeneratedPropSprite("ForestPortal");
@@ -3919,28 +4013,36 @@ namespace TopDownGame.EditorTools
             ConfigureCanvasScaler(canvasObject.AddComponent<CanvasScaler>());
             canvasObject.AddComponent<GraphicRaycaster>();
             canvasObject.AddComponent<MiniMapController>();
+            canvasObject.AddComponent<MobileControls>();
             GameObject hudObject = new GameObject("HUD");
             hudObject.transform.SetParent(canvasObject.transform, false);
-            if (lobby) hudObject.AddComponent<LobbyHUD>();
-            else hudObject.AddComponent<GameplayHUD>();
-            PlayerDodge dodge = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerDodge>();
-            DodgeHUD dodgeHud = hudObject.AddComponent<DodgeHUD>();
-            Transform dodgeCard = FantasyEquipmentUI.Frame(canvas.transform, "DodgeCard", lobby ? 22 : 15,
-                lobby ? 140 : 310, 260, 66, FantasyEquipmentUI.Ink);
-            FantasyEquipmentUI.Text(dodgeCard, "DodgeKey", "NÉ ĐÒN [SPACE]", 12, 6, 236, 22, 18, FantasyEquipmentUI.TextColor);
-            TMP_Text dodgeStatus = FantasyEquipmentUI.Text(dodgeCard, "DodgeStatus", "SẴN SÀNG", 12, 29, 236, 20, 16, FantasyEquipmentUI.Green);
-            FantasyEquipmentUI.Box(dodgeCard, "Track", 12, 55, 236, 4, FantasyEquipmentUI.Panel);
-            Image dodgeFill = FantasyEquipmentUI.Box(dodgeCard, "Cooldown", 12, 55, 236, 4, FantasyEquipmentUI.Green);
-            Set(dodgeHud, "dodge", dodge);
-            Set(dodgeHud, "status", dodgeStatus);
-            Set(dodgeHud, "fill", dodgeFill.rectTransform);
+            if (lobby)
+            {
+                hudObject.AddComponent<LobbyHUD>();
+                canvasObject.AddComponent<OnlineLobbyUI>();
+            }
+            else
+            {
+                hudObject.AddComponent<GameplayHUD>();
+                PlayerDodge dodge = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerDodge>();
+                DodgeHUD dodgeHud = hudObject.AddComponent<DodgeHUD>();
+                Transform dodgeCard = FantasyEquipmentUI.Frame(canvas.transform, "DodgeCard", 15, 310, 260, 66, FantasyEquipmentUI.Ink);
+                FantasyEquipmentUI.Text(dodgeCard, "DodgeKey", "NÉ ĐÒN [SPACE]", 12, 6, 236, 22, 18, FantasyEquipmentUI.TextColor);
+                TMP_Text dodgeStatus = FantasyEquipmentUI.Text(dodgeCard, "DodgeStatus", "SẴN SÀNG", 12, 29, 236, 20, 16, FantasyEquipmentUI.Green);
+                FantasyEquipmentUI.Box(dodgeCard, "Track", 12, 55, 236, 4, FantasyEquipmentUI.Panel);
+                Image dodgeFill = FantasyEquipmentUI.Box(dodgeCard, "Cooldown", 12, 55, 236, 4, FantasyEquipmentUI.Green);
+                Set(dodgeHud, "dodge", dodge);
+                Set(dodgeHud, "status", dodgeStatus);
+                Set(dodgeHud, "fill", dodgeFill.rectTransform);
+            }
             SkillSelectionUI selection = hudObject.AddComponent<SkillSelectionUI>();
             SetArray(selection, "skillDatabase", skills);
             hudObject.AddComponent<InventoryUI>();
             hudObject.AddComponent<SkillEquipmentUI>();
             hudObject.AddComponent<PotentialUpgradeUI>();
             hudObject.AddComponent<EquipmentEnhancementUI>();
-            hudObject.AddComponent<HeroSelectionUI>();
+            HeroSelectionUI heroSelection = hudObject.AddComponent<HeroSelectionUI>();
+            Set(heroSelection, "forestWarriorPortrait", PlayerIdleSprite());
             GameObject pauseObject = new GameObject("PauseMenu");
             pauseObject.transform.SetParent(canvasObject.transform, false);
             PauseMenu pauseMenu = pauseObject.AddComponent<PauseMenu>();
@@ -4020,7 +4122,9 @@ namespace TopDownGame.EditorTools
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             ConfigureCanvasScaler(canvasObject.AddComponent<CanvasScaler>());
             canvasObject.AddComponent<GraphicRaycaster>();
-            canvasObject.AddComponent<MainMenuController>();
+            MainMenuController mainMenu = canvasObject.AddComponent<MainMenuController>();
+            canvasObject.AddComponent<OnlineLobbyUI>();
+            Set(mainMenu, "forestWarriorPortrait", PlayerIdleSprite());
 
             GameObject background = new GameObject("Background", typeof(RectTransform), typeof(Image));
             background.transform.SetParent(canvasObject.transform, false);
@@ -4152,8 +4256,11 @@ namespace TopDownGame.EditorTools
             else if (value is Rect rectValue) property.rectValue = rectValue;
             else if (value is SkillId skillId) property.enumValueIndex = (int)skillId;
             else if (value is EnemyArchetype archetype) property.enumValueIndex = (int)archetype;
+            else if (value is EnemySignatureSkill signatureSkill) property.enumValueIndex = (int)signatureSkill;
+            else if (value is TopDownGame.Audio.AudioBus audioBus) property.enumValueIndex = (int)audioBus;
             else if (value is WeaponType weaponType) property.enumValueIndex = (int)weaponType;
             else if (value is EquipmentSlot equipmentSlot) property.enumValueIndex = (int)equipmentSlot;
+            else if (value is SpiritElement spiritElement) property.enumValueIndex = (int)spiritElement;
             else throw new InvalidOperationException("Unsupported serialized value: " + value.GetType());
 
             serialized.ApplyModifiedPropertiesWithoutUndo();

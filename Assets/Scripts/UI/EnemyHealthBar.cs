@@ -1,6 +1,7 @@
 using TopDownGame.Enemies;
 using TopDownGame.Enemies.Progression;
 using TMPro;
+using TopDownGame.Core;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -154,9 +155,8 @@ namespace TopDownGame.UI
         {
             if (levelLabel == null || health == null) return;
             EnemyRuntimeProfile profile = health.Profile;
-            levelLabel.text = profile != null
-                ? "Cấp " + profile.Level + "  " + profile.DisplayName
-                : "Cấp 1  Địch";
+            string rank = "Cấp " + (profile?.Level ?? 1);
+            levelLabel.text = MobileInputState.Enabled ? rank : rank + "  " + (profile?.DisplayName ?? "Địch");
             levelLabel.color = profile != null && profile.IsElite
                 ? new Color(1f, 0.68f, 0.18f)
                 : Color.white;

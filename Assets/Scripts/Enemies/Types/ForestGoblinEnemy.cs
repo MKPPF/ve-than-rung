@@ -139,6 +139,7 @@ namespace TopDownGame.Enemies
             yield return new WaitForSeconds(slashWindup);
             if (CanContinueAction())
             {
+                PlayAttackCue();
                 EnemyCombatVfx.ForestSlashArc(transform.position, direction,
                     AttackRange + 0.26f, VariantColor(0.82f), 0.2f);
                 DamageTargetNear(AttackRange + 0.26f, 1f, leafStrikeKnockback,
@@ -179,6 +180,7 @@ namespace TopDownGame.Enemies
             Movement.StopImmediately();
             if (CanContinueAction())
             {
+                PlayAttackCue();
                 EnemyCombatVfx.ForestSlashArc(transform.position, direction,
                     1.3f, color, 0.24f);
                 DamageTargetNear(1.3f, 0.9f, leafStrikeKnockback,
@@ -194,6 +196,7 @@ namespace TopDownGame.Enemies
                 yield return new WaitForSeconds(secondSlashWindup);
                 if (CanContinueAction())
                 {
+                    PlayAttackCue();
                     EnemyCombatVfx.ForestSlashArc(transform.position, direction, 1.5f, color, 0.25f);
                     DamageTargetNear(1.5f, 0.75f, leafStrikeKnockback, direction);
                 }

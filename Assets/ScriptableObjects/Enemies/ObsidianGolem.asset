@@ -15,6 +15,7 @@ MonoBehaviour:
   enemyId: obsidiangolem
   displayName: "V\u1EC7 Binh H\u1EAFc Di\u1EC7n"
   archetype: 4
+  signatureSkill: 10
   maxHealth: 680
   damage: 34
   armor: 34

@@ -62,6 +62,7 @@ namespace TopDownGame.Tests.PlayMode
         public IEnumerator BagKeepsSelectedSlotsAcrossBrowsingSortAndFiltersAndReturnsFocusOnEscape()
         {
             foreach (EquipmentData item in inventory.Catalog) Own(item);
+            GameObject.Find("CharacterDrawer").transform.Find("Toggle").GetComponent<Button>().onClick.Invoke();
             Button background = Button("PotentialLauncher");
             background.Select();
             bag.Open();
@@ -95,6 +96,7 @@ namespace TopDownGame.Tests.PlayMode
             Assert.That(EventSystem.current.currentSelectedGameObject.name, Is.EqualTo("Filter3"));
             Click("Filter0");
             inventory.Equip(weapon);
+            GameObject.Find("CharacterView")?.GetComponent<Button>().onClick.Invoke();
             Button worn = GameObject.Find("EquipmentWeapon").GetComponent<Button>();
             worn.Select();
             worn.onClick.Invoke();
@@ -164,6 +166,7 @@ namespace TopDownGame.Tests.PlayMode
         [UnityTest]
         public IEnumerator EnhancementSlotsWorkByMouseAndNumberKeysAndModalCleanupRestoresFocus()
         {
+            GameObject.Find("CharacterDrawer").transform.Find("Toggle").GetComponent<Button>().onClick.Invoke();
             Button background = Button("InventoryLauncher");
             background.Select();
             forge.Open();
@@ -174,6 +177,7 @@ namespace TopDownGame.Tests.PlayMode
             Assert.That(EventSystem.current.currentSelectedGameObject.name, Is.EqualTo("EnhancementSlotWeapon"));
             foreach (EquipmentSlot slot in System.Enum.GetValues(typeof(EquipmentSlot)))
             {
+                if (slot == EquipmentSlot.Spirit) continue;
                 Click("EnhancementSlot" + slot);
                 Assert.That(Field<int>(forge, "selectedSlot"), Is.EqualTo((int)slot));
                 Assert.That(Button("Enhance").interactable, Is.False);

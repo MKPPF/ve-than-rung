@@ -22,6 +22,7 @@ namespace TopDownGame.Enemies
         [SerializeField] private string enemyId = "enemy";
         [SerializeField] private string displayName = "Enemy";
         [SerializeField] private EnemyArchetype archetype;
+        [SerializeField] private EnemySignatureSkill signatureSkill = EnemySignatureSkill.ArchetypeDefault;
         [SerializeField, Min(1f)] private float maxHealth = 30f;
         [SerializeField, Min(0f)] private float damage = 8f;
         [SerializeField, Min(0f)] private float armor;
@@ -36,6 +37,8 @@ namespace TopDownGame.Enemies
         public string EnemyId => enemyId;
         public string DisplayName => displayName;
         public EnemyArchetype Archetype => archetype;
+        public EnemySignatureSkill SignatureSkill => signatureSkill == EnemySignatureSkill.ArchetypeDefault
+            ? EnemySignatureAbility.ResolveSkill(archetype) : signatureSkill;
         public float MaxHealth => maxHealth;
         public float Damage => damage;
         public float Armor => armor;

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TopDownGame.Audio;
 using TopDownGame.Combat;
 using TopDownGame.Core;
 using TopDownGame.Enemies;
@@ -42,6 +43,8 @@ namespace TopDownGame.Skills
             {
                 EnemyHealth target = targets[hop];
                 if (target == null || !target.IsAlive) continue;
+                if (hop == 0)
+                    GameAudioManager.PlayCue("Skill_ChainLightning", target.transform.position);
                 Vector2 direction = (Vector2)target.transform.position -
                     (Vector2)arcStart;
                 float damage = ScaledDamage(DamageMultiplierForHop(hop,

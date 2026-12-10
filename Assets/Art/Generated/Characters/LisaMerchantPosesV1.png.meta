@@ -1,0 +1,2327 @@
+fileFormatVersion: 2
+guid: 94303ab04567ea6479f3c0ae3967a689
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3941346104691146465
+    second: LisaMerchantPosesV1_0
+  - first:
+      213: 2086277559836969348
+    second: LisaMerchantPosesV1_1
+  - first:
+      213: -5258787782969449861
+    second: LisaMerchantPosesV1_2
+  - first:
+      213: 4401766095339562370
+    second: LisaMerchantPosesV1_3
+  - first:
+      213: -710991631954678759
+    second: LisaMerchantPosesV1_4
+  - first:
+      213: 3254317187649372733
+    second: LisaMerchantPosesV1_5
+  - first:
+      213: 285224312922078009
+    second: LisaMerchantPosesV1_6
+  - first:
+      213: -3600066270133259617
+    second: LisaMerchantPosesV1_7
+  - first:
+      213: 5701089606998407350
+    second: LisaMerchantPosesV1_8
+  - first:
+      213: 5220028885057425629
+    second: LisaMerchantPosesV1_9
+  - first:
+      213: 9037798404269226057
+    second: LisaMerchantPosesV1_10
+  - first:
+      213: 1025325303019152495
+    second: LisaMerchantPosesV1_11
+  - first:
+      213: -793116581215118849
+    second: LisaMerchantPosesV1_12
+  - first:
+      213: -5994885386442280101
+    second: LisaMerchantPosesV1_13
+  - first:
+      213: -4384096218115541080
+    second: LisaMerchantPosesV1_14
+  - first:
+      213: -1690883546869239485
+    second: LisaMerchantPosesV1_15
+  - first:
+      213: -1296445526918068374
+    second: LisaMerchantPosesV1_16
+  - first:
+      213: 9104191150251467442
+    second: LisaMerchantPosesV1_17
+  - first:
+      213: -3379462609310619435
+    second: LisaMerchantPosesV1_18
+  - first:
+      213: -4442694926310862001
+    second: LisaMerchantPosesV1_19
+  - first:
+      213: 6935856305878027763
+    second: LisaMerchantPosesV1_20
+  - first:
+      213: -6220091367847755178
+    second: LisaMerchantPosesV1_21
+  - first:
+      213: 7615633945559702556
+    second: LisaMerchantPosesV1_22
+  - first:
+      213: 4931165290009985924
+    second: LisaMerchantPosesV1_23
+  - first:
+      213: 236832022006706053
+    second: LisaMerchantPosesV1_24
+  - first:
+      213: -4410292142424435044
+    second: LisaMerchantPosesV1_25
+  - first:
+      213: 4954802374531035113
+    second: LisaMerchantPosesV1_26
+  - first:
+      213: 3109046519185832906
+    second: LisaMerchantPosesV1_27
+  - first:
+      213: -6255420373385196739
+    second: LisaMerchantPosesV1_28
+  - first:
+      213: -6884911874120466234
+    second: LisaMerchantPosesV1_29
+  - first:
+      213: 7984861622271439641
+    second: LisaMerchantPosesV1_30
+  - first:
+      213: -8066600208969748645
+    second: LisaMerchantPosesV1_31
+  - first:
+      213: 5046226557050518769
+    second: LisaMerchantPosesV1_32
+  - first:
+      213: 6331111082652880063
+    second: LisaMerchantPosesV1_33
+  - first:
+      213: -1718749077029085212
+    second: LisaMerchantPosesV1_34
+  - first:
+      213: 3357531936585293524
+    second: LisaMerchantPosesV1_35
+  - first:
+      213: -721142204040608897
+    second: LisaMerchantPosesV1_36
+  - first:
+      213: 6258792038944684527
+    second: LisaMerchantPosesV1_37
+  - first:
+      213: -5624976813320982717
+    second: LisaMerchantPosesV1_38
+  - first:
+      213: 1875833922057652959
+    second: LisaMerchantPosesV1_39
+  - first:
+      213: -1414193563852959759
+    second: LisaMerchantPosesV1_40
+  - first:
+      213: 1330962472021311575
+    second: LisaMerchantPosesV1_41
+  - first:
+      213: 1672865767856175205
+    second: LisaMerchantPosesV1_42
+  - first:
+      213: -8533546436381286789
+    second: LisaMerchantPosesV1_43
+  - first:
+      213: -2394610068737051083
+    second: LisaMerchantPosesV1_44
+  - first:
+      213: 2338451135752834815
+    second: LisaMerchantPosesV1_45
+  - first:
+      213: 4519840440245313504
+    second: LisaMerchantPosesV1_46
+  - first:
+      213: 2486922601636615413
+    second: LisaMerchantPosesV1_47
+  - first:
+      213: -4975340781687758388
+    second: LisaMerchantPosesV1_48
+  - first:
+      213: -5640650480577467614
+    second: LisaMerchantPosesV1_49
+  - first:
+      213: 4580713078397338040
+    second: LisaMerchantPosesV1_50
+  - first:
+      213: 50638441953788361
+    second: LisaMerchantPosesV1_51
+  - first:
+      213: 4340542472208487081
+    second: LisaMerchantPosesV1_52
+  - first:
+      213: -1796149056985555077
+    second: LisaMerchantPosesV1_53
+  - first:
+      213: 4545704760401300283
+    second: LisaMerchantPosesV1_54
+  - first:
+      213: 5410002746002734311
+    second: LisaMerchantPosesV1_55
+  - first:
+      213: 8539449982701853863
+    second: LisaMerchantPosesV1_56
+  - first:
+      213: -8209585582867802433
+    second: LisaMerchantPosesV1_57
+  - first:
+      213: -4006407680301563774
+    second: LisaMerchantPosesV1_58
+  - first:
+      213: 7491937411745329757
+    second: LisaMerchantPosesV1_59
+  - first:
+      213: -1074226661640670512
+    second: LisaMerchantPosesV1_60
+  - first:
+      213: 2197181430624527645
+    second: LisaMerchantPosesV1_61
+  - first:
+      213: 261865465009819518
+    second: LisaMerchantPosesV1_62
+  - first:
+      213: 4519091881423428723
+    second: LisaMerchantPosesV1_63
+  - first:
+      213: 1465814078296167872
+    second: LisaMerchantPosesV1_64
+  - first:
+      213: -1457872396259595073
+    second: LisaMerchantPosesV1_65
+  - first:
+      213: 2746193002846059039
+    second: LisaMerchantPosesV1_66
+  - first:
+      213: -4827915274176770160
+    second: LisaMerchantPosesV1_67
+  - first:
+      213: 4073371361222919795
+    second: LisaMerchantPosesV1_68
+  - first:
+      213: 5414922930089861417
+    second: LisaMerchantPosesV1_69
+  - first:
+      213: 7578725888176836495
+    second: LisaMerchantPosesV1_70
+  - first:
+      213: -4330022914542354491
+    second: LisaMerchantPosesV1_71
+  - first:
+      213: -7653384740132364305
+    second: LisaMerchantPosesV1_72
+  - first:
+      213: -2961474557502607101
+    second: LisaMerchantPosesV1_73
+  - first:
+      213: 3032733962574392217
+    second: LisaMerchantPosesV1_74
+  - first:
+      213: 7750714765795992298
+    second: LisaMerchantPosesV1_75
+  - first:
+      213: 9187462124529266918
+    second: LisaMerchantPosesV1_76
+  - first:
+      213: 8930806963911658799
+    second: LisaMerchantPosesV1_77
+  - first:
+      213: -2730578249429521272
+    second: LisaMerchantPosesV1_78
+  - first:
+      213: -6599079894651620607
+    second: LisaMerchantPosesV1_79
+  - first:
+      213: -6586672197126801711
+    second: LisaMerchantPosesV1_80
+  - first:
+      213: -1903777590080597166
+    second: LisaMerchantPosesV1_81
+  - first:
+      213: 1505656300887670464
+    second: LisaMerchantPosesV1_82
+  - first:
+      213: 4341167990253590331
+    second: LisaMerchantPosesV1_83
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 768
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 680
+        height: 1245
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f11c30599968d49c0800000000000000
+      internalID: -3941346104691146465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_1
+      rect:
+        serializedVersion: 2
+        x: 595
+        y: 1150
+        width: 93
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48983f81362f3fc10800000000000000
+      internalID: 2086277559836969348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_2
+      rect:
+        serializedVersion: 2
+        x: 673
+        y: 1179
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7221f6af580507b0800000000000000
+      internalID: -5258787782969449861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_3
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 655
+        width: 360
+        height: 590
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 285a21131f6361d30800000000000000
+      internalID: 4401766095339562370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_4
+      rect:
+        serializedVersion: 2
+        x: 1065
+        y: 1173
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91ce013b0ec0226f0800000000000000
+      internalID: -710991631954678759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_5
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 1173
+        width: 78
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d320a447d38a92d20800000000000000
+      internalID: 3254317187649372733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_6
+      rect:
+        serializedVersion: 2
+        x: 1113
+        y: 1127
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93b760d500255f300800000000000000
+      internalID: 285224312922078009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_7
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 1108
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9277d02dcef90ec0800000000000000
+      internalID: -3600066270133259617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_8
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 1100
+        width: 11
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b8bfc9bac65e1f40800000000000000
+      internalID: 5701089606998407350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_9
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 1082
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd050233d94417840800000000000000
+      internalID: 5220028885057425629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_10
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 1084
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9483f0ea3c5bc6d70800000000000000
+      internalID: 9037798404269226057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_11
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 1073
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f642da14eefaa3e00800000000000000
+      internalID: 1025325303019152495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_12
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 1074
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff95337eba84ef4f0800000000000000
+      internalID: -793116581215118849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_13
+      rect:
+        serializedVersion: 2
+        x: 619
+        y: 1062
+        width: 27
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b537de7d083edcca0800000000000000
+      internalID: -5994885386442280101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_14
+      rect:
+        serializedVersion: 2
+        x: 1119
+        y: 1082
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a7f612b7bf8823c0800000000000000
+      internalID: -4384096218115541080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_15
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 1020
+        width: 74
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3417e407f56c888e0800000000000000
+      internalID: -1690883546869239485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_16
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 1044
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a67876189a9120ee0800000000000000
+      internalID: -1296445526918068374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_17
+      rect:
+        serializedVersion: 2
+        x: 615
+        y: 1002
+        width: 47
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b26ef57d95985e70800000000000000
+      internalID: 9104191150251467442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_18
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 1012
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d8635879acb911d0800000000000000
+      internalID: -3379462609310619435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_19
+      rect:
+        serializedVersion: 2
+        x: 613
+        y: 974
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f439fcfb0806852c0800000000000000
+      internalID: -4442694926310862001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_20
+      rect:
+        serializedVersion: 2
+        x: 452
+        y: 935
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fd430dff8c114060800000000000000
+      internalID: 6935856305878027763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_21
+      rect:
+        serializedVersion: 2
+        x: 479
+        y: 923
+        width: 14
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65206fc3bdbcda9a0800000000000000
+      internalID: -6220091367847755178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_22
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 931
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1c1e7069ba20b960800000000000000
+      internalID: 7615633945559702556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_23
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 923
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48308cf64b40f6440800000000000000
+      internalID: 4931165290009985924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_24
+      rect:
+        serializedVersion: 2
+        x: 766
+        y: 925
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58fa52f1875694300800000000000000
+      internalID: 236832022006706053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_25
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 834
+        width: 68
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c965817c9ae7bc2c0800000000000000
+      internalID: -4410292142424435044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_26
+      rect:
+        serializedVersion: 2
+        x: 1125
+        y: 931
+        width: 18
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ef2f2a028ef2c440800000000000000
+      internalID: 4954802374531035113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_27
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 892
+        width: 100
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acb7c36365d852b20800000000000000
+      internalID: 3109046519185832906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_28
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 925
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3b42a320584039a0800000000000000
+      internalID: -6255420373385196739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_29
+      rect:
+        serializedVersion: 2
+        x: 621
+        y: 853
+        width: 33
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c04e29d021e370a0800000000000000
+      internalID: -6884911874120466234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_30
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 867
+        width: 48
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9137320075defce60800000000000000
+      internalID: 7984861622271439641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_31
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 899
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5f244f39ddad0090800000000000000
+      internalID: -8066600208969748645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_32
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 897
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fc732d415cc70640800000000000000
+      internalID: 5046226557050518769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_33
+      rect:
+        serializedVersion: 2
+        x: 518
+        y: 903
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbc401b6cff9cd750800000000000000
+      internalID: 6331111082652880063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_34
+      rect:
+        serializedVersion: 2
+        x: 778
+        y: 880
+        width: 25
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ef96ad12d6c528e0800000000000000
+      internalID: -1718749077029085212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_35
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 877
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4de1232e189589e20800000000000000
+      internalID: 3357531936585293524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_36
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 885
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f730e977cfcfdf5f0800000000000000
+      internalID: -721142204040608897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_37
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 875
+        width: 24
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe9375ce232bbd650800000000000000
+      internalID: 6258792038944684527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_38
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 891
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34fa134046110f1b0800000000000000
+      internalID: -5624976813320982717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_39
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 851
+        width: 23
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdacfd5730d480a10800000000000000
+      internalID: 1875833922057652959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_40
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 793
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ff86e64276cf5ce0800000000000000
+      internalID: -1414193563852959759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_41
+      rect:
+        serializedVersion: 2
+        x: 601
+        y: 618
+        width: 95
+        height: 219
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 750c43a0157887210800000000000000
+      internalID: 1330962472021311575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_42
+      rect:
+        serializedVersion: 2
+        x: 615
+        y: 809
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5687af97d86373710800000000000000
+      internalID: 1672865767856175205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_43
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 763
+        width: 72
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7e51319ab0c29980800000000000000
+      internalID: -8533546436381286789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_44
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 771
+        width: 53
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 536ba5564d2a4ced0800000000000000
+      internalID: -2394610068737051083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_45
+      rect:
+        serializedVersion: 2
+        x: 571
+        y: 744
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffe08271be8d37020800000000000000
+      internalID: 2338451135752834815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_46
+      rect:
+        serializedVersion: 2
+        x: 1125
+        y: 660
+        width: 116
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ef544aeee2b9be30800000000000000
+      internalID: 4519840440245313504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_47
+      rect:
+        serializedVersion: 2
+        x: 533
+        y: 645
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f4d07e0ee2538220800000000000000
+      internalID: 2486922601636615413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_48
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 642
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc1acf66be904fab0800000000000000
+      internalID: -4975340781687758388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_49
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 533
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22b2b0bf54268b1b0800000000000000
+      internalID: -5640650480577467614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_50
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 537
+        width: 37
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b10cdf6646f19f30800000000000000
+      internalID: 4580713078397338040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_51
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 0
+        width: 280
+        height: 619
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c182a80567e3b000800000000000000
+      internalID: 50638441953788361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_52
+      rect:
+        serializedVersion: 2
+        x: 606
+        y: 0
+        width: 637
+        height: 637
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a29b7c9164bc3c30800000000000000
+      internalID: 4340542472208487081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_53
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 521
+        width: 68
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7f19b6f2fbc217e0800000000000000
+      internalID: -1796149056985555077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_54
+      rect:
+        serializedVersion: 2
+        x: 754
+        y: 540
+        width: 83
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3b85893566951f30800000000000000
+      internalID: 4545704760401300283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_55
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 519
+        width: 21
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ec716585d0341b40800000000000000
+      internalID: 5410002746002734311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_56
+      rect:
+        serializedVersion: 2
+        x: 1059
+        y: 403
+        width: 170
+        height: 196
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7acd82ce388328670800000000000000
+      internalID: 8539449982701853863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_57
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 493
+        width: 13
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb61ffb9861b11e80800000000000000
+      internalID: -8209585582867802433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_58
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 481
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2808a3e01716668c0800000000000000
+      internalID: -4006407680301563774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_59
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 473
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d523a8ac165b8f760800000000000000
+      internalID: 7491937411745329757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_60
+      rect:
+        serializedVersion: 2
+        x: 707
+        y: 471
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d277a0fa849711f0800000000000000
+      internalID: -1074226661640670512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_61
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 448
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d15a577bed4fd7e10800000000000000
+      internalID: 2197181430624527645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_62
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 425
+        width: 5
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7f4ad4c04552a300800000000000000
+      internalID: 261865465009819518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_63
+      rect:
+        serializedVersion: 2
+        x: 601
+        y: 369
+        width: 43
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37c589b7f1a07be30800000000000000
+      internalID: 4519091881423428723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_64
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 393
+        width: 15
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c51c93532e975410800000000000000
+      internalID: 1465814078296167872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_65
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 285
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbc691d97c894cbe0800000000000000
+      internalID: -1457872396259595073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_66
+      rect:
+        serializedVersion: 2
+        x: 733
+        y: 303
+        width: 46
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1a7d437cff6c1620800000000000000
+      internalID: 2746193002846059039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_67
+      rect:
+        serializedVersion: 2
+        x: 778
+        y: 290
+        width: 25
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09fc20533accffcb0800000000000000
+      internalID: -4827915274176770160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_68
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 280
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37601ffdba5878830800000000000000
+      internalID: 4073371361222919795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_69
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 296
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 921af1627bba52b40800000000000000
+      internalID: 5414922930089861417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_70
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 278
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8f46de9a0b0d2960800000000000000
+      internalID: 7578725888176836495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_71
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 232
+        width: 19
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cfb665c91ba8e3c0800000000000000
+      internalID: -4330022914542354491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_72
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 256
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fefd303d027b9c590800000000000000
+      internalID: -7653384740132364305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_73
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 256
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30133bc949ab6e6d0800000000000000
+      internalID: -2961474557502607101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_74
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 256
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99b6289887f661a20800000000000000
+      internalID: 3032733962574392217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_75
+      rect:
+        serializedVersion: 2
+        x: 633
+        y: 192
+        width: 69
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae225a2b302109b60800000000000000
+      internalID: 7750714765795992298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_76
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 242
+        width: 29
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e03cefff1c608f70800000000000000
+      internalID: 9187462124529266918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_77
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 240
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2d0a81cd9990fb70800000000000000
+      internalID: 8930806963911658799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_78
+      rect:
+        serializedVersion: 2
+        x: 619
+        y: 146
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88c6853ac890b1ad0800000000000000
+      internalID: -2730578249429521272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_79
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 146
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1033eda9ccb5b64a0800000000000000
+      internalID: -6599079894651620607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_80
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 53
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d6b05ec8807794a0800000000000000
+      internalID: -6586672197126801711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_81
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 23
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25395e35e5c6495e0800000000000000
+      internalID: -1903777590080597166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_82
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 0
+        width: 95
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cefc38ad6a25e410800000000000000
+      internalID: 1505656300887670464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LisaMerchantPosesV1_83
+      rect:
+        serializedVersion: 2
+        x: 619
+        y: 31
+        width: 39
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b379c51694dee3c30800000000000000
+      internalID: 4341167990253590331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      LisaMerchantPosesV1_0: -3941346104691146465
+      LisaMerchantPosesV1_1: 2086277559836969348
+      LisaMerchantPosesV1_10: 9037798404269226057
+      LisaMerchantPosesV1_11: 1025325303019152495
+      LisaMerchantPosesV1_12: -793116581215118849
+      LisaMerchantPosesV1_13: -5994885386442280101
+      LisaMerchantPosesV1_14: -4384096218115541080
+      LisaMerchantPosesV1_15: -1690883546869239485
+      LisaMerchantPosesV1_16: -1296445526918068374
+      LisaMerchantPosesV1_17: 9104191150251467442
+      LisaMerchantPosesV1_18: -3379462609310619435
+      LisaMerchantPosesV1_19: -4442694926310862001
+      LisaMerchantPosesV1_2: -5258787782969449861
+      LisaMerchantPosesV1_20: 6935856305878027763
+      LisaMerchantPosesV1_21: -6220091367847755178
+      LisaMerchantPosesV1_22: 7615633945559702556
+      LisaMerchantPosesV1_23: 4931165290009985924
+      LisaMerchantPosesV1_24: 236832022006706053
+      LisaMerchantPosesV1_25: -4410292142424435044
+      LisaMerchantPosesV1_26: 4954802374531035113
+      LisaMerchantPosesV1_27: 3109046519185832906
+      LisaMerchantPosesV1_28: -6255420373385196739
+      LisaMerchantPosesV1_29: -6884911874120466234
+      LisaMerchantPosesV1_3: 4401766095339562370
+      LisaMerchantPosesV1_30: 7984861622271439641
+      LisaMerchantPosesV1_31: -8066600208969748645
+      LisaMerchantPosesV1_32: 5046226557050518769
+      LisaMerchantPosesV1_33: 6331111082652880063
+      LisaMerchantPosesV1_34: -1718749077029085212
+      LisaMerchantPosesV1_35: 3357531936585293524
+      LisaMerchantPosesV1_36: -721142204040608897
+      LisaMerchantPosesV1_37: 6258792038944684527
+      LisaMerchantPosesV1_38: -5624976813320982717
+      LisaMerchantPosesV1_39: 1875833922057652959
+      LisaMerchantPosesV1_4: -710991631954678759
+      LisaMerchantPosesV1_40: -1414193563852959759
+      LisaMerchantPosesV1_41: 1330962472021311575
+      LisaMerchantPosesV1_42: 1672865767856175205
+      LisaMerchantPosesV1_43: -8533546436381286789
+      LisaMerchantPosesV1_44: -2394610068737051083
+      LisaMerchantPosesV1_45: 2338451135752834815
+      LisaMerchantPosesV1_46: 4519840440245313504
+      LisaMerchantPosesV1_47: 2486922601636615413
+      LisaMerchantPosesV1_48: -4975340781687758388
+      LisaMerchantPosesV1_49: -5640650480577467614
+      LisaMerchantPosesV1_5: 3254317187649372733
+      LisaMerchantPosesV1_50: 4580713078397338040
+      LisaMerchantPosesV1_51: 50638441953788361
+      LisaMerchantPosesV1_52: 4340542472208487081
+      LisaMerchantPosesV1_53: -1796149056985555077
+      LisaMerchantPosesV1_54: 4545704760401300283
+      LisaMerchantPosesV1_55: 5410002746002734311
+      LisaMerchantPosesV1_56: 8539449982701853863
+      LisaMerchantPosesV1_57: -8209585582867802433
+      LisaMerchantPosesV1_58: -4006407680301563774
+      LisaMerchantPosesV1_59: 7491937411745329757
+      LisaMerchantPosesV1_6: 285224312922078009
+      LisaMerchantPosesV1_60: -1074226661640670512
+      LisaMerchantPosesV1_61: 2197181430624527645
+      LisaMerchantPosesV1_62: 261865465009819518
+      LisaMerchantPosesV1_63: 4519091881423428723
+      LisaMerchantPosesV1_64: 1465814078296167872
+      LisaMerchantPosesV1_65: -1457872396259595073
+      LisaMerchantPosesV1_66: 2746193002846059039
+      LisaMerchantPosesV1_67: -4827915274176770160
+      LisaMerchantPosesV1_68: 4073371361222919795
+      LisaMerchantPosesV1_69: 5414922930089861417
+      LisaMerchantPosesV1_7: -3600066270133259617
+      LisaMerchantPosesV1_70: 7578725888176836495
+      LisaMerchantPosesV1_71: -4330022914542354491
+      LisaMerchantPosesV1_72: -7653384740132364305
+      LisaMerchantPosesV1_73: -2961474557502607101
+      LisaMerchantPosesV1_74: 3032733962574392217
+      LisaMerchantPosesV1_75: 7750714765795992298
+      LisaMerchantPosesV1_76: 9187462124529266918
+      LisaMerchantPosesV1_77: 8930806963911658799
+      LisaMerchantPosesV1_78: -2730578249429521272
+      LisaMerchantPosesV1_79: -6599079894651620607
+      LisaMerchantPosesV1_8: 5701089606998407350
+      LisaMerchantPosesV1_80: -6586672197126801711
+      LisaMerchantPosesV1_81: -1903777590080597166
+      LisaMerchantPosesV1_82: 1505656300887670464
+      LisaMerchantPosesV1_83: 4341167990253590331
+      LisaMerchantPosesV1_9: 5220028885057425629
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

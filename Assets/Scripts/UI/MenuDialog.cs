@@ -20,20 +20,27 @@ namespace TopDownGame.UI
             "<b>KHỞI ĐẦU</b>\nMua đồ ở lò rèn tự trang bị ngay; mở I để đổi hoặc tháo. Vào trận truyền tống bên phải sảnh để chọn vùng đã mở.\n\n" +
             "<b>ĐIỀU KHIỂN</b>\nWASD / mũi tên / chuột trái: di chuyển. Chuột phải / J: đánh.\nSpace / nút dưới gamepad: né; hồi 1 giây, miễn đòn trực tiếp 0,18 giây đầu. Q / E / R / F: kỹ năng. T: bật/tắt tự đánh.\nE ưu tiên tương tác ở gần đối tượng; có thể nhấp đúp để đến tương tác.\n\n" +
             "<b>PHÁT TRIỂN NHÂN VẬT</b>\nI: hành trang • P: tiềm năng • K: kỹ năng • Esc: đóng bảng / tạm dừng. Săn quái, nhặt đồ và lên cấp để khám phá vùng khó hơn, đối đầu Vệ Thần Rừng. Quái thường có thể hồi sinh; không cần dọn sạch mới được đi tiếp.\n\n" +
-            "<b>LƯU TIẾN TRÌNH</b>\nTiếp tục đưa bạn về sảnh và giữ tiến trình. Dùng Về màn hình chính trong menu tạm dừng để lưu trước khi rời game. Chơi mới thay thế tiến trình cũ sau khi xác nhận.";
+            "<b>LƯU TIẾN TRÌNH</b>\nCổng Về trạm nghỉ ở lối vào mỗi vùng sẽ lưu và đưa bạn về sảnh. Tiếp tục giữ tiến trình. Khi chơi mới, Vào hành trình sẽ bắt đầu bản lưu mới cho nhân vật đã chọn.";
+
+        private const string TouchHelpText =
+            "<b>KHỞI ĐẦU</b>\nKéo cần bên trái để đi. Đến gần lò rèn, kho hoặc cổng rồi chạm TƯƠNG TÁC.\n\n" +
+            "<b>CHIẾN ĐẤU</b>\nGiữ ĐÁNH để đánh thường. Chạm NÉ để lướt theo hướng đang đi. Chạm ô kỹ năng đã trang bị để dùng khi đủ mana và hết hồi chiêu.\n\n" +
+            "<b>NHÂN VẬT</b>\nDùng thanh trên cùng để mở túi đồ, kỹ năng, tiềm năng hoặc cường hóa. Có thể bật TỰ ĐÁNH và TỰ NHẶT riêng.\n\n" +
+            "<b>LƯU TIẾN TRÌNH</b>\nChạm TẠM DỪNG rồi chọn LƯU VÀ VỀ MÀN HÌNH CHÍNH khi muốn rời game.";
 
         public void ShowHelp()
         {
             ShowContent("HƯỚNG DẪN PHIÊU LƯU", frame =>
             {
-                FantasyEquipmentUI.Text(frame, "Body", HelpText, 55, 120, 950, 510, 25, null, TextAlignmentOptions.TopLeft);
+                FantasyEquipmentUI.Text(frame, "Body", MobileInputState.Enabled ? TouchHelpText : HelpText,
+                    55, 120, 950, 510, 25, null, TextAlignmentOptions.TopLeft);
                 FantasyEquipmentUI.Button(frame, "ReplayTutorial", "XEM HƯỚNG DẪN TỪNG BƯỚC", 180, 660, 700, 60, () =>
                 {
                     if (!IsOpen) return;
                     Close();
                     TutorialGuide.Show(this);
                 }, true);
-            });
+            }, MobileInputState.Enabled ? "ĐÓNG" : "ĐÓNG  •  ESC");
         }
 
         public void Show(string title, string body, string confirmLabel = null, UnityAction confirm = null, string closeLabel = null)

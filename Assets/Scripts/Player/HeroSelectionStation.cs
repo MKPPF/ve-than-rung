@@ -6,21 +6,14 @@ using UnityEngine;
 namespace TopDownGame.Player
 {
     /// <summary>
-    /// Interactive shrine in the Lobby allowing the player to open the Hero Selection
-    /// panel and switch between Forest Warrior, Thanh Giong, and Son Tinh.
+    /// Opens the hero gallery at the Lobby shrine.
     /// </summary>
     [RequireComponent(typeof(Collider2D))]
     public sealed class HeroSelectionStation : MonoBehaviour, IInteractable
     {
         [SerializeField] private HeroSelectionUI selectionUI;
 
-        public string InteractionPrompt =>
-            (ThanhGiongHeroController.IsHeroUnlocked(HeroCharacterId.Koalaoke) ||
-             ThanhGiongHeroController.IsHeroUnlocked(HeroCharacterId.AnDuongVuong) ||
-             ThanhGiongHeroController.IsHeroUnlocked(HeroCharacterId.ThanhGiong) ||
-             ThanhGiongHeroController.IsHeroUnlocked(HeroCharacterId.SonTinh))
-                ? "E / Nhấp đúp - Đài Anh Hùng (Chọn Koalaoke / An Dương Vương / Sơn Tinh / Thánh Gióng)"
-                : "E / Nhấp đúp - Đài Anh Hùng (Xem điều kiện mở khóa Anh Hùng)";
+        public string InteractionPrompt => "E / Nhấp đúp - Đài Anh Hùng";
         public string Prompt => InteractionPrompt;
         public bool CanInteract => true;
 

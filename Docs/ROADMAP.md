@@ -8,6 +8,23 @@ Luôn dùng kèm `CLAUDE.md` và `Assets/Scripts/README.md`.
 
 ## 1. Hiện trạng đã đối chiếu
 
+### Chơi trực tuyến
+
+- Tài khoản online, sảnh chat và lời thách đấu có từ menu chính và Trạm nghỉ Tán Rừng.
+- Trạm nghỉ hiển thị nhân vật và chuyển động của người chơi cùng máy chủ. Chạm hoặc nhấp nhân vật để mở nhắn riêng.
+- Khi cả hai vào đấu trường riêng, máy chủ đồng bộ chuyển động, sát thương và kết quả trận.
+- [Cách chơi và chạy máy chủ](ONLINE_PLAY.md).
+
+### Mở rộng Trạm nghỉ Tán Rừng
+
+- Lisa bán đồ đi đường và khoáng sản, tinh luyện nguyên liệu thành Tinh hoa
+  cường hóa và quản lý vòng quay từ cùng một menu. Vật phẩm nằm trong bảng
+  mua hàng. Hai khách ghé quầy theo tuyến riêng. Trạm ngựa có quầy riêng.
+- Vàng, số lượng vật phẩm, món gán dùng nhanh và quyền sở hữu ngựa theo bản lưu.
+  Lượt quay lưu phần thưởng ngay khi xác nhận.
+- Kiểm tra mua và dùng vật phẩm, đổi mục khi đang quay, lời rao của hai NPC,
+  tải lại tiến trình và cưỡi ngựa.
+
 - Luồng scene hiện tại: `MainMenu → Lobby → Map01 → Map02 → Map03 → BossMap01
   → CaveMap01 → Lobby`.
 - Sáu quái thường: Slime, Goblin, Archer, Mage, Tank, Crystal Scorpion; một boss:
@@ -80,6 +97,9 @@ Chèn đoạn này trước prompt của từng hạng mục:
 ## 3. Thứ tự triển khai đề xuất
 
 ### [-] AI1 — Nhận diện cử chỉ tay để di chuyển và dùng kỹ năng (20/10/2026)
+
+Bản có Lisa dùng thanh phím tắt hình vẽ ở mép dưới sảnh. Nút bàn tay mở webcam
+trong game, tự khởi chạy model đã có. Cần nghiệm thu nhận diện trên webcam thật.
 
 Theo yêu cầu đồ án AI: thu dữ liệu HaGRID/webcam, tự train MLP phân loại năm
 tư thế tay, chạy suy luận webcam và gửi input cho Unity. Tay di chuyển dùng
@@ -185,6 +205,28 @@ V11: đồng bộ animation với chuyển động hiển thị, giữ hướng 
 tốc ngắn; giữ di chuyển bốn hướng và bộ hình đang dùng. Đã quay trước/sau,
 56/56 EditMode, 54/54 PlayMode và validator đạt; cần người chơi đánh giá
 cảm giác thực tế. Xem Docs/Verification/PLAYER_WALK_V11_VERIFICATION.md.
+
+07/12/2026 — Chiến Binh Rừng, An Dương Vương, Sơn Tinh và Thánh Gióng dùng
+sprite mới cho bước chạy theo hướng, thế đứng, đánh thường và tụ lực. Bước chạy
+bám quãng đường hiển thị. Chiến Mã có riêng chu kỳ phi và tư thế đánh trên yên.
+Xem [kiểm tra lần làm mới nhân vật](Verification/HUMAN_HEROES_VERIFICATION.md).
+
+Lượt hoàn thiện kế tiếp tạo ba nhịp bước và tư thế phanh riêng, cùng các
+khung Q/E/R/F nhìn ngang, nhìn trước và nhìn sau cho ba anh hùng đặc trưng.
+Chiến Binh Rừng là mốc đối chiếu tốc độ và nhịp chạy.
+
+Chiến Binh Rừng mặc định đã dùng lại bộ sprite chibi và animation do prefab
+tham chiếu.
+
+08/12/2026 — Ba anh hùng người dùng chu kỳ đi bộ 16 tư thế mỗi hướng từ
+Blender, với ba độ dài bước để tăng tốc và thu chân khi dừng. Pha bước theo
+quãng đường đã qua va chạm. Xem
+[kiểm tra chuyển động trong Map01](Verification/HUMAN_HEROES_VERIFICATION.md).
+
+Đài Anh Hùng có Chiến Binh Rừng, Thánh Gióng, Sơn Tinh và An Dương Vương.
+Ba anh hùng đặc trưng dùng hiệu ứng động theo hướng vung, đường di chuyển
+và điểm chạm. Save từng chọn Koalaoke chuyển về Chiến Binh Rừng.
+[Chi tiết bộ chiêu và kết quả kiểm tra](Verification/HUMAN_HEROES_VERIFICATION.md#nhịp-ra-đòn-và-danh-sách-anh-hùng).
 
 ### [-] G1 — Dodge roll có i-frame
 
@@ -453,14 +495,27 @@ trong batch kể cả chạy riêng trước khi Map02 được load. Giữ `[-]
 đóng lỗi hồi quy và kiểm tra cảm giác giao chiến thủ công theo loadout.
 Chi tiết, ảnh, nguồn art imagegen và giới hạn: `Docs/Verification/MAP02_V3_VERIFICATION.md`.
 
-### [-] U1 — AudioManager và audio event
+### [x] U1 — AudioManager và audio event
+
+Bản 5.2.1 có sáu bản nhạc, ba lớp môi trường và 30 clip hiệu ứng gốc. Builder
+tạo cue và gắn clip. Music/Ambient đổi theo vùng, dùng chung loop rừng giữa
+Map01–03. Đòn đánh, kỹ năng, bước chân, loot, lên cấp, rương, cổng và nút giao
+diện phát âm qua các bus hiện có.
+
+Bản cập nhật thư viện dùng sáu tác phẩm CC0, ba lớp âm môi trường và 32 hiệu
+ứng CC0, gồm cả hai âm của kiếm xoay. Nhạc rừng dài hơn, cảnh an toàn dịu hơn,
+cảnh boss giữ tiết tấu dồn dập. Hạ bước chân, UI và tiếng quái, giới hạn bớt
+số hiệu ứng chồng nhau. [Nguồn và tác giả](../Tools/GameAudio/README.md)
+
+Lượt phối âm hành động thay nhạc menu, trạm, rừng và Khe Nứt, đồng thời dùng
+gió nền nhẹ ở trạm và rừng. Kỹ năng thường, chiêu riêng và đòn quái phát theo
+mốc vung, phóng, va chạm hoặc áp dụng hiệu ứng. [Nguồn và tác giả](../Tools/GameAudio/README.md)
 
 22/10/2026 — Rà soát phát hiện fade ghi đè âm lượng vừa chỉnh, các lần chuyển
 nhanh có thể giữ loop cũ, và nguồn âm thanh thứ 19 trở đi chưa được kích hoạt.
 Đã sửa arbitration/gain/pool, tránh restart cùng cue, bỏ entry clip null và cảnh
 báo một lần khi cue không có clip. Sáu test dùng clip tổng hợp đã đạt trong
-lượt 105/105 PlayMode sau hai lượt dựng + validator. Nhạc/ambient trong
-Resources hiện vẫn là placeholder, chưa có bộ theme theo vùng đã nghiệm thu.
+lượt 105/105 PlayMode sau hai lượt dựng và validator.
 
 **Phụ thuộc:** baseline ổn định.
 

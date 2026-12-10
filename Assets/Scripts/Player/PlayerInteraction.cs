@@ -21,13 +21,35 @@ namespace TopDownGame.Player
 
         public bool HasTarget => currentTarget != null && currentTarget.CanInteract;
         public float InteractionRadius => interactionRadius;
-        public string CurrentPrompt => HasTarget ? currentTarget.InteractionPrompt : string.Empty;
+        public string CurrentPrompt
+        {
+            get
+            {
+                string prompt = HasTarget ? currentTarget.InteractionPrompt : string.Empty;
+                return MobileInputState.Enabled ? prompt.Replace("E / Nhấp đúp", "TƯƠNG TÁC")
+                    .Replace("E -", "TƯƠNG TÁC -").Replace("E:", "TƯƠNG TÁC:") : prompt;
+            }
+        }
+
+        /// <summary>Refreshes proximity when a touch interaction is requested.</summary>
+        public bool TryInteractFromTouch()
+        {
+            PlayerHealth health = GetComponent<PlayerHealth>();
+            if (!isActiveAndEnabled || GameplayState.IsInputBlocked || GameplayState.ModalClosedThisFrame ||
+                Time.timeScale <= 0f || (health != null && !health.IsAlive) ||
+                GetComponent<PlayerDodge>()?.IsDodging == true) return false;
+            RefreshTarget();
+            if (!HasTarget) return false;
+            pendingDoubleClickTarget = null;
+            currentTarget.Interact(this);
+            return true;
+        }
 
         private void Update()
         {
             if (GameplayState.IsInputBlocked || Time.timeScale <= 0f || GetComponent<PlayerDodge>()?.IsDodging == true) return;
             RefreshTarget();
-            if (worldDoubleClickEnabled) HandleWorldDoubleClick();
+            if (worldDoubleClickEnabled && !MobileInputState.Enabled) HandleWorldDoubleClick();
             TryCompletePendingInteraction();
 
             if (HasTarget && Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)

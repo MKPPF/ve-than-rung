@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TopDownGame.Audio;
 using TopDownGame.Combat;
 using TopDownGame.Player;
 using UnityEngine;
@@ -48,6 +49,7 @@ namespace TopDownGame.Skills
             float dashSpeed = dashDistance / Mathf.Max(0.05f, dashDuration);
             Vector2 effectPosition = start;
             float nextEcho = 0f;
+            bool dashStarted = false;
             while (elapsed < dashDuration)
             {
                 yield return new WaitForFixedUpdate();
@@ -72,11 +74,15 @@ namespace TopDownGame.Skills
                     body.MovePosition(effectPosition);
                 }
 
-                DamageAt(effectPosition, hitTargets);
-                if ((effectPosition - previousPosition).sqrMagnitude <= 0.000001f)
+                bool advanced = (effectPosition - previousPosition).sqrMagnitude > 0.000001f;
+                if (advanced && !dashStarted)
                 {
-                    break;
+                    dashStarted = true;
+                    GameAudioManager.PlayCue("Skill_IceDash", previousPosition);
                 }
+
+                DamageAt(effectPosition, hitTargets);
+                if (!advanced) break;
             }
 
             // Wait for the final MovePosition before sampling the landing point
@@ -98,8 +104,11 @@ namespace TopDownGame.Skills
                 int id = hit.transform.root.gameObject.GetHashCode();
                 if (!hit.CompareTag("Player") && target != null && target.IsAlive && hitTargets.Add(id))
                 {
+                    Vector2 contact = hit.ClosestPoint(position);
+                    if (hitTargets.Count == 1)
+                        GameAudioManager.PlayCue("Skill_IceImpact", contact);
                     target.TakeDamage(new DamageInfo(ScaledDamage(), gameObject,
-                        hit.ClosestPoint(position), hit.transform.position - transform.position, 4f));
+                        contact, hit.transform.position - transform.position, 4f));
                     TopDownGame.Enemies.EnemyMovement enemyMovement =
                         hit.GetComponentInParent<TopDownGame.Enemies.EnemyMovement>();
                     enemyMovement?.ApplySlow(0.5f, 2f + Level * 0.25f);

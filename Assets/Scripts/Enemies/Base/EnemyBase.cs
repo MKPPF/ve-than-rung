@@ -2,6 +2,7 @@ using UnityEngine;
 using TopDownGame.Maps;
 using TopDownGame.Enemies.Progression;
 using TopDownGame.Core;
+using TopDownGame.Audio;
 
 namespace TopDownGame.Enemies
 {
@@ -24,6 +25,7 @@ namespace TopDownGame.Enemies
         private float nextPatrolDecision;
         private float nextLogicUpdate;
         private float nextTargetSearch;
+        private bool playerWasNearby;
         private const float PatrolRadius = 2.4f;
         private const float LeashRadius = 5.5f;
 
@@ -83,6 +85,7 @@ namespace TopDownGame.Enemies
 
             if (Target == null)
             {
+                playerWasNearby = false;
                 if (Time.time >= nextTargetSearch)
                 {
                     nextTargetSearch = Time.time + 1f;
@@ -94,6 +97,20 @@ namespace TopDownGame.Enemies
 
             float targetDistance = Vector2.Distance(transform.position,
                 Target.position);
+            if (Profile?.IsElite == true && data.Archetype != EnemyArchetype.Boss)
+            {
+                float noticeRadius = Mathf.Min(DetectionRange, 7f);
+                if (!playerWasNearby && !GameplayState.IsPaused && targetDistance < noticeRadius &&
+                    ForestCombatGeometry.HasClearPath(transform.position, Target.position))
+                {
+                    playerWasNearby = true;
+                    GameAudioManager.PlayCue("Enemy_Elite", transform.position);
+                }
+                else if (playerWasNearby && targetDistance > noticeRadius + 2f)
+                {
+                    playerWasNearby = false;
+                }
+            }
             bool farFromPlayer = targetDistance > DetectionRange * 1.6f;
             if (farFromPlayer && Time.time < nextLogicUpdate) return;
             nextLogicUpdate = farFromPlayer ? Time.time + 0.18f : Time.time;
@@ -109,6 +126,12 @@ namespace TopDownGame.Enemies
             NextAttackTime = Time.time + AttackCooldown * Mathf.Max(0.1f, multiplier);
         }
 
+        internal void PlayAttackCue(string cue = "Enemy_Attack", Vector2? position = null)
+        {
+            if (Health == null || !Health.IsAlive || GameplayState.IsPaused) return;
+            GameAudioManager.PlayCue(cue, position ?? (Vector2)transform.position);
+        }
+
         public void ResetForSpawn(Vector2 spawnPosition, int enemyLevel,
             EnemyVariant variant)
         {
@@ -119,6 +142,7 @@ namespace TopDownGame.Enemies
             nextPatrolDecision = Time.time + Random.Range(0.35f, 1.1f);
             nextLogicUpdate = 0f;
             nextTargetSearch = 0f;
+            playerWasNearby = false;
             NextAttackTime = Time.time + Random.Range(0.15f, 0.65f);
             Movement.ResetMotion();
             Profile.Configure(data, enemyLevel, variant);

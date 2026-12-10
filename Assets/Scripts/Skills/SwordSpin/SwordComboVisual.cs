@@ -13,6 +13,7 @@ namespace TopDownGame.Skills
         private SpriteRenderer slash;
         private float elapsed,beatDuration,diameter;
         private bool active;
+        private bool contactPlayedThisBeat;
         public int Beats { get; private set; }
         public static event System.Action<bool> FeedbackPlayed;
 
@@ -28,6 +29,7 @@ namespace TopDownGame.Skills
         public void Pulse(int index,float interval,Vector2 aim)
         {
             if(profile==null || actor==null) return;
+            contactPlayedThisBeat = false;
             Beats++;elapsed=0;beatDuration=Mathf.Max(.06f,interval);active=true;
             actor.GetComponent<PlayerCharacterAnimator>()?.PlaySwordStrike(profile,index,aim,beatDuration);
             float angle=Mathf.Atan2(aim.y,aim.x)*Mathf.Rad2Deg;
@@ -41,7 +43,9 @@ namespace TopDownGame.Skills
         public void Contact(Vector3 point)
         {
             SkillEffect.SpawnBurst(point,new Color(1f,.87f,.53f),.38f,.14f);
-            GameAudioManager.EnsureExists().Play(profile.HitCue,point);
+            if (contactPlayedThisBeat) return;
+            contactPlayedThisBeat = true;
+            GameAudioManager.EnsureExists().Play(profile.HitCue, point);
             FeedbackPlayed?.Invoke(true);
         }
 

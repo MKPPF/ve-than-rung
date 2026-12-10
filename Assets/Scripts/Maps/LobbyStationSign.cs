@@ -1,3 +1,4 @@
+using TopDownGame.Core;
 using UnityEngine;
 
 namespace TopDownGame.Maps
@@ -34,7 +35,9 @@ namespace TopDownGame.Maps
             var portal = station.GetComponent<LobbyPortal>();
             bool departing = portal != null && portal.IsTransporting;
             if (titleRenderer != null) titleRenderer.enabled = !departing;
-            if (portal != null) prompt.text = "BƯỚC VÀO VÒNG ĐÁ";
+            string instruction = portal != null ? "BƯỚC VÀO VÒNG ĐÁ" :
+                MobileInputState.Enabled ? "TƯƠNG TÁC" : "E  /  NHẤP ĐÚP";
+            if (prompt.text != instruction) prompt.text = instruction;
             prompt.gameObject.SetActive(!departing && distance < 2.2f);
         }
     }

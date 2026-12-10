@@ -2,15 +2,10 @@ using UnityEngine;
 
 namespace TopDownGame.Player
 {
-    /// <summary>
-    /// Generates and provides runtime sprites for the default Forest Warrior hero:
-    /// blue-hooded and cloaked adventurer with golden trim and leather boots,
-    /// and the four core elemental starting skill icons.
-    /// </summary>
+    /// <summary>Resolves the original Forest Warrior appearance for players without a serialized visual reference.</summary>
     public static class ForestWarriorVisualFactory
     {
-        private static Sprite portraitSprite;
-        private static readonly Sprite[] skillIcons = new Sprite[4];
+        private static Sprite fallbackPortrait;
 
         private static readonly Color OutlineDark = new Color(0.12f, 0.08f, 0.05f, 1f);
         private static readonly Color HoodBlue = new Color(0.02f, 0.27f, 0.54f, 1f);
@@ -29,12 +24,6 @@ namespace TopDownGame.Player
 
         public static Sprite GetHeroPortraitSprite()
         {
-            if (IsValidSprite(portraitSprite))
-            {
-                return portraitSprite;
-            }
-
-            // 1. Try to fetch the authored idle sprite from the PlayerCharacterAnimator in scene
             GameObject player = GameObject.FindGameObjectWithTag("Player");
             if (player != null)
             {
@@ -42,62 +31,29 @@ namespace TopDownGame.Player
                 if (animator != null && IsValidSprite(animator.IdleSprite) &&
                     !ThanhGiongHeroController.IsCustomHeroSprite(animator.IdleSprite))
                 {
-                    portraitSprite = animator.IdleSprite;
-                    return portraitSprite;
+                    return animator.IdleSprite;
                 }
             }
 
 #if UNITY_EDITOR
-            // 2. In Unity Editor, load the authored Idle_00 frame or Player.png
             Sprite idleAsset = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>(
                 "Assets/Art/Generated/Characters/PlayerV2/Idle_00.png");
             if (idleAsset != null)
             {
-                portraitSprite = idleAsset;
-                return portraitSprite;
+                return idleAsset;
             }
 
             Sprite playerAsset = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>(
                 "Assets/Art/Generated/Characters/Player.png");
             if (playerAsset != null)
             {
-                portraitSprite = playerAsset;
-                return portraitSprite;
+                return playerAsset;
             }
 #endif
 
-            // 3. Fallback procedural portrait matching the blue hood & adventurer appearance
-            portraitSprite = BuildDedicatedPortraitSprite();
-            return portraitSprite;
-        }
-
-        public static Sprite GetSkillIcon(int slotIndex)
-        {
-            int clamped = Mathf.Clamp(slotIndex, 0, 3);
-            if (IsValidSprite(skillIcons[clamped]))
-            {
-                return skillIcons[clamped];
-            }
-
-#if UNITY_EDITOR
-            string iconName = clamped switch
-            {
-                0 => "Fireball",
-                1 => "IceDash",
-                2 => "SwordSpin",
-                _ => "LightningStrike"
-            };
-            Sprite loaded = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>(
-                "Assets/Art/Generated/SkillIcons/" + iconName + ".png");
-            if (loaded != null)
-            {
-                skillIcons[clamped] = loaded;
-                return loaded;
-            }
-#endif
-
-            skillIcons[clamped] = BuildSkillIcon(clamped);
-            return skillIcons[clamped];
+            if (!IsValidSprite(fallbackPortrait))
+                fallbackPortrait = BuildDedicatedPortraitSprite();
+            return fallbackPortrait;
         }
 
         private static Sprite BuildDedicatedPortraitSprite()
@@ -137,44 +93,6 @@ namespace TopDownGame.Player
             DrawCircle(pixels, size, size, 87, 98, 2.5f, OutlineDark);
             DrawCircle(pixels, size, size, 74, 99, 1f, Color.white);
             DrawCircle(pixels, size, size, 88, 99, 1f, Color.white);
-
-            tex.SetPixels(pixels);
-            tex.Apply(false, false);
-            return Sprite.Create(tex, new Rect(0f, 0f, size, size), new Vector2(0.5f, 0.5f), 100f);
-        }
-
-        private static Sprite BuildSkillIcon(int slotIndex)
-        {
-            const int size = 64;
-            Texture2D tex = CreateBlankTexture(size, size, "ForestSkillIcon_" + slotIndex);
-            Color[] pixels = new Color[size * size];
-
-            Color bg = new Color(0.10f, 0.12f, 0.18f, 1f);
-            Color border = TrimGold;
-            DrawRoundedBox(pixels, size, size, 1, 1, size - 2, size - 2, bg, border);
-
-            switch (slotIndex)
-            {
-                case 0: // Fireball (Cầu Lửa)
-                    DrawCircle(pixels, size, size, 32, 32, 16f, new Color(1f, 0.45f, 0.1f, 1f));
-                    DrawCircle(pixels, size, size, 32, 32, 10f, new Color(1f, 0.85f, 0.2f, 1f));
-                    DrawCircle(pixels, size, size, 32, 32, 4f, Color.white);
-                    break;
-                case 1: // IceDash (Lướt Băng)
-                    DrawThickLine(pixels, size, size, new Vector2(16, 20), new Vector2(48, 44), 6f, new Color(0.3f, 0.8f, 1f, 1f));
-                    DrawThickLine(pixels, size, size, new Vector2(22, 22), new Vector2(42, 42), 3f, Color.white);
-                    break;
-                case 2: // SwordSpin (Kiếm Luân)
-                    DrawCircle(pixels, size, size, 32, 32, 15f, new Color(0.85f, 0.75f, 0.3f, 1f));
-                    DrawCircle(pixels, size, size, 32, 32, 9f, bg);
-                    DrawThickLine(pixels, size, size, new Vector2(18, 18), new Vector2(46, 46), 4f, Color.white);
-                    break;
-                default: // LightningStrike (Thiên Lôi)
-                    DrawThickLine(pixels, size, size, new Vector2(36, 52), new Vector2(26, 32), 4f, new Color(0.95f, 0.95f, 0.35f, 1f));
-                    DrawThickLine(pixels, size, size, new Vector2(26, 32), new Vector2(38, 32), 4f, new Color(0.95f, 0.95f, 0.35f, 1f));
-                    DrawThickLine(pixels, size, size, new Vector2(38, 32), new Vector2(28, 12), 4f, Color.white);
-                    break;
-            }
 
             tex.SetPixels(pixels);
             tex.Apply(false, false);

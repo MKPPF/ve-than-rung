@@ -10,9 +10,11 @@ namespace TopDownGame.Audio
         Ui
     }
 
+    /// <summary>Defines a sound and its playback limits without consuming gameplay's random sequence.</summary>
     [CreateAssetMenu(menuName = "Top Down Game/Audio Cue", fileName = "AudioCue")]
     public sealed class AudioCue : ScriptableObject
     {
+        private static readonly System.Random Variation = new System.Random();
         [SerializeField] private AudioClip[] clips;
         [SerializeField] private AudioBus bus = AudioBus.Sfx;
         [SerializeField, Range(0f, 1f)] private float volume = 1f;
@@ -28,8 +30,8 @@ namespace TopDownGame.Audio
         public bool Spatial => spatial && bus != AudioBus.Music && bus != AudioBus.Ui;
         public float MinimumDistance => minimumDistance;
         public float MaximumDistance => Mathf.Max(minimumDistance, maximumDistance);
-        public float RandomPitch => Random.Range(Mathf.Min(pitchRange.x, pitchRange.y),
-            Mathf.Max(pitchRange.x, pitchRange.y));
+        public bool HasPlayableClip => clips != null && System.Array.Exists(clips, clip => clip != null);
+        public float RandomPitch => Mathf.Lerp(pitchRange.x, pitchRange.y, (float)Variation.NextDouble());
         public AudioClip RandomClip
         {
             get
@@ -38,7 +40,7 @@ namespace TopDownGame.Audio
                 int count = 0;
                 foreach (AudioClip clip in clips) if (clip != null) count++;
                 if (count == 0) return null;
-                int selected = Random.Range(0, count);
+                int selected = Variation.Next(count);
                 foreach (AudioClip clip in clips)
                     if (clip != null && selected-- == 0) return clip;
                 return null;

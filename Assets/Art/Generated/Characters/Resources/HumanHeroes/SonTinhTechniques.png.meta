@@ -1,0 +1,559 @@
+fileFormatVersion: 2
+guid: e9678e00dd473e746a068f029babb99d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -301794320101466227
+    second: SonTinhTechniques_0
+  - first:
+      213: -6486118553477268221
+    second: SonTinhTechniques_1
+  - first:
+      213: -6284184003766598958
+    second: SonTinhTechniques_2
+  - first:
+      213: -5416698453058463077
+    second: SonTinhTechniques_3
+  - first:
+      213: 2921626499952681267
+    second: SonTinhTechniques_4
+  - first:
+      213: -3403809182450337450
+    second: SonTinhTechniques_5
+  - first:
+      213: -3169540427213059601
+    second: SonTinhTechniques_6
+  - first:
+      213: -630986700060021573
+    second: SonTinhTechniques_7
+  - first:
+      213: -8282982180181563360
+    second: SonTinhTechniques_8
+  - first:
+      213: -3742710233711329870
+    second: SonTinhTechniques_9
+  - first:
+      213: 4496768399316080688
+    second: SonTinhTechniques_10
+  - first:
+      213: 8311758074152652072
+    second: SonTinhTechniques_11
+  - first:
+      213: 2682587783708787288
+    second: SonTinhTechniques_12
+  - first:
+      213: -6217699592111528696
+    second: SonTinhTechniques_13
+  - first:
+      213: 5787244835122236315
+    second: SonTinhTechniques_14
+  - first:
+      213: 174187302409735417
+    second: SonTinhTechniques_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SonTinhTechniques_0
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 308
+        width: 58
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8f1f133aafcfcbf0800000000000000
+      internalID: -301794320101466227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinhTechniques_1
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 308
+        width: 64
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30dbae06a8dacf5a0800000000000000
+      internalID: -6486118553477268221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinhTechniques_2
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 308
+        width: 49
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d2cc4091f71ac8a0800000000000000
+      internalID: -6284184003766598958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinhTechniques_3
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 308
+        width: 69
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9ada02b47504d4b0800000000000000
+      internalID: -5416698453058463077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinhTechniques_4
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 212
+        width: 68
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3312c0082d3bb8820800000000000000
+      internalID: 2921626499952681267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinhTechniques_5
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 212
+        width: 74
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 659b5dc259d33c0d0800000000000000
+      internalID: -3403809182450337450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinhTechniques_6
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 212
+        width: 70
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe9c9be36c78304d0800000000000000
+      internalID: -3169540427213059601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinhTechniques_7
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 212
+        width: 72
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbc2dec70f84e37f0800000000000000
+      internalID: -630986700060021573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinhTechniques_8
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 116
+        width: 60
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 028236d979fec0d80800000000000000
+      internalID: -8282982180181563360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinhTechniques_9
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 116
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bdba664fd83f0cc0800000000000000
+      internalID: -3742710233711329870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinhTechniques_10
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 116
+        width: 62
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 038df66c80bb76e30800000000000000
+      internalID: 4496768399316080688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinhTechniques_11
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 116
+        width: 60
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82d8adc4eeb495370800000000000000
+      internalID: 8311758074152652072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinhTechniques_12
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 20
+        width: 51
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 852c3c650677a3520800000000000000
+      internalID: 2682587783708787288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinhTechniques_13
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 20
+        width: 55
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 805e91ce92b46b9a0800000000000000
+      internalID: -6217699592111528696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinhTechniques_14
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 20
+        width: 78
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9bcca1f38c605050800000000000000
+      internalID: 5787244835122236315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SonTinhTechniques_15
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 20
+        width: 74
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fc048cbd66da6200800000000000000
+      internalID: 174187302409735417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SonTinhTechniques_0: -301794320101466227
+      SonTinhTechniques_1: -6486118553477268221
+      SonTinhTechniques_10: 4496768399316080688
+      SonTinhTechniques_11: 8311758074152652072
+      SonTinhTechniques_12: 2682587783708787288
+      SonTinhTechniques_13: -6217699592111528696
+      SonTinhTechniques_14: 5787244835122236315
+      SonTinhTechniques_15: 174187302409735417
+      SonTinhTechniques_2: -6284184003766598958
+      SonTinhTechniques_3: -5416698453058463077
+      SonTinhTechniques_4: 2921626499952681267
+      SonTinhTechniques_5: -3403809182450337450
+      SonTinhTechniques_6: -3169540427213059601
+      SonTinhTechniques_7: -630986700060021573
+      SonTinhTechniques_8: -8282982180181563360
+      SonTinhTechniques_9: -3742710233711329870
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

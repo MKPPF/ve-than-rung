@@ -1,4 +1,5 @@
 using TMPro;
+using TopDownGame.Audio;
 using TopDownGame.Core;
 using TopDownGame.Skills;
 using UnityEngine;
@@ -79,10 +80,13 @@ namespace TopDownGame.Player
 
         public bool TryDodge(Vector2 intent)
         {
+            var hero = GetComponent<ThanhGiongHeroController>();
+            var combat = GetComponent<PlayerCombat>();
             if (!isActiveAndEnabled || movement == null || !movement.isActiveAndEnabled || health == null || !health.IsAlive ||
                 active || CooldownRemaining > 0f || movement.IsMovementLocked || Time.timeScale <= 0f ||
                 GameplayState.IsInputBlocked || GameplayState.ModalClosedThisFrame ||
-                GetComponent<PlayerCombat>()?.IsAttacking == true || GetComponent<SkillCastController>()?.IsCasting == true) return false;
+                (hero?.IsCustomHeroActive == true ? hero.IsExecutingSkill || combat?.IsWindingUpAttack == true :
+                    combat?.IsAttacking == true) || GetComponent<SkillCastController>()?.IsCasting == true) return false;
             GameObject selection = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
             if (selection != null && (selection.GetComponent<TMP_InputField>() != null || selection.GetComponent<InputField>() != null)) return false;
             if (intent.sqrMagnitude <= 0.001f) intent = movement.MoveDirection;
@@ -94,6 +98,7 @@ namespace TopDownGame.Player
             movement.LockMovement(duration);
             health.BeginDodgeInvulnerability(InvulnerabilityDuration);
             characterAnimator?.PlayDodge(Direction, duration);
+            GameAudioManager.PlayCue("Player_Dodge", transform.position);
             return true;
         }
 

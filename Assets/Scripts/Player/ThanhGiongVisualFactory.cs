@@ -164,6 +164,8 @@ namespace TopDownGame.Player
 
         public static Sprite GetHeroPortraitSprite()
         {
+            Sprite portrait = HumanHeroArt.Get(HeroCharacterId.ThanhGiong)?.Portrait;
+            if (portrait != null) return portrait;
             if (IsValidSprite(portraitSprite))
             {
                 return portraitSprite;

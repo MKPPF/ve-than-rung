@@ -1,0 +1,663 @@
+fileFormatVersion: 2
+guid: ba1ec2e0bd60739479419623dcf012fe
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1799324473275181367
+    second: AnDuongVuongChibiAction_0
+  - first:
+      213: 3595212463029031827
+    second: AnDuongVuongChibiAction_1
+  - first:
+      213: -4024546067403081325
+    second: AnDuongVuongChibiAction_2
+  - first:
+      213: -1474865366763710075
+    second: AnDuongVuongChibiAction_3
+  - first:
+      213: 6957995654839085723
+    second: AnDuongVuongChibiAction_4
+  - first:
+      213: 8591391650652377224
+    second: AnDuongVuongChibiAction_5
+  - first:
+      213: -992325454236658107
+    second: AnDuongVuongChibiAction_6
+  - first:
+      213: 3608839192578095599
+    second: AnDuongVuongChibiAction_7
+  - first:
+      213: 1787616751417008057
+    second: AnDuongVuongChibiAction_8
+  - first:
+      213: -4194247920223736550
+    second: AnDuongVuongChibiAction_9
+  - first:
+      213: 8833690070278906021
+    second: AnDuongVuongChibiAction_10
+  - first:
+      213: 7874551441837922318
+    second: AnDuongVuongChibiAction_11
+  - first:
+      213: 1262028057864031635
+    second: AnDuongVuongChibiAction_12
+  - first:
+      213: 7300418362892608021
+    second: AnDuongVuongChibiAction_13
+  - first:
+      213: -5303719786588801974
+    second: AnDuongVuongChibiAction_14
+  - first:
+      213: 2859206804503113778
+    second: AnDuongVuongChibiAction_15
+  - first:
+      213: 1489896170962341345
+    second: AnDuongVuongChibiAction_16
+  - first:
+      213: -8920893808788012622
+    second: AnDuongVuongChibiAction_17
+  - first:
+      213: -7661709882093243612
+    second: AnDuongVuongChibiAction_18
+  - first:
+      213: 6085477957573071059
+    second: AnDuongVuongChibiAction_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: AnDuongVuongChibiAction_0
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 529
+        width: 67
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c614cebce38707e0800000000000000
+      internalID: -1799324473275181367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiAction_1
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 529
+        width: 64
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39317e6dfa2c4e130800000000000000
+      internalID: 3595212463029031827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiAction_2
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 529
+        width: 71
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3997e36bca0f528c0800000000000000
+      internalID: -4024546067403081325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiAction_3
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 529
+        width: 67
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 589d58a53c9388be0800000000000000
+      internalID: -1474865366763710075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiAction_4
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 401
+        width: 67
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9a256bde24cf8060800000000000000
+      internalID: 6957995654839085723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiAction_5
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 401
+        width: 64
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8805467ef21ca3770800000000000000
+      internalID: 8591391650652377224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiAction_6
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 401
+        width: 72
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54655a6c14d8a32f0800000000000000
+      internalID: -992325454236658107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiAction_7
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 401
+        width: 67
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe9ff1d002c251230800000000000000
+      internalID: 3608839192578095599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiAction_8
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 273
+        width: 67
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bf9fb6d6f3eec810800000000000000
+      internalID: 1787616751417008057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiAction_9
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 273
+        width: 64
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1da4271db90bc5c0800000000000000
+      internalID: -4194247920223736550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiAction_10
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 273
+        width: 71
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a0aed6e052979a70800000000000000
+      internalID: 8833690070278906021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiAction_11
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 273
+        width: 67
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e081a40b0d6084d60800000000000000
+      internalID: 7874551441837922318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiAction_12
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 145
+        width: 67
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39dcf8505df938110800000000000000
+      internalID: 1262028057864031635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiAction_13
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 145
+        width: 64
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 512e3ff52db405560800000000000000
+      internalID: 7300418362892608021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiAction_14
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 145
+        width: 67
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a44f92454f66566b0800000000000000
+      internalID: -5303719786588801974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiAction_15
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 145
+        width: 67
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 230b9c1a071fda720800000000000000
+      internalID: 2859206804503113778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiAction_16
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 17
+        width: 67
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1edcc667cac2da410800000000000000
+      internalID: 1489896170962341345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiAction_17
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 17
+        width: 64
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b18538885e923480800000000000000
+      internalID: -8920893808788012622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiAction_18
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 17
+        width: 71
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4237bb9a4732ca590800000000000000
+      internalID: -7661709882093243612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnDuongVuongChibiAction_19
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 17
+        width: 67
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d0dc9dc5f5f37450800000000000000
+      internalID: 6085477957573071059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      AnDuongVuongChibiAction_0: -1799324473275181367
+      AnDuongVuongChibiAction_1: 3595212463029031827
+      AnDuongVuongChibiAction_10: 8833690070278906021
+      AnDuongVuongChibiAction_11: 7874551441837922318
+      AnDuongVuongChibiAction_12: 1262028057864031635
+      AnDuongVuongChibiAction_13: 7300418362892608021
+      AnDuongVuongChibiAction_14: -5303719786588801974
+      AnDuongVuongChibiAction_15: 2859206804503113778
+      AnDuongVuongChibiAction_16: 1489896170962341345
+      AnDuongVuongChibiAction_17: -8920893808788012622
+      AnDuongVuongChibiAction_18: -7661709882093243612
+      AnDuongVuongChibiAction_19: 6085477957573071059
+      AnDuongVuongChibiAction_2: -4024546067403081325
+      AnDuongVuongChibiAction_3: -1474865366763710075
+      AnDuongVuongChibiAction_4: 6957995654839085723
+      AnDuongVuongChibiAction_5: 8591391650652377224
+      AnDuongVuongChibiAction_6: -992325454236658107
+      AnDuongVuongChibiAction_7: 3608839192578095599
+      AnDuongVuongChibiAction_8: 1787616751417008057
+      AnDuongVuongChibiAction_9: -4194247920223736550
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

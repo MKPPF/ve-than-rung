@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TopDownGame.Audio;
 using TopDownGame.Combat;
 using TopDownGame.Core;
 using UnityEngine;
@@ -82,6 +83,7 @@ namespace TopDownGame.Skills
 
             hasExploded = true;
             body.linearVelocity = Vector2.zero;
+            GameAudioManager.PlayCue("Skill_FireballImpact", transform.position);
             DamageEnemiesInRadius();
             SpellVfx.Spawn(presentation,SpellVfxStage.Impact,transform.position,explosionRadius*2.5f,0.5f);
             Destroy(gameObject);

@@ -29,6 +29,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/RiftMap01.unity
     guid: 10c3a8e4a0389b1468443f6e97985c6c
+  - enabled: 1
+    path: Assets/Scenes/DuelArena.unity
+    guid: 28898875c652ef14689909f0b295fe2e
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f,
       type: 2}

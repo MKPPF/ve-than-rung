@@ -51,7 +51,7 @@ namespace TopDownGame.UI
 
         public bool IsOpen => panel != null && panel.activeSelf;
         private HeroCharacterId ActiveHero => heroController != null ? heroController.CurrentHero : HeroCharacterId.ForestWarrior;
-        private bool IsCustomHero => ActiveHero != HeroCharacterId.ForestWarrior;
+        private bool IsCustomHero => heroController?.IsCustomHeroActive == true;
 
         private void Start()
         {
@@ -67,7 +67,7 @@ namespace TopDownGame.UI
         {
             ResolvePlayerReferences();
             EnsurePanel();
-            if (launcherButton != null) launcherButton.gameObject.SetActive(true);
+            if (launcherButton != null) launcherButton.gameObject.SetActive(!MobileInputState.Enabled);
             Subscribe();
             RefreshOwned();
             RefreshText();
@@ -153,11 +153,6 @@ namespace TopDownGame.UI
             if (IsOpen || panel == null) return;
             if (Application.isPlaying && (!isActiveAndEnabled || Time.timeScale <= 0 || GameplayState.IsBlockedByOther(this))) return;
 
-            if (ActiveHero == HeroCharacterId.ForestWarrior && inventory != null)
-            {
-                inventory.EnsureDefaultSlots();
-            }
-
             RefreshOwned();
             panel.SetActive(true);
             panel.transform.SetAsLastSibling();
@@ -175,40 +170,17 @@ namespace TopDownGame.UI
         public void Close()
         {
             if (panel != null) panel.SetActive(false);
-            if (launcherButton != null) launcherButton.gameObject.SetActive(isActiveAndEnabled);
+            if (launcherButton != null) launcherButton.gameObject.SetActive(isActiveAndEnabled && !MobileInputState.Enabled);
             if (Application.isPlaying) GameplayState.ExitModal(this);
             focus.Release();
         }
 
         private SkillData ResolveSkillData(string id, int index)
         {
-            HeroCharacterId hero = ActiveHero;
-            if (hero == HeroCharacterId.ThanhGiong)
+            if (IsCustomHero)
             {
-                heroController?.EnsureSkillDefinitions();
-                int idx = (index >= 0 && index < 4) ? index : ParseIndexFromId(id);
-                return heroController?.GetThanhGiongSkillData(idx);
-            }
-
-            if (hero == HeroCharacterId.SonTinh)
-            {
-                heroController?.EnsureSkillDefinitions();
-                int idx = (index >= 0 && index < 4) ? index : ParseIndexFromId(id);
-                return heroController?.GetSonTinhSkillData(idx);
-            }
-
-            if (hero == HeroCharacterId.AnDuongVuong)
-            {
-                heroController?.EnsureSkillDefinitions();
-                int idx = (index >= 0 && index < 4) ? index : ParseIndexFromId(id);
-                return heroController?.GetAnDuongVuongSkillData(idx);
-            }
-
-            if (hero == HeroCharacterId.Koalaoke)
-            {
-                heroController?.EnsureSkillDefinitions();
-                int idx = (index >= 0 && index < 4) ? index : ParseIndexFromId(id);
-                return heroController?.GetKoalaokeSkillData(idx);
+                int slot = index >= 0 && index < 4 ? index : ParseIndexFromId(id);
+                return heroController?.GetHeroSkillData(ActiveHero, slot);
             }
 
             return skillManager != null ? skillManager.GetSkillData(id) : null;
@@ -216,9 +188,7 @@ namespace TopDownGame.UI
 
         private int ResolveSkillLevel(string id, int index)
         {
-            HeroCharacterId hero = ActiveHero;
-            if (hero == HeroCharacterId.ThanhGiong || hero == HeroCharacterId.SonTinh ||
-                hero == HeroCharacterId.AnDuongVuong || hero == HeroCharacterId.Koalaoke)
+            if (IsCustomHero)
             {
                 int idx = (index >= 0 && index < 4) ? index : ParseIndexFromId(id);
                 return heroController != null ? heroController.GetEffectiveSkillLevel(idx) : 1;
@@ -257,8 +227,7 @@ namespace TopDownGame.UI
 
             lastUpgradeFrame = Time.frameCount;
 
-            if (hero == HeroCharacterId.ThanhGiong || hero == HeroCharacterId.SonTinh ||
-                hero == HeroCharacterId.AnDuongVuong || hero == HeroCharacterId.Koalaoke)
+            if (IsCustomHero)
             {
                 heroController?.UpgradeHeroSkill(hero, selectedSkill);
             }
@@ -307,37 +276,11 @@ namespace TopDownGame.UI
                 owned.Clear();
 
                 HeroCharacterId hero = ActiveHero;
-                if (hero == HeroCharacterId.ThanhGiong)
+                if (IsCustomHero)
                 {
                     heroController?.EnsureSkillDefinitions();
                     for (int i = 0; i < 4; i++)
-                    {
-                        owned.Add("ThanhGiong_" + i);
-                    }
-                }
-                else if (hero == HeroCharacterId.SonTinh)
-                {
-                    heroController?.EnsureSkillDefinitions();
-                    for (int i = 0; i < 4; i++)
-                    {
-                        owned.Add("SonTinh_" + i);
-                    }
-                }
-                else if (hero == HeroCharacterId.AnDuongVuong)
-                {
-                    heroController?.EnsureSkillDefinitions();
-                    for (int i = 0; i < 4; i++)
-                    {
-                        owned.Add("AnDuongVuong_" + i);
-                    }
-                }
-                else if (hero == HeroCharacterId.Koalaoke)
-                {
-                    heroController?.EnsureSkillDefinitions();
-                    for (int i = 0; i < 4; i++)
-                    {
-                        owned.Add("Koalaoke_" + i);
-                    }
+                        owned.Add(hero + "_" + i);
                 }
                 else
                 {
@@ -394,7 +337,6 @@ namespace TopDownGame.UI
             {
                 windowSubtitle.text = hero switch
                 {
-                    HeroCharacterId.Koalaoke => "KOALAOKE  •  BỘ 4 CHIÊU CA HÁT & BẦY KOALA",
                     HeroCharacterId.AnDuongVuong => "AN DƯƠNG VƯƠNG  •  BỘ 4 THẦN TIỄN CỔ LOA",
                     HeroCharacterId.ThanhGiong => "THÁNH GIÓNG  •  BỘ 4 TUYỆT KỸ THIÊN VƯƠNG",
                     HeroCharacterId.SonTinh => "SƠN TINH  •  BỘ 4 THẦN LỰC DỜI NON DỰNG NÚI",
@@ -406,7 +348,6 @@ namespace TopDownGame.UI
             {
                 libraryHeading.text = hero switch
                 {
-                    HeroCharacterId.Koalaoke => "KỸ NĂNG KOALAOKE",
                     HeroCharacterId.AnDuongVuong => "KỸ NĂNG AN DƯƠNG VƯƠNG",
                     HeroCharacterId.ThanhGiong => "KỸ NĂNG THÁNH GIÓNG",
                     HeroCharacterId.SonTinh => "KỸ NĂNG SƠN TINH",
@@ -438,24 +379,9 @@ namespace TopDownGame.UI
                 int slotLevel;
                 string keyLabel = i switch { 0 => "Q", 1 => "E", 2 => "R", _ => "F" };
 
-                if (hero == HeroCharacterId.Koalaoke)
+                if (IsCustomHero)
                 {
-                    slotData = heroController != null ? heroController.GetKoalaokeSkillData(i) : null;
-                    slotLevel = heroController != null ? heroController.GetEffectiveSkillLevel(i) : 1;
-                }
-                else if (hero == HeroCharacterId.AnDuongVuong)
-                {
-                    slotData = heroController != null ? heroController.GetAnDuongVuongSkillData(i) : null;
-                    slotLevel = heroController != null ? heroController.GetEffectiveSkillLevel(i) : 1;
-                }
-                else if (hero == HeroCharacterId.ThanhGiong)
-                {
-                    slotData = heroController != null ? heroController.GetThanhGiongSkillData(i) : null;
-                    slotLevel = heroController != null ? heroController.GetEffectiveSkillLevel(i) : 1;
-                }
-                else if (hero == HeroCharacterId.SonTinh)
-                {
-                    slotData = heroController != null ? heroController.GetSonTinhSkillData(i) : null;
+                    slotData = heroController?.GetHeroSkillData(hero, i);
                     slotLevel = heroController != null ? heroController.GetEffectiveSkillLevel(i) : 1;
                 }
                 else
@@ -489,8 +415,7 @@ namespace TopDownGame.UI
                 }
             }
 
-            if (hero == HeroCharacterId.ThanhGiong || hero == HeroCharacterId.SonTinh ||
-                hero == HeroCharacterId.AnDuongVuong || hero == HeroCharacterId.Koalaoke)
+            if (IsCustomHero)
             {
                 if (equipButton != null)
                 {
@@ -534,7 +459,7 @@ namespace TopDownGame.UI
             if (upgradeLabel != null)
             {
                 upgradeLabel.text = data == null ? "CHƯA CÓ KỸ NĂNG" : atMaximum
-                    ? "ĐÃ TỐI ĐA (CẤP 5)"
+                    ? "ĐÃ TỐI ĐA (CẤP " + maxLevel + ")"
                     : "NÂNG CẤP [U]  ·  " + cost.ToString("N0") + " VÀNG";
             }
             if (upgradeButton != null)
